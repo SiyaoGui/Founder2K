@@ -1,0 +1,2021 @@
+diff --git a/app/api/factory/checks.ts b/app/api/factory/checks.ts
+index a9328bf..3c29d7c 100644
+--- a/app/api/factory/checks.ts
++++ b/app/api/factory/checks.ts
+@@ -4,17 +4,23 @@ type Row = Record<string, string>;
+ const https = (u: unknown) => typeof u === "string" && /^https:\/\/[^\s]+$/.test(u);
+ const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
+ const plain = (u: string) => u.replace(/#.*$/, "").replace(/\/$/, "");
+-/** Keep only rows whose source link is one of the pages the web search actually returned. */
+-export function sourced(rows: unknown, found: string[], keys: string[]): Row[] {
++/**
++ * Keep only rows whose source link is one of the pages the web search actually returned.
++ * Pass a tally to learn how many rows were dropped; the return value is the same either way.
++ */
++export function sourced(rows: unknown, found: string[], keys: string[], tally?: { dropped: number }): Row[] {
+   const pages = new Set(found.filter(https).map(plain));
+   if (!Array.isArray(rows)) throw new Error("rows missing");
+-  return rows
+-    .filter((r): r is Row => r && typeof r === "object" && https(r.source) && pages.has(plain(r.source)))
++  const checked = rows.filter((r): r is Row => r && typeof r === "object" && https(r.source) && pages.has(plain(r.source)));
++  const kept = checked
+     .slice(0, 12)
+     .map((r) => ({
+       id: crypto.randomUUID(),
+       ...Object.fromEntries([...keys, "source"].map((k) => [k, String(r[k] ?? "").slice(0, 600)])),
+     }));
++  // Rows the source check removed; the cap of 12 is not counted.
++  if (tally) tally.dropped = rows.length - checked.length;
++  return kept;
+ }
+ /** A contact detail is kept only when it sits on the same site as its source page. */
+ export function sameSite(contact: string, source: string) {
+diff --git a/app/api/factory/model.ts b/app/api/factory/model.ts
+index 51b520c..a300bbe 100644
+--- a/app/api/factory/model.ts
++++ b/app/api/factory/model.ts
+@@ -1,9 +1,17 @@
+ import { env } from "cloudflare:workers";
+ 
+-export class ModelError extends Error {}
++/** Why a model call failed. Fixed values, so the trace log can be counted by cause. */
++export type Outcome = "http_auth" | "http_busy" | "http_search" | "http_other" | "max_tokens";
++export class ModelError extends Error {
++  constructor(message: string, public outcome: Outcome = "http_other", public meta: Partial<Meta> = {}) {
++    super(message);
++  }
++}
+ 
+ type Job = { system: string; user: string; search?: boolean; max?: number };
+-export type Answer = { text: string; sources: string[] };
++/** What the model said, plus facts about the call: model name, token use, why it stopped, how long it took. */
++type Meta = { model: string; usage: { input: number; output: number }; stop: string; ms: number };
++export type Answer = { text: string; sources: string[] } & Partial<Meta>;
+ export type Ask = (job: Job) => Promise<Answer>;
+ 
+ const settings = () => env as unknown as Record<string, string | undefined>;
+@@ -13,6 +21,8 @@ export const searchReady = () => modelReady() && settings().FACTORY_SEARCH !== "
+ /** One call to the Anthropic Messages API. With search on, the model may use the web search tool. */
+ export async function askModel(job: Job): Promise<Answer> {
+   const s = settings();
++  const model = s.FACTORY_MODEL || "claude-sonnet-4-5";
++  const started = Date.now();
+   const response = await fetch(s.FACTORY_API_URL || "https://api.anthropic.com/v1/messages", {
+     method: "POST",
+     headers: {
+@@ -21,7 +31,7 @@ export async function askModel(job: Job): Promise<Answer> {
+       "anthropic-version": "2023-06-01",
+     },
+     body: JSON.stringify({
+-      model: s.FACTORY_MODEL || "claude-sonnet-4-5",
++      model,
+       max_tokens: job.max ?? 4000,
+       system: job.system,
+       messages: [{ role: "user", content: job.user }],
+@@ -30,19 +40,29 @@ export async function askModel(job: Job): Promise<Answer> {
+   });
+   if (!response.ok) {
+     console.error("factory model", response.status, (await response.text()).slice(0, 300));
+-    throw new ModelError(
++    const [outcome, message]: [Outcome, string] =
+       response.status === 401 || response.status === 403
+-        ? "模型密钥无效或没有权限，请联系管理员"
++        ? ["http_auth", "模型密钥无效或没有权限，请联系管理员"]
+         : response.status === 429 || response.status === 529
+-          ? "模型繁忙，请过一分钟再试"
++          ? ["http_busy", "模型繁忙，请过一分钟再试"]
+           : response.status === 400 && job.search
+-            ? "联网搜索调用失败，请联系管理员确认账号已开通搜索"
+-            : "模型暂时不可用，请稍后再试",
+-    );
++            ? ["http_search", "联网搜索调用失败，请联系管理员确认账号已开通搜索"]
++            : ["http_other", "模型暂时不可用，请稍后再试"];
++    throw new ModelError(message, outcome, { model, ms: Date.now() - started });
+   }
+-  const stopped = (await response.clone().json().catch(() => ({}))) as { stop_reason?: string };
+-  if (stopped.stop_reason === "max_tokens") throw new ModelError("内容太长，模型没写完。请再试一次");
+-  const data = (await response.json()) as { content?: Block[] };
++  const data = (await response.json()) as {
++    content?: Block[];
++    model?: string;
++    stop_reason?: string;
++    usage?: { input_tokens?: number; output_tokens?: number };
++  };
++  const meta: Meta = {
++    model: data.model || model,
++    usage: { input: data.usage?.input_tokens ?? 0, output: data.usage?.output_tokens ?? 0 },
++    stop: data.stop_reason ?? "",
++    ms: Date.now() - started,
++  };
++  if (data.stop_reason === "max_tokens") throw new ModelError("内容太长，模型没写完。请再试一次", "max_tokens", meta);
+   const text: string[] = [];
+   const sources = new Set<string>();
+   for (const block of data.content ?? []) {
+@@ -50,6 +70,6 @@ export async function askModel(job: Job): Promise<Answer> {
+     if (block.type === "web_search_tool_result" && Array.isArray(block.content))
+       for (const hit of block.content) if (hit.url) sources.add(hit.url);
+   }
+-  return { text: text.join("").trim(), sources: [...sources] };
++  return { text: text.join("").trim(), sources: [...sources], ...meta };
+ }
+ type Block = { type: string; text?: string; content?: { url?: string }[] | unknown };
+diff --git a/app/api/factory/route.ts b/app/api/factory/route.ts
+index 19b888a..7e58838 100644
+--- a/app/api/factory/route.ts
++++ b/app/api/factory/route.ts
+@@ -1,7 +1,8 @@
+ import { z } from "zod";
+ import { getChatGPTUser } from "../../chatgpt-auth";
+ import { askModel, ModelError, modelReady, searchReady } from "./model";
+-import { steps } from "./steps";
++import { PROMPT_VERSION, steps } from "./steps";
++import { adoptIdeas, consentOn, deleteTraces, exportTraces, rateTarget, trace, traceAllowed, traced } from "./trace";
+ import { flowOf, templates } from "./templates";
+ import { cardsFor } from "./knowledge";
+ import { standalone } from "../../account";
+@@ -64,6 +65,11 @@ const input = z.discriminatedUnion("action", [
+   }),
+   z.object({ action: z.literal("save"), id: short(100), change: saveable }),
+   z.object({ action: z.literal("delete"), id: short(100) }),
++  // Trace log (docs/model-assets.md, stage 0). Only the user's own records are ever read or deleted.
++  z.object({ action: z.literal("consent"), on: z.boolean().optional() }),
++  z.object({ action: z.literal("rate"), id: short(100), step: short(40).min(1), ref: short(100).optional(), contact: short(100).optional(), verdict: z.enum(["能用", "不能用"]), reason: short(200).optional() }),
++  z.object({ action: z.literal("traces"), from: z.number().int().min(0).optional(), to: z.number().int().min(0).optional(), cursor: short(200).optional(), project: short(100).optional(), limit: z.number().int().min(1).max(500).optional() }),
++  z.object({ action: z.literal("traces-delete"), project: short(100).optional() }),
+ ]);
+ 
+ const usageId = (owner: string) => `factory-usage:${owner}:${new Date().toISOString().slice(0, 10)}`;
+@@ -108,14 +114,19 @@ export async function POST(request: Request) {
+ 
+     if (a.action === "list") {
+       const shown = templates.map((t) => ({ ...t, steps: t.steps.map(({ id, module, name, done, tools, self, pitfalls, verified }) => ({ id, module, name, done, tools, self, pitfalls, verified, knowledge: cardsFor(id) })) }));
+-      return reply({ status, projects: (await list(owner)).map((p) => ({ ...p, flow: flowOf(p) })), templates: shown, linked: await hasToken(owner), name: user.fullName ?? "", account: standalone() });
++      // The trace switch is only shown to accounts listed in FACTORY_TRACE_OWNERS.
++      const switchFor = traceAllowed(owner) ? { trace: { on: await consentOn(owner) } } : {};
++      return reply({ status, projects: (await list(owner)).map((p) => ({ ...p, flow: flowOf(p) })), templates: shown, linked: await hasToken(owner), name: user.fullName ?? "", account: standalone(), ...switchFor });
+     }
+-    if (a.action === "kit" || a.action === "vault" || a.action === "connected") {
++    if (a.action === "consent" && !traceAllowed(owner)) fail(404, "没有这个设置");
++    if (a.action === "kit" || a.action === "vault" || a.action === "connected" || a.action === "consent") {
+       // One record per user: the encrypted vault and the list of tools they marked as connected.
+       // rev is the vault's version: a write must name the version it was based on, so a stale page cannot overwrite newer entries.
+       const id = `factory-kit:${owner}`;
+       const row = await db().prepare("SELECT payload FROM records WHERE id=? AND owner=?").bind(id, owner).first<{ payload: string }>();
+-      const kit: { vault: unknown; connected: string[]; rev: number } = { vault: null, connected: [], rev: 0, ...(row ? JSON.parse(row.payload) : {}) };
++      const kit: { vault: unknown; connected: string[]; rev: number; trace?: boolean } = { vault: null, connected: [], rev: 0, ...(row ? JSON.parse(row.payload) : {}) };
++      if (a.action === "consent" && a.on === undefined) return reply({ on: kit.trace === true });
++      if (a.action === "consent") kit.trace = a.on;
+       if (a.action === "vault") {
+         if (a.rev !== kit.rev) fail(409, "保险箱刚在别处改过。请刷新页面后再操作");
+         if (a.create && kit.vault) fail(409, "保险箱已经存在。请刷新页面后解锁");
+@@ -130,15 +141,31 @@ export async function POST(request: Request) {
+           : await db().prepare("INSERT OR IGNORE INTO records(id,owner,kind,payload,updated) VALUES(?,?,'factory-kit',?,?)").bind(id, owner, next, Date.now()).run();
+         if (!done.meta.changes) fail(409, "刚才有另一处同时在改，请再试一次");
+       }
+-      return reply(kit);
++      if (a.action === "consent") return reply({ on: kit.trace === true });
++      const { trace: switched, ...shownKit } = kit;
++      return reply(traceAllowed(owner) ? { ...shownKit, trace: switched === true } : shownKit);
+     }
+     if (a.action === "token") {
+       return reply({ url: `${new URL(request.url).origin}/api/mcp?key=${await newToken(owner)}` });
+     }
+     if (a.action === "delete") {
+       await db().prepare("DELETE FROM records WHERE id=? AND owner=? AND kind=?").bind(a.id, owner, KIND).run();
++      // The project's trace records go with it. A failure here must not undo the delete.
++      await deleteTraces(owner, a.id).catch((e) => console.error("factory trace delete", e));
+       return reply({ ok: true });
+     }
++    if (a.action === "traces") {
++      const { lines, next } = await exportTraces(owner, a);
++      return new Response(lines.length ? lines.join("\n") + "\n" : "", {
++        headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "private, no-store", "X-Next-Cursor": next ?? "", "X-Rows": String(lines.length) },
++      });
++    }
++    if (a.action === "traces-delete") return reply({ ok: true, deleted: await deleteTraces(owner, a.project) });
++    if (a.action === "rate") {
++      const target = (await rateTarget(owner, a.id, a.step, a.ref, a.contact)) ?? fail(404, "这一步还没有可以评价的生成记录");
++      const id = await trace(owner, a.id, "rate", a.step, { ref: target.id, refKind: target.kind, verdict: a.verdict, reason: a.reason ?? "" });
++      return reply({ ok: Boolean(id), id });
++    }
+     if (a.action === "choose") {
+       const base: Project = a.id ? await load(owner, a.id) : { id: crypto.randomUUID(), updated: 0, thought: a.thought, };
+       // On the website the template follows the kind of idea chosen.
+@@ -149,18 +176,30 @@ export async function POST(request: Request) {
+         ? { id: base.id, updated: base.updated, template, thought: a.thought, ideas, idea: a.idea }
+         : { ...base, template, thought: a.thought, ideas, idea: a.idea };
+       next.category = a.idea.category || next.category;
+-      return reply({ project: await store(owner, next) });
++      const saved = await store(owner, next);
++      if (traceAllowed(owner)) await adoptIdeas(owner, saved.id, a.thought);
++      await trace(owner, saved.id, "pick", "ideas", { candidates: ideas ?? [], chosen: a.idea, fromList: Boolean(ideas?.some((x) => sameIdea(x, a.idea))) });
++      return reply({ project: saved });
+     }
+     if (a.action === "save") {
+       const c = a.change;
++      // Remember the stored value this save replaces, to log an edit of generated content.
++      const read = (p: Project): unknown => (c.field === "email" ? p.emails?.[c.key] : p[c.field]);
++      let before: unknown;
++      let after: unknown;
+       const saved = await patch(owner, a.id, (p) => {
++        before = structuredClone(read(p));
+         if (c.field === "email") p.emails = { ...p.emails, [c.key]: c.value };
+         else if (c.field === "competitors") p.competitors = c.value;
+         else if (c.field === "contacts") {
+           p.contacts = c.value;
+           keepMail(p);
+         } else p[c.field] = c.value;
++        after = read(p);
+       });
++      const generated = c.field === "plan" || c.field === "competitors" || c.field === "contacts" || c.field === "email";
++      if (generated && before !== undefined && JSON.stringify(before) !== JSON.stringify(after))
++        await trace(owner, a.id, "edit", c.field, { field: c.field === "email" ? `email:${c.key}` : c.field, before, after });
+       return reply({ project: saved });
+     }
+ 
+@@ -170,7 +209,7 @@ export async function POST(request: Request) {
+     const ask = (job: { system: string; user: string; search?: boolean; max?: number }) => askModel(job);
+ 
+     if (a.action === "ideas") {
+-      const ideas = await steps.ideas(ask, a.thought);
++      const { value: ideas } = await traced(owner, a.id ?? "", "ideas", { template: "", promptVersion: PROMPT_VERSION.ideas }, ask, (ask) => steps.ideas(ask, a.thought));
+       if (a.id) await patch(owner, a.id, (p) => Object.assign(p, { thought: a.thought, ideas }));
+       await count(owner);
+       return reply({ ideas });
+@@ -182,26 +221,34 @@ export async function POST(request: Request) {
+     const chosen = p.idea ?? fail(409, "先在「1 想法」里选用一个创意");
+     const signer = user.fullName || "";
+     let change: (p: Project) => void = () => {};
+-    if (a.step === "build") { const v = await steps.build(ask, chosen); change = (x) => { x.build = v; }; }
+-    if (a.step === "plan") { const v = await steps.plan(ask, chosen); change = (x) => { x.plan = v; }; }
++    // Each step runs through traced(): one gen record per model call when the user switched recording on.
++    const emailTo = a.step === "email" ? p.contacts?.[a.contact ?? -1]?.id : undefined;
++    const base = { template: p.template ?? (chosen.form === "硬件" ? "ai-hardware" : "ai-software"), promptVersion: PROMPT_VERSION[a.step], ...(emailTo ? { extra: { contact: emailTo } } : {}) };
++    const run = async <T,>(go: (ask: typeof askModel, tally: { dropped: number }) => Promise<T>) => (await traced(owner, a.id, a.step, base, ask, go)).value;
++    if (a.step === "build") { const v = await run((ask) => steps.build(ask, chosen)); change = (x) => { x.build = v; }; }
++    if (a.step === "plan") { const v = await run((ask) => steps.plan(ask, chosen)); change = (x) => { x.plan = v; }; }
+     if (a.step === "competitors" || a.step === "contacts") {
+       if (!status.search) fail(503, "联网搜索未连接，这一步暂时做不了");
+       const step = a.step;
+-      const v = await steps[step](ask, chosen);
++      const v = await run((ask, tally) => steps[step](ask, chosen, tally));
+       change = (x) => { x[step] = v; keepMail(x); };
+     }
+     if (a.step === "email") {
+       const row = p.contacts?.[a.contact ?? -1] ?? fail(400, "找不到这位联系人");
+       const lang = a.lang ?? "English";
+-      const draft = await steps.email(ask, chosen, row, lang, signer);
++      const draft = await run((ask) => steps.email(ask, chosen, row, lang, signer));
+       change = (x) => { x.emails = { ...x.emails, [row.id]: { lang, to: row.contact?.includes("@") ? row.contact : "", ...draft } }; keepMail(x); };
+     }
+     if (a.step === "market") {
+       const category = a.category || p.category || chosen.category || "";
+-      const v = await steps.market(ask, chosen, category);
++      const v = await run((ask) => steps.market(ask, chosen, category));
+       change = (x) => { x.category = category; x.market = v; };
+     }
+-    const saved = await patch(owner, a.id, change);
++    const saved = await patch(owner, a.id, change).catch(async (error) => {
++      // The project was deleted while the model was working: drop the records just written for it.
++      if (error instanceof Problem && error.status === 404) await deleteTraces(owner, a.id).catch(() => 0);
++      throw error;
++    });
+     await count(owner);
+     return reply({ project: saved });
+   } catch (error) {
+diff --git a/app/api/factory/steps.ts b/app/api/factory/steps.ts
+index 2313766..45f7dd7 100644
+--- a/app/api/factory/steps.ts
++++ b/app/api/factory/steps.ts
+@@ -5,6 +5,15 @@ import { readJson, sameSite, sourced } from "./checks";
+ type Idea = { name: string; form: "软件" | "硬件"; pitch: string; user: string; why: string; category?: string };
+ type Row = Record<string, string>;
+ 
++/**
++ * Version of each step's instructions, written into every trace record.
++ * Change a step's system or user text → add one here, then update the hash in tests/factory/prompts.test.mjs.
++ */
++export const PROMPT_VERSION = { ideas: 1, build: 1, plan: 1, competitors: 1, contacts: 1, email: 1, market: 1 } as const;
++export type StepName = keyof typeof PROMPT_VERSION;
++/** Optional counter a caller can pass to learn how many search rows the source check dropped. */
++export type Tally = { dropped: number };
++
+ export const categories = ["快消品", "服饰与生活方式", "科技与研发", "低空经济与飞行器", "家居", "教育", "健康", "企业服务", "其他"];
+ 
+ const voice =
+@@ -76,24 +85,24 @@ export const steps = {
+     return text;
+   },
+ 
+-  async competitors(ask: Ask, idea: Idea) {
++  async competitors(ask: Ask, idea: Idea, tally?: Tally) {
+     const { text, sources } = await ask({
+       system: `${voice}\n先用联网搜索查证，再只输出 JSON。只写搜索结果里确实存在的产品，source 必须是你打开过的搜索结果网址。查不到就少写，不要编。`,
+       user: `${brief(idea)}\n\n搜索这个产品现有的竞品和替代品，列出 3 到 6 个。\n格式：{"rows":[{"name":"产品名","approach":"它怎么做","price":"价格，查不到写 未公开","weakness":"弱点","diff":"我们的差别","source":"https://..."}]}`,
+       search: true,
+       max: 3000,
+     });
+-    return sourced((readJson(text) as { rows?: unknown }).rows, sources, ["name", "approach", "price", "weakness", "diff"]);
++    return sourced((readJson(text) as { rows?: unknown }).rows, sources, ["name", "approach", "price", "weakness", "diff"], tally);
+   },
+ 
+-  async contacts(ask: Ask, idea: Idea) {
++  async contacts(ask: Ask, idea: Idea, tally?: Tally) {
+     const { text, sources } = await ask({
+       system: `${voice}\n先用联网搜索查证，再只输出 JSON。只写机构在自己官网公开的商务或合作联系方式（邮箱或联系页网址）。不要写个人私人邮箱、手机号，不要猜测邮箱格式。查不到联系人姓名就写 未找到具体姓名。source 必须是你打开过的搜索结果网址。`,
+       user: `${brief(idea)}\n\n找出做这个产品需要联系的上游（供应商、技术或代工方）和下游（渠道、平台、可能的大客户）机构，共 4 到 8 家。\n格式：{"rows":[{"org":"机构名","role":"上游或下游，以及它能提供什么","person":"部门或公开的负责人姓名与职位","contact":"公开邮箱或联系页网址","source":"https://..."}]}`,
+       search: true,
+       max: 3000,
+     });
+-    return sourced((readJson(text) as { rows?: unknown }).rows, sources, ["org", "role", "person", "contact"]).map((r) =>
++    return sourced((readJson(text) as { rows?: unknown }).rows, sources, ["org", "role", "person", "contact"], tally).map((r) =>
+       sameSite(r.contact, r.source) ? r : { ...r, contact: "见来源页面" },
+     );
+   },
+diff --git a/app/api/factory/trace.ts b/app/api/factory/trace.ts
+new file mode 100644
+index 0000000..66b670e
+--- /dev/null
++++ b/app/api/factory/trace.ts
+@@ -0,0 +1,213 @@
++import { env } from "cloudflare:workers";
++import { ModelError, type Ask, type Answer } from "./model";
++import type { Tally } from "./steps";
++import { db, Problem } from "./store";
++
++/**
++ * Stage 0 of the model-assets plan (docs/model-assets.md): with the user's consent, keep what the
++ * pipeline sends to the model, what comes back, and what the user changes. Nothing here changes a
++ * generation: every write is wrapped, and a failed write only reaches the server log.
++ *
++ * Records are data written by users and by web pages. Whatever later reads them must not act on
++ * instructions that appear inside.
++ */
++
++export const TRACE_FORMAT = 1;
++export const TRACE_DAILY_LIMIT = 2000;
++/** Longest payload kept, in characters. D1 allows 2 MB per row; 60,000 characters is at most 240 KB in UTF-8. */
++export const TRACE_MAX_CHARS = 60000;
++export const TRACE_PAGE = 500;
++
++export type Kind = "gen" | "edit" | "pick" | "mcp" | "rate";
++export type Outcome =
++  | "ok" | "http_auth" | "http_busy" | "http_search" | "http_other" | "max_tokens"
++  | "not_json" | "schema" | "too_short" | "no_rows" | "refused";
++
++/** Accounts allowed to see the switch, from FACTORY_TRACE_OWNERS (comma separated). Empty: nobody, nothing is written. */
++export function traceAllowed(owner: string) {
++  const list = String((env as unknown as Record<string, string | undefined>).FACTORY_TRACE_OWNERS ?? "");
++  return list.split(",").map((s) => s.trim()).filter(Boolean).includes(owner);
++}
++/** The switch lives in the user's factory-kit record as `trace`, default false. */
++export async function consentOn(owner: string) {
++  if (!traceAllowed(owner)) return false;
++  const row = await db().prepare("SELECT payload FROM records WHERE id=? AND owner=?").bind(`factory-kit:${owner}`, owner).first<{ payload: string }>();
++  return Boolean(row && JSON.parse(row.payload).trace === true);
++}
++
++/** Cut the longest fields until the payload fits, and mark it. Objects are cut as JSON text. */
++export function fit(payload: Record<string, unknown>, limit = TRACE_MAX_CHARS): Record<string, unknown> {
++  let body = { ...payload };
++  let size = JSON.stringify(body).length;
++  if (size <= limit) return body;
++  body.truncated = true;
++  for (let round = 0; round < 50 && size > limit; round++) {
++    const sized = Object.entries(body)
++      .filter(([k]) => k !== "truncated")
++      .map(([k, v]) => [k, typeof v === "string" ? v : JSON.stringify(v ?? null)] as const)
++      .sort((a, b) => b[1].length - a[1].length);
++    const [key, text] = sized[0];
++    const keep = Math.max(0, text.length - (size - limit) - 200);
++    body = { ...body, [key]: text.slice(0, keep) + "…" };
++    size = JSON.stringify(body).length;
++  }
++  return body;
++}
++
++/**
++ * Write one record when the account is allowed, the switch is on and today's cap is not reached.
++ * Returns the record id, or null when nothing was written. Never throws.
++ */
++export async function trace(owner: string, project: string, kind: Kind, step: string, payload: Record<string, unknown>): Promise<string | null> {
++  try {
++    if (!(await consentOn(owner))) return null;
++    const id = crypto.randomUUID();
++    const at = Date.now();
++    const body = JSON.stringify(fit({ v: TRACE_FORMAT, ...payload }));
++    const day = at - (at % 86400000);
++    const done = await db()
++      .prepare(
++        "INSERT INTO factory_traces(id,owner,project,kind,step,at,payload) SELECT ?,?,?,?,?,?,? WHERE (SELECT COUNT(*) FROM factory_traces WHERE owner=? AND at>=?) < ?",
++      )
++      .bind(id, owner, project, kind, step, at, body, owner, day, TRACE_DAILY_LIMIT)
++      .run();
++    return done.meta.changes ? id : null;
++  } catch (error) {
++    console.error("factory trace", kind, step, error instanceof Error ? error.message : error);
++    return null;
++  }
++}
++
++/** Map an error thrown by a step (or by the model call inside it) to a fixed outcome. */
++export function outcomeOf(error: unknown): Outcome {
++  if (error instanceof ModelError) return error.outcome;
++  if (error instanceof Error && error.name === "ZodError") return "schema";
++  const message = error instanceof Error ? error.message : "";
++  if (message === "model reply was not JSON") return "not_json";
++  if (message === "rows missing") return "schema";
++  if (/too short$/.test(message)) return "too_short";
++  return "http_other";
++}
++
++type Call = { system: string; user: string; search: boolean; answer?: Answer; error?: unknown };
++type Base = { template: string; promptVersion: number | string; extra?: Record<string, unknown> };
++
++/**
++ * Run one step with a recording ask. Every model call becomes one `gen` record, success or failure;
++ * an error from the step is recorded with its outcome and thrown on unchanged.
++ */
++export async function traced<T>(
++  owner: string,
++  project: string,
++  step: string,
++  base: Base,
++  ask: Ask,
++  run: (ask: Ask, tally: Tally) => Promise<T>,
++): Promise<{ value: T; trace: string | null }> {
++  const tally: Tally = { dropped: 0 };
++  if (!traceAllowed(owner)) return { value: await run(ask, tally), trace: null };
++  const calls: Call[] = [];
++  const recording: Ask = async (job) => {
++    const call: Call = { system: job.system, user: job.user, search: Boolean(job.search) };
++    calls.push(call);
++    try {
++      call.answer = await ask(job);
++      return call.answer;
++    } catch (error) {
++      call.error = error;
++      throw error;
++    }
++  };
++  const write = async (outcome: Outcome, result: unknown) => {
++    let last: string | null = null;
++    for (const call of calls) {
++      const a = call.answer;
++      const meta = call.error instanceof ModelError ? call.error.meta : a ?? {};
++      last = await trace(owner, project, "gen", step, {
++        template: base.template,
++        model: meta.model ?? "",
++        promptVersion: base.promptVersion,
++        system: call.system,
++        user: call.user,
++        search: call.search,
++        reply: a?.text ?? "",
++        sources: a?.sources ?? [],
++        result: a ? result : null,
++        outcome: call.error ? outcomeOf(call.error) : outcome,
++        dropped: tally.dropped,
++        ms: meta.ms ?? 0,
++        usage: meta.usage ?? { input: 0, output: 0 },
++        stop: meta.stop ?? "",
++        ...base.extra,
++      });
++    }
++    return last;
++  };
++  try {
++    const value = await run(recording, tally);
++    const empty = Array.isArray(value) && value.length === 0 && (step === "competitors" || step === "contacts");
++    return { value, trace: await write(empty ? "no_rows" : "ok", value) };
++  } catch (error) {
++    await write(outcomeOf(error), null);
++    throw error;
++  }
++}
++
++/** Outcome of a refused MCP save. Problems carry their own; format errors are schema or not_json. */
++export function mcpOutcome(error: unknown): Outcome {
++  if (error instanceof Problem) return (error as Problem & { outcome?: Outcome }).outcome ?? "refused";
++  return outcomeOf(error);
++}
++
++type Row = { id: string; owner: string; project: string; kind: string; step: string; at: number; payload: string };
++/** The user's own records, oldest first, at most TRACE_PAGE per call. The cursor is "at:id" of the last row returned. */
++export async function exportTraces(owner: string, q: { from?: number; to?: number; cursor?: string; project?: string; limit?: number }) {
++  const limit = Math.min(Math.max(q.limit ?? TRACE_PAGE, 1), TRACE_PAGE);
++  const [cAt, cId] = q.cursor ? [Number(q.cursor.split(":")[0]), q.cursor.slice(q.cursor.indexOf(":") + 1)] : [-1, ""];
++  const where = ["owner=?", "at>=?", "at<=?", "(at>? OR (at=? AND id>?))"];
++  const binds: unknown[] = [owner, q.from ?? 0, q.to ?? Number.MAX_SAFE_INTEGER, cAt, cAt, cId];
++  if (q.project !== undefined) { where.push("project=?"); binds.push(q.project); }
++  const found = await db()
++    .prepare(`SELECT id,owner,project,kind,step,at,payload FROM factory_traces WHERE ${where.join(" AND ")} ORDER BY at,id LIMIT ?`)
++    .bind(...binds, limit + 1)
++    .all<Row>();
++  const rows = found.results.slice(0, limit);
++  const last = rows[rows.length - 1];
++  return {
++    lines: rows.map(({ payload, ...r }) => JSON.stringify({ ...r, ...JSON.parse(payload) })),
++    next: found.results.length > limit && last ? `${last.at}:${last.id}` : null,
++  };
++}
++export async function deleteTraces(owner: string, project?: string) {
++  const done = project === undefined
++    ? await db().prepare("DELETE FROM factory_traces WHERE owner=?").bind(owner).run()
++    : await db().prepare("DELETE FROM factory_traces WHERE owner=? AND project=?").bind(owner, project).run();
++  return done.meta.changes ?? 0;
++}
++/**
++ * The record a rating points at: the one named, or the latest gen/mcp of that project and step
++ * (for email, of that contact). Own records only.
++ */
++export async function rateTarget(owner: string, project: string, step: string, ref?: string, contact?: string) {
++  if (ref)
++    return db().prepare("SELECT id,kind FROM factory_traces WHERE id=? AND owner=? AND kind IN ('gen','mcp')").bind(ref, owner).first<{ id: string; kind: string }>();
++  return db()
++    .prepare(`SELECT id,kind FROM factory_traces WHERE owner=? AND project=? AND kind IN ('gen','mcp') AND step=?${contact ? " AND json_extract(payload,'$.contact')=?" : ""} ORDER BY at DESC LIMIT 1`)
++    .bind(...(contact ? [owner, project, step, contact] : [owner, project, step]))
++    .first<{ id: string; kind: string }>();
++}
++/**
++ * Ideas are generated before their project exists, so their gen records start with project "".
++ * When the user picks one, move the ideas generated from that same thought onto the new project,
++ * so they are rated and deleted with it.
++ */
++export async function adoptIdeas(owner: string, project: string, thought: string) {
++  try {
++    await db()
++      .prepare("UPDATE factory_traces SET project=? WHERE owner=? AND project='' AND kind='gen' AND step='ideas' AND instr(json_extract(payload,'$.user'), ?) > 0")
++      .bind(project, owner, `用户的想法：「${thought}」`)
++      .run();
++  } catch (error) {
++    console.error("factory trace adopt", error instanceof Error ? error.message : error);
++  }
++}
+diff --git a/app/api/mcp/route.ts b/app/api/mcp/route.ts
+index 93e64cc..f2a137d 100644
+--- a/app/api/mcp/route.ts
++++ b/app/api/mcp/route.ts
+@@ -4,6 +4,7 @@ import { ideaList, market } from "../factory/steps";
+ import { list, load, meter, ownerOf, patch, Problem, store, type Project } from "../factory/store";
+ import { finished, nextStep, templateOf, templates, type Step } from "../factory/templates";
+ import { cardsFor, cardText, searchCards } from "../factory/knowledge";
++import { mcpOutcome, trace, type Outcome } from "../factory/trace";
+ 
+ export const dynamic = "force-dynamic";
+ 
+@@ -50,8 +51,9 @@ const args = {
+   save_output: z.object({ project: str(100), step: str(40), output: str(30000), replace: z.boolean().optional() }),
+   get_project: z.object({ project: str(100) }),
+ };
+-const no = (message: string): never => {
+-  throw new Problem(400, message);
++/** Refuse with a message the AI tool can act on. The outcome is what the trace log records for a refused save. */
++const no = (message: string, outcome: Outcome = "refused"): never => {
++  throw Object.assign(new Problem(400, message), { outcome });
+ };
+ const progress = (p: Project) => {
+   const all = templateOf(p).steps;
+@@ -80,7 +82,7 @@ function describe(p: Project, s: Step) {
+ 
+ function rows(raw: string, keys: string[], contact = false) {
+   const parsed = readJson(raw.trim().startsWith("[") ? `{"rows":${raw}}` : raw) as { rows?: unknown };
+-  const listed = Array.isArray(parsed.rows) ? parsed.rows : no("需要一个 JSON 数组");
++  const listed = Array.isArray(parsed.rows) ? parsed.rows : no("需要一个 JSON 数组", "schema");
+   const kept = listed
+     .filter((r): r is Record<string, unknown> => Boolean(r) && typeof r === "object" && /^https:\/\/\S+$/.test(String((r as Record<string, unknown>).source ?? "")))
+     .slice(0, 12)
+@@ -90,7 +92,7 @@ function rows(raw: string, keys: string[], contact = false) {
+       if (contact && !sameSite(row.contact, row.source)) row.contact = "见来源页面";
+       return row;
+     });
+-  return kept.length ? kept : no("每一条都要有 https 开头的来源网址，没有来源的不保存");
++  return kept.length ? kept : no("每一条都要有 https 开头的来源网址，没有来源的不保存", "no_rows");
+ }
+ 
+ function apply(p: Project, s: Step, output: string) {
+@@ -131,14 +133,37 @@ async function run(owner: string, name: string, input: unknown): Promise<string>
+     return s ? describe(p, s) : `项目「${p.idea?.name}」的 ${progress(p)} 步都已完成。用 get_project 查看全部产出。`;
+   }
+   if (name === "save_output") {
+-    const a = args.save_output.parse(input);
++    // Every call is logged when the user switched recording on: saved, or refused and why.
++    const given = { ...((input ?? {}) as Record<string, unknown>) };
++    const text = (v: unknown, n: number) => (typeof v === "string" ? v.slice(0, n) : "");
++    let template = { id: "", version: 0 };
++    const log = (outcome: Outcome) =>
++      trace(owner, text(given.project, 100), "mcp", text(given.step, 40), {
++        template: template.id,
++        templateVersion: template.version,
++        output: typeof given.output === "string" ? given.output : JSON.stringify(given.output ?? null),
++        replace: given.replace === true,
++        outcome,
++      });
+     let name = "";
+-    const saved = await patch(owner, a.project, (p) => {
+-      const s = templateOf(p).steps.find((x) => x.id === a.step) ?? no("没有这个步骤");
+-      if (finished(p, s) && !a.replace) no(`「${s.name}」已经有内容。先问用户是否覆盖，同意后再带 replace=true 保存。`);
+-      apply(p, s, a.output);
+-      name = s.name;
+-    });
++    let saved: Project;
++    try {
++      const a = args.save_output.parse(input);
++      saved = await patch(owner, a.project, (p) => {
++        const t = templateOf(p);
++        template = { id: t.id, version: t.version };
++        const s = t.steps.find((x) => x.id === a.step) ?? no("没有这个步骤");
++        if (finished(p, s) && !a.replace) no(`「${s.name}」已经有内容。先问用户是否覆盖，同意后再带 replace=true 保存。`);
++        apply(p, s, a.output);
++        name = s.name;
++      });
++    } catch (error) {
++      // A project that no longer exists (or never did) gets no records under its id: deleting a project must clear them.
++      if (error instanceof Problem && error.status === 404) given.project = "";
++      await log(mcpOutcome(error));
++      throw error;
++    }
++    await log("ok");
+     const s = { name };
+     const next = nextStep(saved);
+     return `已保存「${s.name}」。进度 ${progress(saved)}。${next ? `下一步：${next.name}（${next.id}）。先问用户是否继续。` : "全部步骤完成。"}`;
+diff --git a/app/factory/README.md b/app/factory/README.md
+index 9794c1f..b529e9f 100644
+--- a/app/factory/README.md
++++ b/app/factory/README.md
+@@ -13,7 +13,7 @@
+ | `app/api/factory/checks.ts` | 对模型返回内容的检查：来源网址、联系方式域名、JSON 解析 |
+ | `app/api/factory/model.ts` | 调用 Anthropic Messages API，可带联网搜索 |
+ 
+-项目存在现有的 `records` 表里（`kind='factory'`），不需要新的数据库迁移。
++项目存在现有的 `records` 表里（`kind='factory'`）。埋点记录单独存在 `factory_traces` 表（迁移 `drizzle/0004_factory_traces.sql`），见下方「埋点」。
+ 
+ ## 上线要配置的环境变量
+ 
+@@ -23,6 +23,7 @@
+ | `FACTORY_MODEL` | 否 | 模型名，默认 `claude-sonnet-4-5`。上线前换成当前可用的 Sonnet 型号 |
+ | `FACTORY_SEARCH` | 否 | 设为 `off` 关闭联网搜索。关闭后竞品和联系人只能手填 |
+ | `FACTORY_API_URL` | 否 | 仅测试用，指向本地模拟模型 |
++| `FACTORY_TRACE_OWNERS` | 否 | 能看到「记录生成过程」开关的账号编号，逗号分隔。为空时谁都看不到开关，也不写任何记录 |
+ 
+ 密钥所在账号要开通 web search 工具，否则竞品和联系人两步会报错。
+ 
+@@ -70,3 +71,33 @@ tests/factory/nomodel.sh                                               # 未配
+ 同时写入的保护：项目按版本号保存，保险箱带修订号，旧页面的写入会被拒绝。每人最多 100 个项目，AI 工具每天最多调用 500 次。
+ 
+ 测试：`node --experimental-strip-types --test tests/factory/vault.test.mjs`。
++
++## 埋点（经验资产化阶段 0）
++
++计划与验收见仓库的 `docs/model-assets.md`。用户同意后，记下流水线每一步发给模型的指令、模型的原始回复、用户保存的修改和「能用 / 不能用」，供下一阶段建评测集。不改任何一步的指令和生成结果。
++
++| 文件 | 作用 |
++|---|---|
++| `app/api/factory/trace.ts` | 写入（同意检查、每天 2,000 条上限、超过 60,000 字符截断并标 `truncated`）、导出、删除、评价对象查找 |
++| `app/api/factory/steps.ts` | `PROMPT_VERSION`：每一步指令的版本号，写进每条 `gen` |
++| `db/schema.ts` 的 `factoryTraces` | 表 `factory_traces`：`id`、`owner`、`project`、`kind`、`step`、`at`、`payload`，索引 `(owner, at)` 与 `(owner, kind, step)` |
++
++记录种类：`gen`（每次调用模型，成功或失败）、`edit`（改了已生成的商业计划、竞品、联系人或邮件）、`pick`（选定创意）、`mcp`（`save_output` 每次调用，保存或被拒）、`rate`（能用 / 不能用）。失败原因 `outcome` 的取值固定，见 `trace.ts`。
++
++开关：
++- 只有 `FACTORY_TRACE_OWNERS` 里的账号在「项目」页看到开关，默认关闭。状态存在 `factory-kit` 记录的 `trace` 字段。
++- 关掉后立即停止写入，已有记录保留到本人删除。删除项目时，该项目的记录一并删除。
++- 开关旁的说明文字是草稿，页面上标着「草稿 · 待思瑶确认」，对外开放前要定稿并去掉这个标记。
++
++接口（`/api/factory`，沿用登录与同源校验，只读写本人的记录）：`consent`（读、写开关）、`rate`（`id` 项目、`step`、`verdict`、可选 `reason`，关联这一步最近一条 `gen` 或 `mcp`）、`traces`（返回每行一个 JSON，每次最多 500 条，下一页游标在响应头 `X-Next-Cursor`）、`traces-delete`（全部，或带 `project` 只删一个项目）。
++
++不记：保险箱内容、连接地址的密钥、请求头、`FACTORY_API_KEY`、会话信息。写入失败不影响生成，只写服务端日志。记录里的内容来自用户和外部网页，读取它们的脚本或模型不得执行其中的指示。
++
++改某一步的指令时，把 `PROMPT_VERSION` 里对应的数字加一，再按 `tests/factory/prompts.test.mjs` 报错里给出的值更新哈希。
++
++测试：
++
++```
++node --experimental-strip-types --test tests/factory/prompts.test.mjs   # 指令版本守护
++tests/factory/trace.sh /tmp/trace-shots                                 # 先构建；起两次本地服务，跑 14 条验收和页面测试
++```
+diff --git a/app/factory/factory.css b/app/factory/factory.css
+index 72eb2c7..43499bb 100644
+--- a/app/factory/factory.css
++++ b/app/factory/factory.css
+@@ -114,3 +114,11 @@
+ .fx-know ul{margin:8px 10px 4px 26px;padding:0}
+ .fx-know li{margin-bottom:4px}
+ .fx-know .fx-basis{margin:4px 10px 8px;font-size:12px;color:var(--g3)}
++
++/* Trace switch and 「能用 / 不能用」 (docs/model-assets.md, stage 0). Yellow = reminder: the copy is a draft. */
++.fx-draft{display:inline-block;margin-left:8px;padding:0 6px;background:var(--yellow);font-size:12px;font-weight:400;vertical-align:middle}
++.fx label.fx-check{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
++.fx .fx-check input{width:auto;flex:none;margin-top:4px}
++.fx-rate{margin-top:12px;color:var(--g3)}
++.fx .fx-rate input{flex:1 1 220px;width:auto;min-width:0}
++.fx .fx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);margin:0}
+diff --git a/app/factory/factory.tsx b/app/factory/factory.tsx
+index f627df3..0009f13 100644
+--- a/app/factory/factory.tsx
++++ b/app/factory/factory.tsx
+@@ -156,6 +156,34 @@ function RowEditor({ cols, rows, onSave, busy, onCancel }: { cols: [string, stri
+   );
+ }
+ 
++/**
++ * 「能用 / 不能用」 under a step's output. Shown only when the user switched trace recording on.
++ * The server links the rating to the latest generation of that project and step.
++ */
++function Rate({ project, step, contact, call, working }: { project: string; step: string; contact?: string; call: <T>(body: object, working?: string) => Promise<T | null>; working: boolean }) {
++  const [said, setSaid] = useState("");
++  const [why, setWhy] = useState<string | null>(null);
++  const send = async (verdict: "能用" | "不能用", reason = "") => {
++    const data = await call<{ ok: boolean }>({ action: "rate", id: project, step, ...(contact ? { contact } : {}), verdict, ...(reason.trim() ? { reason: reason.trim() } : {}) }, "正在记下");
++    if (data?.ok) { setSaid(verdict); setWhy(null); }
++  };
++  if (said) return <p className="fx-rate">已记下：{said}。</p>;
++  return (
++    <div className="fx-rate fx-row fx-gap" role="group" aria-label="这一步的产出能不能用">
++      <span>这一步的产出：</span>
++      <button className="fx-btn" disabled={working} onClick={() => send("能用")}>能用</button>
++      <button className="fx-btn" disabled={working} onClick={() => setWhy(why === null ? "" : null)}>不能用</button>
++      {why !== null && (
++        <>
++          <label className="fx-sr" htmlFor={`why-${step}`}>哪里不能用，可不填</label>
++          <input id={`why-${step}`} maxLength={200} disabled={working} value={why} placeholder="哪里不能用（可不填，200 字以内）" onChange={(e) => setWhy(e.target.value)} />
++          <button className="fx-btn" disabled={working} onClick={() => send("不能用", why)}>提交</button>
++        </>
++      )}
++    </div>
++  );
++}
++
+ export default function Factory() {
+   const [page, setPage] = useState<Page>("projects");
+   const [tab, setTab] = useState<Tab>("plan");
+@@ -179,6 +207,8 @@ export default function Factory() {
+   const [link, setLink] = useState("");
+   const [linked, setLinked] = useState(false);
+   const [account, setAccount] = useState(false);
++  /** Trace switch: null when this account is not offered it (FACTORY_TRACE_OWNERS). */
++  const [trace, setTrace] = useState<{ on: boolean } | null>(null);
+   const [tpl, setTpl] = useState("");
+   const [leaving, setLeaving] = useState<"" | "projects" | "site" | false>(false);
+   const mailBox = useRef<HTMLDivElement>(null);
+@@ -211,8 +241,8 @@ export default function Factory() {
+     }
+   }
+   async function refresh() {
+-    const data = await call<{ status: typeof status; projects: Project[]; templates: Template[]; linked: boolean; account?: boolean }>({ action: "list" }, "正在读取");
+-    if (data) { setProjects(data.projects); setStatus(data.status); setTemplates(data.templates); setLinked(data.linked); setAccount(!!data.account); }
++    const data = await call<{ status: typeof status; projects: Project[]; templates: Template[]; linked: boolean; account?: boolean; trace?: { on: boolean } }>({ action: "list" }, "正在读取");
++    if (data) { setProjects(data.projects); setStatus(data.status); setTemplates(data.templates); setLinked(data.linked); setAccount(!!data.account); setTrace(data.trace ?? null); }
+   }
+   // Load once on first render.
+   // eslint-disable-next-line react-hooks/exhaustive-deps, react-hooks/set-state-in-effect
+@@ -287,6 +317,37 @@ export default function Factory() {
+     }
+     setTimeout(() => mailBox.current?.scrollIntoView({ block: "start" }), 50);
+   }
++  async function switchTrace(on: boolean) {
++    const data = await call<{ on: boolean }>({ action: "consent", on });
++    if (data) { setTrace({ on: data.on }); setSaved(data.on ? "已开始记录。" : "已停止记录。已有的记录保留，直到你删除。"); }
++  }
++  /** Download every own trace record as one JSON object per line, following the cursor. */
++  async function exportTraces() {
++    setError(""); setSaved(""); setBusy("正在导出");
++    try {
++      const lines: string[] = [];
++      for (let cursor = "", page = 0; page < 200; page++) {
++        const response = await fetch("/api/factory", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "traces", ...(cursor ? { cursor } : {}) }) });
++        if (!response.ok) throw new Error("导出失败，请稍后再试");
++        lines.push(await response.text());
++        cursor = response.headers.get("X-Next-Cursor") ?? "";
++        if (!cursor) break;
++      }
++      const link = document.createElement("a");
++      link.href = URL.createObjectURL(new Blob([lines.join("")], { type: "application/x-ndjson;charset=utf-8" }));
++      link.download = "founder2k-流水线记录.jsonl";
++      link.click();
++      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
++    } catch (e) {
++      setError(e instanceof Error ? e.message : "导出失败");
++    } finally {
++      setBusy("");
++    }
++  }
++  async function deleteTraces() {
++    const data = await call<{ deleted: number }>({ action: "traces-delete" }, "正在删除");
++    if (data) setSaved(`已删除 ${data.deleted} 条记录。`);
++  }
+   function download() {
+     if (!p) return;
+     const link = document.createElement("a");
+@@ -306,6 +367,7 @@ export default function Factory() {
+     <div className="fx-next"><button className={ready ? "fx-btn go" : "fx-btn"} disabled={working} onClick={() => (to === "competitors" || to === "contacts" ? (setTab(to), setEditing(""), window.scrollTo(0, 0)) : go(to as Page))}>{text}</button></div>
+   );
+   const summary = idea && <p><b>{idea.name}</b>（{idea.form}）{idea.pitch}</p>;
++  const rate = (step: string, contact?: string) => (trace?.on ? <Rate key={`${p?.id ?? ""}-${step}-${contact ?? ""}-${p?.updated ?? 0}`} project={p?.id ?? ""} step={step} contact={contact} call={call} working={working} /> : null);
+ 
+   return (
+     <div className="fx">
+@@ -399,6 +461,22 @@ export default function Factory() {
+           </div>
+         )}
+ 
++        {page === "projects" && projects && trace && (
++          <div className="fx-box">
++            {/* 说明文字为草稿，待思瑶确认后再对外开放（docs/model-assets.md「同意」）。 */}
++            <h2>改进 Founder2K 的指令 <span className="fx-draft">草稿 · 待思瑶确认</span></h2>
++            <label className="fx-check" htmlFor="trace-on">
++              <input id="trace-on" type="checkbox" checked={trace.on} disabled={working} onChange={(e) => switchTrace(e.target.checked)} />
++              记录我在流水线里的生成过程和修改，用来改进 Founder2K 给出的指令
++            </label>
++            <p>打开后，每次生成时发给模型的指令、模型的原始回复、你保存的修改，以及你点的「能用 / 不能用」会存下来。只有你本人能看到这些记录，运营也读不到。你随时可以导出或删除；删除项目时，这个项目的记录一起删除。默认不记录，关掉后立即停止。</p>
++            <div className="fx-row fx-gap">
++              <button className="fx-btn" disabled={working} onClick={exportTraces}>导出我的记录</button>
++              <Ask text="删除我的全部记录" tone="del" warning="删除后无法恢复。" confirm="确认删除记录" disabled={working} onYes={deleteTraces} />
++            </div>
++          </div>
++        )}
++
+         {page === "tools" && <Tools call={call} steps={templates.flatMap((t) => t.steps)} working={working} back={() => go("projects")} />}
+ 
+         {page === "template" && projects && <FlowMap templates={templates} initial={projects} startNew={(id) => { open(null, "thought"); setTpl(id); }} openTools={() => go("tools")} back={() => go("projects")} />}
+@@ -434,6 +512,7 @@ export default function Factory() {
+                     </div>
+                   );
+                 })}
++                {rate("ideas")}
+               </div>
+             )}
+             <div className="fx-box">
+@@ -486,6 +565,7 @@ export default function Factory() {
+                   <Ask text="重新生成" warning="重新生成会换掉当前指令。" confirm="确认重新生成" disabled={working || !status.model} onYes={() => generate("build", "正在生成，约 30 秒")} />
+                 </div>
+                 <div className="fx-out fx-gap">{p.build}</div>
++                {rate("build")}
+               </div>
+             )}
+             {p.build && (
+@@ -520,6 +600,7 @@ export default function Factory() {
+                     <Copy text={plan}>复制商业计划</Copy>
+                     <Ask text="重新生成" warning="重新生成会换掉当前商业计划，包括你改过的内容。" confirm="确认重新生成" disabled={working || !status.model} onYes={() => generate("plan", "正在生成，约 30 秒")} />
+                   </div>
++                  {rate("plan")}
+                 </>
+               ))}
+ 
+@@ -536,6 +617,7 @@ export default function Factory() {
+                   </div>
+                   {p.competitors && p.competitors.length === 0 && <p className="fx-empty">没有搜到带来源的竞品。可以重新搜索，或点「修改表格」自己添加。</p>}
+                   {p.competitors && p.competitors.length > 0 && <Table cols={competitorCols} rows={p.competitors} />}
++                  {p.competitors && rate("competitors")}
+                 </>
+               ))}
+ 
+@@ -558,6 +640,7 @@ export default function Factory() {
+                       ["操作", (r) => <button className="fx-btn" disabled={working || (!p.emails?.[r.id] && !status.model)} onClick={() => writeMail(r)}>{p.emails?.[r.id] ? "打开邮件" : "写邮件"}</button>],
+                     ]} />
+                   )}
++                  {p.contacts && rate("contacts")}
+                   {mail && mailRow && (
+                     <div className="fx-item" ref={mailBox}>
+                       <h3>给「{mailRow.org}」的邮件草稿</h3>
+@@ -571,6 +654,7 @@ export default function Factory() {
+                         {mail.to.includes("@") && <a className="fx-btn" href={`mailto:${encodeURIComponent(mail.to).replace(/%40/g, "@")}?subject=${encodeURIComponent(mail.subject)}&body=${encodeURIComponent(mail.body)}`}>用邮件程序打开</a>}
+                         <Ask text={mail.lang === "中文" ? "用中文重写" : "用英文重写"} warning="重写会换掉当前草稿。" confirm="确认重写" disabled={working || !status.model} onYes={() => writeMail(mailRow, mail.lang, true)} />
+                       </div>
++                      {rate("email", mailFor)}
+                     </div>
+                   )}
+                 </>
+@@ -608,6 +692,7 @@ export default function Factory() {
+                 <div className="fx-box">
+                   <h2>各平台做法</h2>
+                   <Table cols={[["platform", "平台"], ["format", "内容形式"], ["frequency", "频率"], ["hook", "开头一句"]]} rows={p.market.platforms} />
++                  {rate("market")}
+                 </div>
+                 <div className="fx-box">
+                   <h2>视频脚本</h2>
+diff --git a/db/schema.ts b/db/schema.ts
+index 7f4648b..14f9d57 100644
+--- a/db/schema.ts
++++ b/db/schema.ts
+@@ -25,3 +25,14 @@ export const platformVotes = sqliteTable('platform_votes', {
+ }, table => [primaryKey({ columns: [table.ballot, table.voter] })]);
+ 
+ export * from './venue-schema';
++
++/** Pipeline trace log, written only with the user's consent. See docs/model-assets.md (stage 0) and app/api/factory/trace.ts. */
++export const factoryTraces = sqliteTable('factory_traces', {
++  id: text('id').primaryKey(),
++  owner: text('owner').notNull(),
++  project: text('project').notNull().default(''),
++  kind: text('kind').notNull(),
++  step: text('step').notNull(),
++  at: integer('at').notNull(),
++  payload: text('payload').notNull(),
++}, table => [index('factory_traces_owner_at').on(table.owner, table.at), index('factory_traces_owner_kind_step').on(table.owner, table.kind, table.step)]);
+diff --git a/drizzle/0004_factory_traces.sql b/drizzle/0004_factory_traces.sql
+new file mode 100644
+index 0000000..117d6eb
+--- /dev/null
++++ b/drizzle/0004_factory_traces.sql
+@@ -0,0 +1,12 @@
++CREATE TABLE `factory_traces` (
++	`id` text PRIMARY KEY NOT NULL,
++	`owner` text NOT NULL,
++	`project` text DEFAULT '' NOT NULL,
++	`kind` text NOT NULL,
++	`step` text NOT NULL,
++	`at` integer NOT NULL,
++	`payload` text NOT NULL
++);
++--> statement-breakpoint
++CREATE INDEX `factory_traces_owner_at` ON `factory_traces` (`owner`,`at`);--> statement-breakpoint
++CREATE INDEX `factory_traces_owner_kind_step` ON `factory_traces` (`owner`,`kind`,`step`);
+\ No newline at end of file
+diff --git a/drizzle/meta/0004_snapshot.json b/drizzle/meta/0004_snapshot.json
+new file mode 100644
+index 0000000..15478e9
+--- /dev/null
++++ b/drizzle/meta/0004_snapshot.json
+@@ -0,0 +1,612 @@
++{
++  "version": "6",
++  "dialect": "sqlite",
++  "id": "ed8f58e9-528e-4f6a-86fe-b46be0b2ac56",
++  "prevId": "eecec023-9773-4394-88ab-b549545ad817",
++  "tables": {
++    "factory_traces": {
++      "name": "factory_traces",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "owner": {
++          "name": "owner",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "project": {
++          "name": "project",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false,
++          "default": "''"
++        },
++        "kind": {
++          "name": "kind",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "step": {
++          "name": "step",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "at": {
++          "name": "at",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "payload": {
++          "name": "payload",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        }
++      },
++      "indexes": {
++        "factory_traces_owner_at": {
++          "name": "factory_traces_owner_at",
++          "columns": [
++            "owner",
++            "at"
++          ],
++          "isUnique": false
++        },
++        "factory_traces_owner_kind_step": {
++          "name": "factory_traces_owner_kind_step",
++          "columns": [
++            "owner",
++            "kind",
++            "step"
++          ],
++          "isUnique": false
++        }
++      },
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "checkConstraints": {}
++    },
++    "her_entries": {
++      "name": "her_entries",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "kind": {
++          "name": "kind",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "author": {
++          "name": "author",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "target": {
++          "name": "target",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false,
++          "default": "''"
++        },
++        "state": {
++          "name": "state",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "data": {
++          "name": "data",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "updated": {
++          "name": "updated",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        }
++      },
++      "indexes": {
++        "her_author": {
++          "name": "her_author",
++          "columns": [
++            "author",
++            "kind"
++          ],
++          "isUnique": false
++        },
++        "her_target": {
++          "name": "her_target",
++          "columns": [
++            "target",
++            "kind"
++          ],
++          "isUnique": false
++        },
++        "her_catalog": {
++          "name": "her_catalog",
++          "columns": [
++            "kind",
++            "state",
++            "updated"
++          ],
++          "isUnique": false
++        }
++      },
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "checkConstraints": {}
++    },
++    "platform_items": {
++      "name": "platform_items",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "kind": {
++          "name": "kind",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "owner": {
++          "name": "owner",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "parent": {
++          "name": "parent",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false,
++          "default": "''"
++        },
++        "status": {
++          "name": "status",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "payload": {
++          "name": "payload",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "created": {
++          "name": "created",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "updated": {
++          "name": "updated",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        }
++      },
++      "indexes": {
++        "platform_owner": {
++          "name": "platform_owner",
++          "columns": [
++            "owner",
++            "kind"
++          ],
++          "isUnique": false
++        },
++        "platform_parent": {
++          "name": "platform_parent",
++          "columns": [
++            "parent",
++            "kind",
++            "status"
++          ],
++          "isUnique": false
++        }
++      },
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "checkConstraints": {}
++    },
++    "platform_votes": {
++      "name": "platform_votes",
++      "columns": {
++        "ballot": {
++          "name": "ballot",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "voter": {
++          "name": "voter",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "choice": {
++          "name": "choice",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "platform_votes_ballot_platform_items_id_fk": {
++          "name": "platform_votes_ballot_platform_items_id_fk",
++          "tableFrom": "platform_votes",
++          "tableTo": "platform_items",
++          "columnsFrom": [
++            "ballot"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {
++        "platform_votes_ballot_voter_pk": {
++          "columns": [
++            "ballot",
++            "voter"
++          ],
++          "name": "platform_votes_ballot_voter_pk"
++        }
++      },
++      "uniqueConstraints": {},
++      "checkConstraints": {}
++    },
++    "records": {
++      "name": "records",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "owner": {
++          "name": "owner",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "kind": {
++          "name": "kind",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "payload": {
++          "name": "payload",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "updated": {
++          "name": "updated",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "checkConstraints": {}
++    },
++    "venue_account_occupancy": {
++      "name": "venue_account_occupancy",
++      "columns": {
++        "account_id": {
++          "name": "account_id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "meeting_id": {
++          "name": "meeting_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        }
++      },
++      "indexes": {},
++      "foreignKeys": {
++        "venue_account_occupancy_meeting_id_venue_admissions_meeting_id_fk": {
++          "name": "venue_account_occupancy_meeting_id_venue_admissions_meeting_id_fk",
++          "tableFrom": "venue_account_occupancy",
++          "tableTo": "venue_admissions",
++          "columnsFrom": [
++            "meeting_id"
++          ],
++          "columnsTo": [
++            "meeting_id"
++          ],
++          "onDelete": "cascade",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "checkConstraints": {}
++    },
++    "venue_admissions": {
++      "name": "venue_admissions",
++      "columns": {
++        "meeting_id": {
++          "name": "meeting_id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "media_generation": {
++          "name": "media_generation",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        }
++      },
++      "indexes": {
++        "venue_admissions_media_generation_unique": {
++          "name": "venue_admissions_media_generation_unique",
++          "columns": [
++            "media_generation"
++          ],
++          "isUnique": true
++        }
++      },
++      "foreignKeys": {
++        "venue_admissions_meeting_id_venue_meetings_id_fk": {
++          "name": "venue_admissions_meeting_id_venue_meetings_id_fk",
++          "tableFrom": "venue_admissions",
++          "tableTo": "venue_meetings",
++          "columnsFrom": [
++            "meeting_id"
++          ],
++          "columnsTo": [
++            "id"
++          ],
++          "onDelete": "no action",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "checkConstraints": {}
++    },
++    "venue_meetings": {
++      "name": "venue_meetings",
++      "columns": {
++        "id": {
++          "name": "id",
++          "type": "text",
++          "primaryKey": true,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "event_id": {
++          "name": "event_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "appointment_id": {
++          "name": "appointment_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "logical_room": {
++          "name": "logical_room",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "host_account": {
++          "name": "host_account",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "visitor_account": {
++          "name": "visitor_account",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "planned_start_ms": {
++          "name": "planned_start_ms",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "planned_end_ms": {
++          "name": "planned_end_ms",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "media_connected_ms": {
++          "name": "media_connected_ms",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": false,
++          "autoincrement": false
++        },
++        "media_closed_ms": {
++          "name": "media_closed_ms",
++          "type": "integer",
++          "primaryKey": false,
++          "notNull": false,
++          "autoincrement": false
++        }
++      },
++      "indexes": {
++        "venue_meetings_event_id_appointment_id_unique": {
++          "name": "venue_meetings_event_id_appointment_id_unique",
++          "columns": [
++            "event_id",
++            "appointment_id"
++          ],
++          "isUnique": true
++        }
++      },
++      "foreignKeys": {},
++      "compositePrimaryKeys": {},
++      "uniqueConstraints": {},
++      "checkConstraints": {
++        "venue_distinct_accounts": {
++          "name": "venue_distinct_accounts",
++          "value": "\"venue_meetings\".\"host_account\" <> \"venue_meetings\".\"visitor_account\""
++        },
++        "venue_planned_interval": {
++          "name": "venue_planned_interval",
++          "value": "\"venue_meetings\".\"planned_end_ms\" > \"venue_meetings\".\"planned_start_ms\""
++        },
++        "venue_media_interval": {
++          "name": "venue_media_interval",
++          "value": "\"venue_meetings\".\"media_connected_ms\" IS NULL OR \"venue_meetings\".\"media_closed_ms\" IS NULL OR \"venue_meetings\".\"media_closed_ms\" >= \"venue_meetings\".\"media_connected_ms\""
++        }
++      }
++    },
++    "venue_room_occupancy": {
++      "name": "venue_room_occupancy",
++      "columns": {
++        "event_id": {
++          "name": "event_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "logical_room": {
++          "name": "logical_room",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        },
++        "meeting_id": {
++          "name": "meeting_id",
++          "type": "text",
++          "primaryKey": false,
++          "notNull": true,
++          "autoincrement": false
++        }
++      },
++      "indexes": {
++        "venue_room_occupancy_meeting_id_unique": {
++          "name": "venue_room_occupancy_meeting_id_unique",
++          "columns": [
++            "meeting_id"
++          ],
++          "isUnique": true
++        }
++      },
++      "foreignKeys": {
++        "venue_room_occupancy_meeting_id_venue_admissions_meeting_id_fk": {
++          "name": "venue_room_occupancy_meeting_id_venue_admissions_meeting_id_fk",
++          "tableFrom": "venue_room_occupancy",
++          "tableTo": "venue_admissions",
++          "columnsFrom": [
++            "meeting_id"
++          ],
++          "columnsTo": [
++            "meeting_id"
++          ],
++          "onDelete": "cascade",
++          "onUpdate": "no action"
++        }
++      },
++      "compositePrimaryKeys": {
++        "venue_room_occupancy_event_id_logical_room_pk": {
++          "columns": [
++            "event_id",
++            "logical_room"
++          ],
++          "name": "venue_room_occupancy_event_id_logical_room_pk"
++        }
++      },
++      "uniqueConstraints": {},
++      "checkConstraints": {}
++    }
++  },
++  "views": {},
++  "enums": {},
++  "_meta": {
++    "schemas": {},
++    "tables": {},
++    "columns": {}
++  },
++  "internal": {
++    "indexes": {}
++  }
++}
+\ No newline at end of file
+diff --git a/drizzle/meta/_journal.json b/drizzle/meta/_journal.json
+index 56dbd06..53bbbd6 100644
+--- a/drizzle/meta/_journal.json
++++ b/drizzle/meta/_journal.json
+@@ -29,6 +29,13 @@
+       "when": 1795296220961,
+       "tag": "0003_venue_execution",
+       "breakpoints": true
++    },
++    {
++      "idx": 4,
++      "version": "6",
++      "when": 1797697497972,
++      "tag": "0004_factory_traces",
++      "breakpoints": true
+     }
+   ]
+ }
+\ No newline at end of file
+diff --git a/tests/factory/mock-model.mjs b/tests/factory/mock-model.mjs
+index 0697186..a156f56 100644
+--- a/tests/factory/mock-model.mjs
++++ b/tests/factory/mock-model.mjs
+@@ -2,6 +2,8 @@
+ import { createServer } from "node:http";
+ const src = "https://example.com/";
+ const reply = (user, system, tools) => {
++  // A reply that is prose, not JSON, for the not_json case of the trace log.
++  if (user.includes("返回非JSON测试")) return [{ type: "text", text: "抱歉，我没法按这个格式回答。下面是几点想法：先访谈五个用户。" }];
+   if (user.includes("给出 6 个可以做成产品的创意")) return [{ type: "text", text: JSON.stringify({ ideas: [
+     { name: "衣橱回声", form: "软件", pitch: "拍下衣柜，每天早上按天气和日程推荐三套穿搭", user: "25 到 40 岁、衣服多但搭配费时的上班族", why: "手机识图已足够准，不用手动录入衣服", category: "服饰与生活方式" },
+     { name: "领口芯片夹", form: "硬件", pitch: "夹在衣架上的小标签，记录每件衣服穿了几次", user: "想精简衣柜的人", why: "低功耗标签成本已降到可做消费品", category: "服饰与生活方式" },
+@@ -37,6 +39,9 @@ createServer((req, res) => {
+     const b = JSON.parse(body);
+     if (req.headers["x-api-key"] !== "test-key") { res.writeHead(401); return res.end("{}"); }
+     res.writeHead(200, { "content-type": "application/json" });
+-    res.end(JSON.stringify({ content: reply(b.messages[0].content, b.system, b.tools) }));
++    const content = reply(b.messages[0].content, b.system, b.tools);
++    // Model name, stop reason and token use, like the real API returns, so the trace log can record them.
++    const out = content.filter((x) => x.type === "text").map((x) => x.text).join("");
++    res.end(JSON.stringify({ model: "mock-" + b.model, stop_reason: "end_turn", usage: { input_tokens: (b.system.length + b.messages[0].content.length) >> 1, output_tokens: out.length >> 1 }, content }));
+   });
+ }).listen(8799, "127.0.0.1", () => console.log("mock model on 8799"));
+diff --git a/tests/factory/prompts.test.mjs b/tests/factory/prompts.test.mjs
+new file mode 100644
+index 0000000..d0f2039
+--- /dev/null
++++ b/tests/factory/prompts.test.mjs
+@@ -0,0 +1,67 @@
++// Guards PROMPT_VERSION in app/api/factory/steps.ts: each step's system and user text, rendered from a fixed
++// sample idea, must hash to the value stored here. Change a step's instructions without adding one to its
++// version and this test fails. Usage: node --experimental-strip-types --test tests/factory/prompts.test.mjs
++import test from "node:test";
++import assert from "node:assert/strict";
++import { createHash } from "node:crypto";
++import { register } from "node:module";
++
++// steps.ts imports "./checks" without an extension, as the bundler allows. Let Node find the .ts file.
++register("data:text/javascript," + encodeURIComponent(`
++export async function resolve(spec, ctx, next) {
++  try { return await next(spec, ctx); }
++  catch (e) { if (spec.startsWith(".") && !/\\.[cm]?[jt]s$/.test(spec)) return next(spec + ".ts", ctx); throw e; }
++}`));
++const { steps, PROMPT_VERSION } = await import("../../app/api/factory/steps.ts");
++
++/** Stored after the last deliberate change. Update the hash only together with the version. */
++const STORED = {
++  ideas: { version: 1, hash: "b6ce75f85ae32002" },
++  build: { version: 1, hash: "2960a4907b9e7d38" },
++  plan: { version: 1, hash: "7f126f35c90bff00" },
++  competitors: { version: 1, hash: "c38c1562e3412090" },
++  contacts: { version: 1, hash: "f318e9162d5cd56d" },
++  email: { version: 1, hash: "65a464465cec97bf" },
++  market: { version: 1, hash: "65f1c34e4fd823d5" },
++};
++
++const software = { name: "衣橱回声", form: "软件", pitch: "拍下衣柜，每天推荐三套穿搭", user: "衣服多的上班族", why: "手机识图已够准", category: "服饰与生活方式" };
++const hardware = { ...software, name: "领口芯片夹", form: "硬件" };
++const row = { id: "r1", org: "测试识图接口公司", role: "上游", person: "合作部", contact: "partners@example.com", source: "https://example.com/a" };
++
++/** Render a step's prompts without a model: the fake ask records the job and stops the step. */
++async function render(run) {
++  const jobs = [];
++  const stop = new Error("rendered");
++  await run(async (job) => { jobs.push({ system: job.system, user: job.user, search: Boolean(job.search), max: job.max ?? null }); throw stop; }).catch((e) => { if (e !== stop) throw e; });
++  return jobs;
++}
++const renders = {
++  ideas: () => [render((ask) => steps.ideas(ask, "衣柜里衣服很多，每天还是不知道穿什么"))],
++  build: () => [render((ask) => steps.build(ask, software)), render((ask) => steps.build(ask, hardware))],
++  plan: () => [render((ask) => steps.plan(ask, software))],
++  competitors: () => [render((ask) => steps.competitors(ask, software))],
++  contacts: () => [render((ask) => steps.contacts(ask, software))],
++  email: () => [render((ask) => steps.email(ask, software, row, "English", "Seedy")), render((ask) => steps.email(ask, software, row, "中文", ""))],
++  market: () => [render((ask) => steps.market(ask, software, "服饰与生活方式")), render((ask) => steps.market(ask, software, ""))],
++};
++
++test("every step has a version and a stored hash", () => {
++  assert.deepEqual(Object.keys(PROMPT_VERSION).sort(), Object.keys(STORED).sort());
++  assert.deepEqual(Object.keys(renders).sort(), Object.keys(STORED).sort());
++});
++for (const step of Object.keys(STORED)) {
++  test(`step ${step}: instructions match their version`, async () => {
++    const jobs = (await Promise.all(renders[step]())).flat();
++    assert.ok(jobs.length > 0, "the step called the model");
++    const hash = createHash("sha256").update(JSON.stringify(jobs)).digest("hex").slice(0, 16);
++    const stored = STORED[step];
++    if (hash !== stored.hash)
++      assert.fail(
++        PROMPT_VERSION[step] === stored.version
++          ? `「${step}」的指令变了，但 PROMPT_VERSION.${step} 还是 ${stored.version}。把它加一，再把这里的 hash 改成 "${hash}"。`
++          : `PROMPT_VERSION.${step} 已是 ${PROMPT_VERSION[step]}。把 tests/factory/prompts.test.mjs 里 ${step} 的 version 改成 ${PROMPT_VERSION[step]}，hash 改成 "${hash}"。`,
++      );
++    assert.equal(PROMPT_VERSION[step], stored.version, `PROMPT_VERSION.${step} 改了，但指令没变。改回 ${stored.version}。`);
++  });
++}
+diff --git a/tests/factory/serve.sh b/tests/factory/serve.sh
+index 5ca9013..2acf694 100755
+--- a/tests/factory/serve.sh
++++ b/tests/factory/serve.sh
+@@ -7,6 +7,8 @@ rm -rf "$STATE"; mkdir -p "$STATE"
+ if [ "$1" = "nomodel" ]; then : > dist/server/.dev.vars; else
+ printf 'FACTORY_API_KEY=test-key\nFACTORY_API_URL=http://127.0.0.1:8799/\n' > dist/server/.dev.vars; fi
+ if [ "$1" = "standalone" ]; then printf 'STANDALONE=1\nINVITE_CODE=welcome-test\n' >> dist/server/.dev.vars; fi
++# Accounts offered the trace switch (docs/model-assets.md). Unset: nobody, as in production by default.
++if [ -n "$FACTORY_TRACE_OWNERS" ]; then printf 'FACTORY_TRACE_OWNERS=%s\n' "$FACTORY_TRACE_OWNERS" >> dist/server/.dev.vars; fi
+ W="node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js"
+ for f in drizzle/0*.sql; do $W d1 execute DB --local --config dist/server/wrangler.json --persist-to "$STATE" --file "$f" >/dev/null; done
+ node tests/factory/mock-model.mjs &
+diff --git a/tests/factory/trace-ui.cjs b/tests/factory/trace-ui.cjs
+new file mode 100644
+index 0000000..ded44f0
+--- /dev/null
++++ b/tests/factory/trace-ui.cjs
+@@ -0,0 +1,69 @@
++/* eslint-disable @typescript-eslint/no-require-imports -- a plain Node script, like e2e.cjs */
++// The trace switch and 「能用 / 不能用」 in the browser. Needs tests/factory/serve.sh with FACTORY_TRACE_OWNERS including trace-ui.
++// Usage: node tests/factory/trace-ui.cjs <screenshot dir>
++const { chromium } = require("playwright");
++const assert = require("node:assert");
++const { DatabaseSync } = require("node:sqlite");
++const fs = require("node:fs");
++const out = process.argv[2] || "/tmp/trace-shots";
++fs.mkdirSync(out, { recursive: true });
++const STATE = "/tmp/factory-state/v3/d1/miniflare-D1DatabaseObject";
++const file = fs.readdirSync(STATE).find((f) => f.endsWith(".sqlite") && f !== "metadata.sqlite");
++const rows = (q, ...p) => { const d = new DatabaseSync(`${STATE}/${file}`); try { return d.prepare(q).all(...p); } finally { d.close(); } };
++(async () => {
++  const browser = await chromium.launch();
++  for (const [tag, width] of [["d", 1100], ["m", 390]]) {
++    const user = "trace-ui";
++    const ctx = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, extraHTTPHeaders: { "oai-authenticated-user-id": user, "oai-authenticated-user-email": "seedy@sites.test", "oai-authenticated-user-full-name": "Seedy" } });
++    const p = await ctx.newPage();
++    const snap = (n) => p.screenshot({ path: `${out}/${n}-${tag}.png`, fullPage: true });
++    const click = (name) => p.getByRole("button", { name, exact: true }).first().click();
++    await p.goto("http://127.0.0.1:8790/factory");
++    await p.getByText("草稿 · 待思瑶确认").waitFor();
++    const box = p.getByLabel("记录我在流水线里的生成过程和修改，用来改进 Founder2K 给出的指令");
++    if (tag === "d") assert.equal(await box.isChecked(), false, "off by default");
++    await snap("t1-switch");
++    // The switch changes after the server answers, so click and wait for the confirmation.
++    if (!(await box.isChecked())) { await box.click(); await p.getByText("已开始记录。").waitFor(); }
++    await click("新建项目");
++    await p.getByLabel("写下你的想法，一句话也可以").fill("衣柜里衣服很多，每天还是不知道穿什么");
++    await click("生成创意");
++    await p.getByText("6 个创意，选一个继续").waitFor();
++    await p.getByRole("group", { name: "这一步的产出能不能用" }).waitFor();
++    await click("选用「衣橱回声」");
++    await click("生成开发指令");
++    const group = p.getByRole("group", { name: "这一步的产出能不能用" });
++    await group.getByRole("button", { name: "不能用" }).click();
++    await p.getByPlaceholder("哪里不能用（可不填，200 字以内）").fill("没写数据存在哪里");
++    await snap("t2-rate-open");
++    await group.getByRole("button", { name: "提交" }).click();
++    await p.getByText("已记下：不能用。").waitFor();
++    await snap("t3-rated");
++    const [rate] = rows("SELECT payload FROM factory_traces WHERE owner=? AND kind='rate' ORDER BY at DESC LIMIT 1", user).map((r) => JSON.parse(r.payload));
++    const [gen] = rows("SELECT id FROM factory_traces WHERE owner=? AND kind='gen' AND step='build' ORDER BY at DESC LIMIT 1", user);
++    assert.deepEqual([rate.ref, rate.verdict, rate.reason], [gen.id, "不能用", "没写数据存在哪里"]);
++    await p.getByRole("button", { name: "项目", exact: true }).click();
++    const [file] = await Promise.all([p.waitForEvent("download"), click("导出我的记录")]);
++    const lines = fs.readFileSync(await file.path(), "utf8").trim().split("\n").map((l) => JSON.parse(l));
++    assert.equal(lines.length, rows("SELECT id FROM factory_traces WHERE owner=?", user).length, "the export holds every record");
++    await box.click();
++    await p.getByText("已停止记录。已有的记录保留，直到你删除。").waitFor();
++    await p.getByRole("button", { name: /^继续/ }).first().click();
++    assert.equal(await p.getByRole("group", { name: "这一步的产出能不能用" }).count(), 0, "no rating buttons while recording is off");
++    await p.getByRole("button", { name: "项目", exact: true }).click();
++    await click("删除我的全部记录");
++    await click("确认删除记录");
++    await p.getByText(/已删除 \d+ 条记录。/).waitFor();
++    await snap("t4-deleted");
++    assert.equal(rows("SELECT id FROM factory_traces WHERE owner=?", user).length, 0);
++    await ctx.close();
++  }
++  // An account not in FACTORY_TRACE_OWNERS sees no switch.
++  const ctx = await browser.newContext({ extraHTTPHeaders: { "oai-authenticated-user-id": "not-listed", "oai-authenticated-user-email": "x@sites.test" } });
++  const p = await ctx.newPage();
++  await p.goto("http://127.0.0.1:8790/factory");
++  await p.getByText("还没有项目。").waitFor();
++  assert.equal(await p.getByText("待思瑶确认").count(), 0, "accounts not listed see no switch");
++  await browser.close();
++  console.log("trace ui passed");
++})().catch((e) => { console.error(e); process.exit(1); });
+diff --git a/tests/factory/trace.sh b/tests/factory/trace.sh
+new file mode 100755
+index 0000000..8b93e82
+--- /dev/null
++++ b/tests/factory/trace.sh
+@@ -0,0 +1,23 @@
++#!/bin/bash
++# Trace log acceptance (docs/model-assets.md, stage 0) against the already built worker and the mock model.
++# Build first (tests/factory/run.sh does). Usage: tests/factory/trace.sh [screenshot dir]
++cd "$(dirname "$0")/../.."
++wait_up() { for i in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8790/factory && return; sleep 1; done; }
++stop() { pkill -f mock-model.mjs; pkill -f "wrangler.js dev"; sleep 1; }
++quiet() { grep -vE "ExperimentalWarning|--trace-warnings|^\(node:"; }
++code=0
++echo "== prompt versions"
++node --experimental-strip-types --test --test-reporter=spec tests/factory/prompts.test.mjs 2>&1 | quiet; [ "${PIPESTATUS[0]}" = 0 ] || code=1
++echo "== FACTORY_TRACE_OWNERS set"
++stop
++FACTORY_TRACE_OWNERS=trace-a,trace-b,trace-off,trace-ui tests/factory/serve.sh > /tmp/factory-serve-trace.log 2>&1 &
++wait_up
++node --test --test-reporter=spec tests/factory/trace.test.mjs 2>&1 | quiet; [ "${PIPESTATUS[0]}" = 0 ] || code=1
++node tests/factory/trace-ui.cjs "${1:-/tmp/trace-shots}" 2>&1 | quiet; [ "${PIPESTATUS[0]}" = 0 ] || code=1
++echo "== FACTORY_TRACE_OWNERS empty"
++stop
++tests/factory/serve.sh > /tmp/factory-serve.log 2>&1 &
++wait_up
++TRACE_OWNERS=empty node --test --test-reporter=spec tests/factory/trace.test.mjs 2>&1 | quiet; [ "${PIPESTATUS[0]}" = 0 ] || code=1
++stop
++exit $code
+diff --git a/tests/factory/trace.test.mjs b/tests/factory/trace.test.mjs
+new file mode 100644
+index 0000000..15b0556
+--- /dev/null
++++ b/tests/factory/trace.test.mjs
+@@ -0,0 +1,230 @@
++// Acceptance tests for the trace log (docs/model-assets.md, stage 0), against tests/factory/serve.sh and the mock model.
++// Run through tests/factory/trace.sh, which starts the server twice: with FACTORY_TRACE_OWNERS set, then empty
++// (TRACE_OWNERS=empty). Reads the local D1 file directly to count rows. No real key, no real member data.
++import test from "node:test";
++import assert from "node:assert/strict";
++import { readdirSync } from "node:fs";
++import { DatabaseSync } from "node:sqlite";
++
++const base = "http://127.0.0.1:8790";
++const STATE = "/tmp/factory-state/v3/d1/miniflare-D1DatabaseObject";
++const file = readdirSync(STATE).find((f) => f.endsWith(".sqlite") && f !== "metadata.sqlite");
++const sql = (q, ...p) => { const d = new DatabaseSync(`${STATE}/${file}`); try { return d.prepare(q).all(...p); } finally { d.close(); } };
++const exec = (q) => { const d = new DatabaseSync(`${STATE}/${file}`); try { d.exec(q); } finally { d.close(); } };
++const n = (q, ...p) => Number(Object.values(sql(q, ...p)[0])[0]);
++const traces = (owner, extra = "", ...p) => sql(`SELECT * FROM factory_traces WHERE owner=? ${extra} ORDER BY at,id`, owner, ...p).map((r) => ({ ...r, payload: JSON.parse(r.payload) }));
++
++const headers = (user) => ({ "oai-authenticated-user-id": user, "oai-authenticated-user-email": `${user}@sites.test`, "oai-authenticated-user-full-name": "Seedy", Origin: base, "content-type": "application/json" });
++async function site(user, body) {
++  for (let tries = 0; ; tries++) {
++    const r = await fetch(base + "/api/factory", { method: "POST", headers: headers(user), body: JSON.stringify(body) });
++    const text = await r.text();
++    if (text.startsWith("Your worker restarted") && tries < 2) continue;
++    return { status: r.status, text, headers: r.headers, body: r.headers.get("content-type")?.startsWith("application/json") ? JSON.parse(text) : null };
++  }
++}
++/** The whole website flow with the mock model: 7 model calls. Returns the project id. */
++async function flow(user) {
++  const ideas = await site(user, { action: "ideas", thought: "衣柜里衣服很多，每天还是不知道穿什么" });
++  assert.equal(ideas.status, 200, ideas.text);
++  const chosen = await site(user, { action: "choose", thought: "衣柜里衣服很多，每天还是不知道穿什么", idea: ideas.body.ideas[0], ideas: ideas.body.ideas });
++  const id = chosen.body.project.id;
++  for (const step of ["build", "plan", "competitors", "contacts"]) assert.equal((await site(user, { action: "generate", id, step })).status, 200, step);
++  assert.equal((await site(user, { action: "generate", id, step: "email", contact: 0, lang: "English" })).status, 200, "email");
++  assert.equal((await site(user, { action: "generate", id, step: "market" })).status, 200, "market");
++  return id;
++}
++
++if (process.env.TRACE_OWNERS === "empty") {
++  test("2 FACTORY_TRACE_OWNERS empty: no switch in the answer, 0 rows written", async () => {
++    const listed = await site("trace-a", { action: "list" });
++    assert.equal(listed.status, 200);
++    assert.ok(!("trace" in listed.body), "list carries no switch");
++    assert.equal((await site("trace-a", { action: "consent" })).status, 404, "reading the switch is refused");
++    assert.equal((await site("trace-a", { action: "consent", on: true })).status, 404, "turning it on is refused");
++    assert.ok(!("trace" in (await site("trace-a", { action: "kit" })).body), "kit carries no switch");
++    await flow("trace-a");
++    assert.equal(n("SELECT COUNT(*) FROM factory_traces"), 0);
++  });
++} else {
++  let project = "";
++  test("1 switch off (default), full flow: 0 rows", async () => {
++    const listed = await site("trace-off", { action: "list" });
++    assert.deepEqual(listed.body.trace, { on: false }, "an allowed account sees the switch, off by default");
++    await flow("trace-off");
++    assert.equal(n("SELECT COUNT(*) FROM factory_traces WHERE owner='trace-off'"), 0);
++  });
++
++  test("3 switch on, full flow: one ok gen per model call with prompt version, raw reply and token use", async () => {
++    assert.deepEqual((await site("trace-a", { action: "consent", on: true })).body, { on: true });
++    assert.deepEqual((await site("trace-a", { action: "list" })).body.trace, { on: true });
++    const kit = (await site("trace-a", { action: "kit" })).body;
++    assert.equal(kit.trace, true, "stored in the factory-kit record");
++    project = await flow("trace-a");
++    const gens = traces("trace-a", "AND kind='gen'");
++    assert.deepEqual(gens.map((g) => g.step), ["ideas", "build", "plan", "competitors", "contacts", "email", "market"]);
++    for (const g of gens) {
++      assert.equal(g.payload.outcome, "ok", g.step);
++      assert.equal(g.payload.v, 1);
++      assert.equal(g.payload.promptVersion, 1, g.step);
++      assert.ok(g.payload.reply.length > 20, g.step + " raw reply");
++      assert.ok(g.payload.system && g.payload.user, g.step + " prompts");
++      assert.ok(g.payload.usage.input > 0 && g.payload.usage.output > 0, g.step + " usage");
++      assert.match(g.payload.model, /^mock-/);
++      assert.equal(typeof g.payload.ms, "number");
++      assert.ok(!JSON.stringify(g.payload).includes("test-key"), "no API key in the record");
++    }
++    assert.equal(gens.filter((g) => g.project === project).length, 7, "every gen carries the project id; the ideas are moved onto it when one is chosen");
++    assert.equal(gens[1].payload.template, "ai-software");
++  });
++
++  test("4 non-JSON reply: one not_json gen, the page error is unchanged", async () => {
++    const before = n("SELECT COUNT(*) FROM factory_traces WHERE owner='trace-a'");
++    const traced = await site("trace-a", { action: "ideas", thought: "返回非JSON测试" });
++    const plain = await site("trace-none", { action: "ideas", thought: "返回非JSON测试" });
++    assert.deepEqual([traced.status, traced.body], [502, { error: "生成失败，请再试一次" }], "same error the page shows today");
++    assert.deepEqual([plain.status, plain.body], [traced.status, traced.body], "same as an account without tracing");
++    const rows = traces("trace-a", "AND kind='gen'").slice(-1);
++    assert.equal(n("SELECT COUNT(*) FROM factory_traces WHERE owner='trace-a'"), before + 1);
++    assert.equal(rows[0].payload.outcome, "not_json");
++    assert.match(rows[0].payload.reply, /没法按这个格式/);
++    assert.equal(rows[0].payload.result, null);
++  });
++
++  test("5 competitors: dropped equals the rows the source check filters out (2)", () => {
++    const [g] = traces("trace-a", "AND kind='gen' AND step='competitors'");
++    assert.equal(g.payload.dropped, 2);
++    assert.equal(g.payload.result.length, 2);
++    assert.deepEqual(g.payload.sources, ["https://example.com/a", "https://example.com/b"]);
++  });
++
++  test("6 hand-edited plan: one edit with before and after; saving unchanged writes nothing", async () => {
++    const plan = (await site("trace-a", { action: "list" })).body.projects.find((p) => p.id === project).plan;
++    const edited = plan + "\n\n八、我的补充\n先找 5 位朋友试用。";
++    assert.equal((await site("trace-a", { action: "save", id: project, change: { field: "plan", value: edited } })).status, 200);
++    let edits = traces("trace-a", "AND kind='edit'");
++    assert.equal(edits.length, 1);
++    assert.deepEqual([edits[0].step, edits[0].payload.field, edits[0].payload.before, edits[0].payload.after], ["plan", "plan", plan, edited]);
++    assert.equal((await site("trace-a", { action: "save", id: project, change: { field: "plan", value: edited } })).status, 200);
++    edits = traces("trace-a", "AND kind='edit'");
++    assert.equal(edits.length, 1, "saving the same text again writes no edit");
++    assert.equal((await site("trace-a", { action: "save", id: project, change: { field: "prototype", value: "https://example.com/demo" } })).status, 200);
++    assert.equal(traces("trace-a", "AND kind='edit'").length, 1, "the prototype link is the user's own, not generated");
++  });
++
++  test("7 choosing an idea: one pick with the candidates and the chosen one", () => {
++    const picks = traces("trace-a", "AND kind='pick'");
++    assert.equal(picks.length, 1);
++    assert.equal(picks[0].project, project);
++    assert.equal(picks[0].payload.candidates.length, 6);
++    assert.equal(picks[0].payload.chosen.name, "衣橱回声");
++  });
++
++  test("8 MCP save_output: saved → ok; bad format → schema / not_json; existing without replace → refused", async () => {
++    const { url } = (await site("trace-a", { action: "token" })).body;
++    let id = 0;
++    const call = async (name, args) => (await (await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: ++id, method: "tools/call", params: { name, arguments: args } }) })).json()).result;
++    const mp = (await call("start_project", { thought: "测试 MCP 记录" })).content[0].text.match(/编号 ([0-9a-f-]{36})/)[1];
++    const idea = { name: "衣橱回声", form: "软件", pitch: "拍下衣柜，每天推荐三套穿搭", user: "衣服多的上班族", why: "手机识图已够准" };
++    assert.ok(!(await call("save_output", { project: mp, step: "idea", output: JSON.stringify(idea) })).isError);
++    assert.ok((await call("save_output", { project: mp, step: "plan", output: "一、问题……" })).isError === undefined);
++    assert.ok((await call("save_output", { project: mp, step: "plan", output: "覆盖" })).isError, "refused without replace");
++    assert.ok((await call("save_output", { project: mp, step: "market", output: JSON.stringify({ category: 1 }) })).isError, "schema");
++    assert.ok((await call("save_output", { project: mp, step: "competitors", output: "这不是 JSON" })).isError, "not json");
++    assert.ok((await call("save_output", { project: mp, step: "contacts", output: JSON.stringify([{ org: "x", source: "" }]) })).isError, "no rows");
++    const rows = traces("trace-a", "AND kind='mcp' AND project=?", mp);
++    assert.deepEqual(rows.map((r) => [r.step, r.payload.outcome]), [["idea", "ok"], ["plan", "ok"], ["plan", "refused"], ["market", "schema"], ["competitors", "not_json"], ["contacts", "no_rows"]]);
++    assert.equal(rows[2].payload.output, "覆盖");
++    assert.equal(rows[2].payload.replace, false);
++    assert.deepEqual([rows[0].payload.template, rows[0].payload.templateVersion], ["ai-software", 1]);
++    assert.ok(!JSON.stringify(rows).includes(url.split("key=")[1]), "the connection key is not recorded");
++    assert.ok((await call("save_output", { project: "00000000-0000-0000-0000-000000000000", step: "plan", output: "没有这个项目" })).isError);
++    const orphan = traces("trace-a", "AND kind='mcp' AND payload LIKE '%没有这个项目%'");
++    assert.deepEqual(orphan.map((r) => [r.project, r.payload.outcome]), [["", "refused"]], "a save to a missing project is not filed under its id");
++  });
++
++  test("9 「不能用」 with a reason: one rate linked to the gen", async () => {
++    const r = await site("trace-a", { action: "rate", id: project, step: "plan", verdict: "不能用", reason: "停止线没有具体数字" });
++    assert.equal(r.status, 200, r.text);
++    const [rate] = traces("trace-a", "AND kind='rate'");
++    const [gen] = traces("trace-a", "AND kind='gen' AND step='plan'");
++    assert.deepEqual([rate.payload.ref, rate.payload.refKind, rate.payload.verdict, rate.payload.reason], [gen.id, "gen", "不能用", "停止线没有具体数字"]);
++    assert.equal((await site("trace-a", { action: "rate", id: project, step: "plan", verdict: "不能用", reason: "长".repeat(201) })).status, 400, "reason over 200 characters is refused");
++    // Email: the rating follows the contact whose draft is open, not just the latest email.
++    const contacts = (await site("trace-a", { action: "list" })).body.projects.find((p) => p.id === project).contacts;
++    assert.equal((await site("trace-a", { action: "generate", id: project, step: "email", contact: 1, lang: "中文" })).status, 200);
++    assert.equal((await site("trace-a", { action: "rate", id: project, step: "email", contact: contacts[0].id, verdict: "能用" })).status, 200);
++    const emailGens = traces("trace-a", "AND kind='gen' AND step='email'");
++    assert.deepEqual(emailGens.map((g) => g.payload.contact), [contacts[0].id, contacts[1].id]);
++    const emailRate = traces("trace-a", "AND kind='rate' AND step='email'")[0];
++    assert.equal(emailRate.payload.ref, emailGens[0].id);
++    // Ideas: the rating within the project points at this project's ideas.
++    assert.equal((await site("trace-a", { action: "rate", id: project, step: "ideas", verdict: "能用" })).status, 200);
++    const ideasGen = traces("trace-a", "AND kind='gen' AND step='ideas' AND project=?", project)[0];
++    assert.equal(traces("trace-a", "AND kind='rate' AND step='ideas'")[0].payload.ref, ideasGen.id);
++  });
++
++  test("truncation: a payload over 60,000 characters is cut and marked", async () => {
++    const big = Array.from({ length: 30 }, (_, i) => ({ id: "r" + i, name: "竞".repeat(1500), approach: "做".repeat(1500), price: "", weakness: "", diff: "", source: "https://example.com/a" }));
++    assert.equal((await site("trace-a", { action: "save", id: project, change: { field: "competitors", value: big } })).status, 200);
++    const [edit] = traces("trace-a", "AND kind='edit' AND step='competitors'");
++    assert.equal(edit.payload.truncated, true);
++    assert.ok(sql("SELECT length(payload) AS l FROM factory_traces WHERE id=?", edit.id)[0].l <= 60000);
++  });
++
++  test("10 export: rows match the table, across pages; another account gets none of them", async () => {
++    const all = [];
++    let cursor = "";
++    for (let page = 0; page < 50; page++) {
++      const r = await site("trace-a", { action: "traces", limit: 7, ...(cursor ? { cursor } : {}) });
++      assert.equal(r.status, 200);
++      assert.match(r.headers.get("content-type"), /ndjson/);
++      all.push(...r.text.split("\n").filter(Boolean).map((l) => JSON.parse(l)));
++      cursor = r.headers.get("x-next-cursor");
++      if (!cursor) break;
++    }
++    const table = traces("trace-a");
++    assert.ok(table.length > 7, "more than one page");
++    assert.deepEqual(all.map((r) => r.id), table.map((r) => r.id));
++    assert.ok(all.every((r) => r.owner === "trace-a" && r.v === 1));
++    const other = await site("trace-b", { action: "traces" });
++    assert.equal(other.text, "", "another account reads nothing");
++    assert.equal((await site("trace-b", { action: "traces", project })).text, "");
++    assert.equal((await site("trace-b", { action: "rate", id: project, step: "plan", ref: table[0].id, verdict: "能用" })).status, 404, "cannot rate someone else's record");
++    assert.equal((await site("trace-b", { action: "traces-delete" })).body.deleted, 0, "cannot delete someone else's records");
++    assert.equal(traces("trace-a").length, table.length);
++  });
++
++  test("11 deleting the project removes its rows; traces-delete removes all of the account's", async () => {
++    assert.ok(traces("trace-a", "AND project=?", project).length > 0);
++    assert.equal((await site("trace-a", { action: "delete", id: project })).status, 200);
++    assert.equal(traces("trace-a", "AND project=?", project).length, 0);
++    assert.equal(traces("trace-a", "AND payload LIKE '%衣柜里衣服很多%'").length, 0, "the ideas generated before the project existed went with it");
++    assert.ok(traces("trace-a").length > 0, "other records stay");
++    assert.equal((await site("trace-a", { action: "traces-delete" })).status, 200);
++    assert.equal(traces("trace-a").length, 0);
++  });
++
++  test("switching off stops writing at once; records stay until deleted", async () => {
++    await site("trace-b", { action: "consent", on: true });
++    await site("trace-b", { action: "ideas", thought: "关掉之前" });
++    assert.equal(traces("trace-b").length, 1);
++    assert.deepEqual((await site("trace-b", { action: "consent", on: false })).body, { on: false });
++    await site("trace-b", { action: "ideas", thought: "关掉之后" });
++    assert.equal(traces("trace-b").length, 1);
++  });
++
++  test("12 writing fails (table missing): generation still succeeds", async () => {
++    const id = (await site("trace-a", { action: "choose", thought: "写入失败测试", idea: { name: "衣橱回声", form: "软件", pitch: "拍下衣柜", user: "上班族", why: "现在" } })).body.project.id;
++    exec("DROP TABLE factory_traces");
++    try {
++      const r = await site("trace-a", { action: "generate", id, step: "plan" });
++      assert.equal(r.status, 200, r.text);
++      assert.match(r.body.project.plan, /停止线/);
++      assert.equal((await site("trace-a", { action: "save", id, change: { field: "plan", value: "改过的计划" } })).status, 200, "saving still works");
++      assert.equal((await site("trace-a", { action: "delete", id })).status, 200, "deleting the project still works");
++    } finally {
++      exec("CREATE TABLE factory_traces (id text PRIMARY KEY NOT NULL, owner text NOT NULL, project text DEFAULT '' NOT NULL, kind text NOT NULL, step text NOT NULL, at integer NOT NULL, payload text NOT NULL)");
++    }
++  });
++}
