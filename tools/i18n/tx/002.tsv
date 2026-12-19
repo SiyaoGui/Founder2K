@@ -1,0 +1,231 @@
+# batch 2: journeys.tsx, platform.tsx
+130b21	Open the demo	Åbn præsentationen
+470dda	Ask a specific question	Stil et konkret spørgsmål
+8ecd32	See the project gallery	Se projektgalleriet
+ed696e	Find founders	Find iværksættere
+159754	people?filter=创业者	people?filter=创业者
+94f590	Find a question you can help with	Find et spørgsmål, du kan hjælpe med
+7c15d8	Start with the feedback members are asking for. You can list what you are good at publicly, or reply one by one when requests come in.	Start med den feedback, medlemmerne beder om. Du kan vise, hvad du er god til, offentligt, eller svare enkeltvis, når der kommer forespørgsler.
+1fb13c	Browse feedback requests	Se forespørgsler om feedback
+7cb689	Set your contact preferences	Vælg, hvordan man må kontakte dig
+0668af	Reply to requests on the site	Svar på forespørgsler på siden
+86628b	See feedback discussions	Se diskussioner om feedback
+e0348f	community?filter=求反馈	community?filter=求反馈
+03e047	Set up my profile	Opret min profil
+7a4514	Participant	Deltager
+f4464b	Join a startup sprint	Deltag i et iværksættersprint
+373b70	Check the session's times, tools and deliverables. After applying, follow the review reasons, requests for more information and team invitations in your workspace.	Tjek forløbets tider, værktøjer og leverancer. Når du har søgt, kan du følge begrundelser, anmodninger om flere oplysninger og invitationer fra teams i dit arbejdsrum.
+e33d7e	Check sessions	Tjek forløb
+45ce6d	Submit an application	Send en ansøgning
+94aa62	See the decision	Se afgørelsen
+742d02	Choose a session	Vælg et forløb
+645bba	See the seven-day plan	Se planen for de syv dage
+7ad9d9	Observer	Observatør
+827993	Watch a project being tested	Se et projekt blive afprøvet
+2461a8	Each sprint takes at most two observers, and never more than a third of the participant places. Observers can see the open demos. Voting and private team material have their own eligibility rules.	Hvert forløb har højst to observatører og aldrig mere end en tredjedel af deltagerpladserne. Observatører kan se de åbne præsentationer. Afstemning og teamets private materiale har egne regler for adgang.
+f18dd9	Check observer places	Tjek pladser til observatører
+9bf430	Apply to observe	Søg som observatør
+6208f1	Join the sessions you are approved for	Deltag i de dele, du er godkendt til
+37854e	Find sessions open to observers	Find forløb med plads til observatører
+28eb7b	See the participation principles	Se principperne for deltagelse
+ed7969	Sales participant	Salgsdeltager
+d24548	Leave one market test that can be checked	Efterlad én markedstest, der kan efterprøves
+5103fc	First agree how channels are credited and how revenue is split. Then record interest, money actually received, refunds and costs. A test without a sale can still produce useful evidence.	Aftal først, hvordan kanaler krediteres, og hvordan indtægter fordeles. Registrér derefter interesse, faktisk modtagne beløb, refusioner og omkostninger. En test uden salg kan stadig give brugbar evidens.
+619d80	Agree on credit	Aftal kreditering
+72c486	Test one channel	Test én kanal
+eb96b3	Record a sale or a counterexample	Registrér et salg eller et modeksempel
+19173e	Record a market test	Registrér en markedstest
+b8c8c2	Learn market validation	Lær markedsvalidering
+9128d7	Developer	Udvikler
+2ee762	Deliver a prototype others can reproduce	Lever en prototype, som andre kan genskabe
+2ae41c	Start with one feature that can be tested. Leave your teammates the version, the steps to reproduce it, how it fails and the scope of the next iteration.	Start med én funktion, der kan testes. Giv dine holdkammerater versionen, trinene til at genskabe den, hvordan den fejler, og omfanget af næste iteration.
+17e1c4	Define acceptance criteria	Definér acceptkriterier
+ebe41d	Build a version you can demo	Byg en version, der kan vises
+37a118	Hand over the test evidence	Overdrag testdokumentationen
+7f1af2	Record a prototype test	Registrér en prototypetest
+910ad5	Find testers for feedback	Find testere til feedback
+6f3448	AI sprint participant	Deltager i AI-sprint
+93fff7	Test an idea with AI tools you already have	Afprøv en idé med de AI-værktøjer, du allerede har
+d9fc5f	Participants need at least one paid AI subscription. Before the session, try one input, and note what the tool produced and which parts a person has to check.	Deltagere skal have mindst ét betalt AI-abonnement. Prøv et input før forløbet, og notér, hvad værktøjet lavede, og hvilke dele et menneske skal kontrollere.
+da4f8d	Check the subscription requirement	Tjek kravet om abonnement
+a64ee4	Prepare a minimal input	Forbered et minimalt input
+50c2b9	Record the manual checks	Registrér de manuelle kontroller
+76b7a9	See AI sessions	Se AI-forløb
+4df922	Browse hands-on courses	Se praktiske kurser
+6af24e	Non-AI sprint participant	Deltager i sprint uden AI
+f23cfd	Test a service with interviews and hand-made prototypes	Afprøv en service med interviews og håndlavede prototyper
+68c290	No AI subscription needed. Use paper mock-ups, manual delivery or a service trial to watch real users, and write down what they actually did and what you changed.	Intet AI-abonnement nødvendigt. Brug papirmodeller, manuel levering eller en prøvekørsel af servicen til at iagttage rigtige brugere, og skriv ned, hvad de faktisk gjorde, og hvad I ændrede.
+f494fc	Choose one situation	Vælg én situation
+3a765f	Arrange a trial run	Planlæg en prøvekørsel
+0469e5	Record user behaviour	Registrér brugernes adfærd
+223499	See non-AI sessions	Se forløb uden AI
+e14201	cohorts?cycle=非AI	cohorts?cycle=非AI
+5e5a5a	Read the validation process	Læs om valideringsprocessen
+d46057	Choose a path by role	Vælg en vej efter rolle
+fe00b4	How do you want to take part?	Hvordan vil du deltage?
+f3fb77	Choose your role for this visit to see the first step and what you can take away.	Vælg din rolle for dette besøg, og se det første skridt, og hvad du kan tage med dig.
+4b31d9	Copenhagen · online and in-person startup sprints	København · iværksættersprint online og med fysisk fremmøde
+372b63	One idea,	Én idé,
+9719e6	one week of practice.	én uges praksis.
+01408a	Find a partner, build a prototype and let real users try it once. You leave with your work, a record of your contribution and a plan for the next step.	Find en partner, byg en prototype, og lad rigtige brugere prøve den. Du går derfra med dit arbejde, en oversigt over dit bidrag og en plan for næste skridt.
+ad0b5d	Sprint handbook	Håndbog for sprint
+82573b	Opening and teams	Opstart og teams
+1764ca	Personal pitch, problem cards and skill matching	Personlig pitch, problemkort og match af kompetencer
+00ab1e	Seven days of teamwork	Syv dages samarbejde
+2af056	Interviews, prototypes, trials and market validation	Interviews, prototyper, afprøvning og markedsvalidering
+67600a	Demo and next steps	Præsentation og videre forløb	演示与接续
+a3ea27	Show the team's work and come back with new evidence	Vis teamets arbejde, og kom tilbage med ny evidens
+798a24	Other	Andet
+28649e	Find co-founders	Find medstiftere
+3914f3	Ask for feedback	Bed om feedback
+bfe8ef	Share progress	Del fremskridt
+19c013	AI services	AI-services
+a26d18	Non-AI startups	Iværksætteri uden AI
+24149a	Bio and AI	Bio og AI
+9f266e	AI and hardware	AI og hardware
+3572de	Mentor Q&A	Spørg en mentor
+c36984	Pitch event	Pitcharrangement
+33f4e6	Non-AI	Uden AI
+32ac6e	In person	Fysisk fremmøde
+8745d7	Participant	Deltager
+307f38	Co-founder	Medstifter
+e34099	Investor	Investor
+38cf01	Find co-founders	Find medstiftere
+9ca7c8	Mentor Q&A	Spørg en mentor
+ab08c8	Investor conversation	Samtale med investorer
+dd540a	Problem	Problem
+4d1b2e	Interviews	Interviews
+08229a	Scope	Omfang
+198ab4	Prototype	Prototype
+520246	Trial	Afprøvning
+524c65	Market	Marked
+fdcabc	Retrospective	Evaluering
+09731f	Funds and grants	Fonde og tilskud
+2b79e4	Incubators and accelerators	Inkubatorer og acceleratorer
+3626ca	Competitions and awards	Konkurrencer og priser
+c70af8	Investors	Investorer
+73387c	Events and pitching	Arrangementer og pitch
+701002	Loans and co-financing	Lån og medfinansiering
+5e2bbe	Tools and startup services	Værktøjer og iværksætterservices
+ae9434	Research summaries	Forskningsoversigter
+84f916	Collaboration and rights	Samarbejde og rettigheder
+fabf26	Name	Navn
+e8ed19	)	)
+e6d90f	Type	Type
+2ca810	Topic	Emne
+35a0b1	Save draft	Gem kladde
+6a57d1	Done	Færdig
+3d203b	Content	Indhold
+0fc92d	Hide	Skjul
+b08bab	Deadline	Frist
+154afe	Event	Arrangement
+54428c	Format	Format
+bf0093	Focus	Fokus
+3f4207	Apply	Søg
+fd1c84	Saved.	Gemt.
+275ba9	Public demo link (optional)	Offentligt link til præsentation (valgfrit)
+db7bee	Display name	Vist navn
+5ad3a2	Publish course	Udgiv kursus
+fa64fd	Course name	Kursusnavn
+041fc4	Search members	Søg efter medlemmer
+4a2f5a	Start a discussion	Start en diskussion
+b281da	Awaiting reply	Afventer svar
+6d54a9	Draft	Kladde
+08ffc2	Open for applications	Åben for tilmelding
+1d9e95	Applications closed	Tilmelding lukket
+3116c6	Pending review	Afventer vurdering
+cd84b7	More information needed	Mangler oplysninger
+f914e0	Waitlist	Venteliste
+a48654	Accepted	Optaget
+6d1ca2	Not a fit	Ikke et match
+20598e	Accepted	Accepteret
+b5aa24	Shown	Vist
+0e4fc2	Hidden	Skjult
+464bd4	Voting	Afstemning i gang
+907100	Approved	Godkendt
+5e8911	Handled	Behandlet
+cf6042	Submitted	Indsendt
+249aff	Sessions and applications	Forløb og tilmelding
+1b9617	Find an event and check its times, eligibility and deliverables.	Find et arrangement, og tjek tider, krav og leverancer.
+b0e48f	Find co-founders	Find medstiftere
+a41018	Browse member profiles that people chose to share, by interest and skill.	Se de medlemsprofiler, folk har valgt at dele, efter interesse og kompetence.
+2c1a00	Practise along the project stages, from the problem to user testing.	Øv dig gennem projektets faser, fra problemet til brugertest.
+27131a	Project discussions	Projektdiskussioner
+f2d6d2	Propose a collaboration, ask for feedback or log progress.	Foreslå et samarbejde, bed om feedback, eller notér fremskridt.
+23706a	Project workspace	Projektets arbejdsrum
+6c1e69	Form teams, submit results, and follow applications and gallery status.	Dan teams, indsend resultater, og følg ansøgninger og status i galleriet.
+e2ffaf	Project continuation and votes	Projekters videreførelse og afstemninger
+e818a3	Review Callback applications, votes and progress.	Gennemgå ansøgninger, afstemninger og fremskridt for Genstart.	核对再出发申请、表决和进展。
+fde2c8	Startup resources	Ressourcer for iværksættere
+69c4f8	Find official opportunities by region, stage and type.	Find officielle muligheder efter region, fase og type.
+1ebe21	See source	Se kilde
+b758e0	Something went wrong	Noget gik galt
+23371e	Saved, but the list did not refresh. Please reload.	Gemt, men listen blev ikke opdateret. Genindlæs venligst.
+f39b45	Network problem. Please try again later.	Netværksfejl. Prøv igen senere.
+45270d	Fill in all four scores, or leave them all empty.	Udfyld alle fire karakterer, eller lad dem alle være tomme.
+81f5f3	Working…	Arbejder…
+ce3cc5	Record	Registrering
+349ac3	Review scores	Bedømmelse
+e9d01c	See resource details	Se detaljer om ressourcen
+c5b305	Profile updated.	Profilen er opdateret.
+dab8f3	My member profile	Min medlemsprofil
+fad3e7	Fields and skills	Fagområder og kompetencer
+a6fe3f	City or time zone	By eller tidszone
+dd125c	What kind of collaboration are you looking for?	Hvilket samarbejde søger du?
+2b4eea	Portfolio or professional profile link (optional)	Link til portefølje eller faglig profil (valgfrit)
+2fa257	Show the fields above in the member directory	Vis felterne ovenfor i medlemsoversigten
+d13a2d	I accept contact requests on the site that include a specific question	Jeg tager imod henvendelser på siden, når de indeholder et konkret spørgsmål
+6c6424	Save member profile	Gem medlemsprofil
+c39983	Session saved.	Forløbet er gemt.
+7347f9	Edit session	Redigér forløb
+9e6f05	Add a session	Tilføj et forløb
+e87c34	Venue format	Mødeform
+a97bf2	Tool track	Værktøjsspor
+1bf4a1	As described for this session	Som beskrevet for dette forløb
+1475f6	AI sprint (participants need a paid subscription)	AI-sprint (deltagere skal have et betalt abonnement)
+22f160	Non-AI sprint (no subscription needed)	Sprint uden AI (intet abonnement nødvendigt)
+bec534	Session name	Forløbets navn
+629166	Start date	Startdato
+1f7a09	End date	Slutdato
+46dab9	Location or time zone	Sted eller tidszone
+26f7a7	Audience places (pitch events only, up to 500)	Pladser til publikum (kun pitcharrangementer, højst 500)
+4a34b7	Participant places	Deltagerpladser
+5df1c3	Eligibility, tools and time commitment	Krav, værktøjer og tidsforbrug
+9f3b77	Deliverables and support	Leverancer og støtte
+855589	Application status	Tilmeldingsstatus
+3bcb9b	Open applications to this site's audience	Åbn tilmelding for sidens brugere
+ee3769	Close applications	Luk tilmelding
+38d48f	Save session	Gem forløb
+01b3e3	The data cannot be loaded right now.	Data kan ikke hentes lige nu.
+f4bddf	Sign in to apply, form teams and collaborate.	Log ind for at søge, danne teams og samarbejde.
+a0d38e	Loading events and projects…	Henter arrangementer og projekter…
+5e8847	See events, find people to work with and put your results in front of real users.	Se arrangementer, find nogen at arbejde med, og afprøv jeres resultater på rigtige brugere.
+cc838f	Organiser dashboard	Arrangørpanel
+3c0049	Manage sessions, reviews, resources and scoring.	Administrér forløb, vurderinger, ressourcer og bedømmelser.
+8fff41	Startup sprint applications	Tilmelding til iværksættersprint
+177f3f	When an event opens, you can see its sessions, places, conditions and what you will actually take away.	Når et arrangement åbner, kan du se forløb, pladser, betingelser og hvad du faktisk får med dig.
+4c5c6a	Filter by tool track	Filtrér efter værktøjsspor
+891238	All tracks	Alle spor
+757979	{0} track	{0}-spor
+c54205	Track	Spor
+c02196	No sessions match this filter.	Ingen forløb passer til filteret.
+ee1945	participant places	deltagerpladser
+4a9fce	AI sprint · paid AI subscription required	AI-sprint · betalt AI-abonnement påkrævet
+8e9cac	Non-AI sprint · no subscription needed	Sprint uden AI · intet abonnement nødvendigt
+c60c22	Tools as described for this session	Værktøjer som beskrevet for forløbet
+7ff6b2	· Observers: up to	· Observatører: højst
+9e3e3b	people	personer
+7aa441	See session and apply	Se forløbet, og søg
+915cf3	Enter the event venue	Gå til arrangementets mødested
+b4c553	Audience places for this session: {0}	Pladser til publikum i dette forløb: {0}
+ed4eaa	Audience places for this session	Pladser til publikum i dette forløb
+5ed430	The observer limit is two people or a third of the participant places, whichever is smaller.	Grænsen for observatører er to personer eller en tredjedel af deltagerpladserne, alt efter hvad der er mindst.
+47e75d	Observers cannot vote.	Observatører har ikke stemmeret.
+801563	Applications for this sprint	Ansøgninger til dette forløb
+896181	Application submitted. You can follow its status in the project workspace.	Ansøgningen er sendt. Du kan følge status i projektets arbejdsrum.
+0784b5	Submit application for this sprint	Send ansøgning til dette forløb
+5bb2ea	Name for registration (checked at sign-in on the day)	Navn til tilmelding (tjekkes ved fremmøde)
+8e9fee	Contact email	Kontakt-e-mail
+3f65ff	Hours available per week	Timer til rådighed om ugen
+dbf9ae	I have at least one paid AI subscription I can use for this sprint	Jeg har mindst ét betalt AI-abonnement, som jeg kan bruge i forløbet
+7716a3	Skills you can contribute	Kompetencer, du kan bidrage med

@@ -1,0 +1,197 @@
+# batch 9: venue (rest), API venue messages, funding calendar (start)
+dd1326	Connection restored	Forbindelsen er genoprettet
+f19ceb	The connection ended. Rejoin from your agenda	Forbindelsen blev afbrudt. Gå ind igen fra din dagsorden
+340fca	Media connected	Medier forbundet
+31c430	Device or playback permission not available. Check your browser permissions and try again	Enhed eller afspilning er ikke tilladt. Tjek browserens tilladelser, og prøv igen
+d7b3a6	In this session ·	I dette forløb ·
+78627a	Play sound	Afspil lyd
+f96a7d	Resume video	Genoptag video
+e19521	Audio only	Kun lyd
+558be6	Mute microphone	Slå mikrofonen fra
+7213cd	Unmute microphone	Slå mikrofonen til
+2faff8	Turn camera off	Slå kameraet fra
+0b1147	Turn camera on	Slå kameraet til
+c1ecad	Stop sharing	Stop deling
+45cd55	Share screen	Del skærm
+ca709d	Reconnect	Opret forbindelse igen
+42aea9	Some groups did not receive the presentation. Check the network and send it again	Nogle grupper modtog ikke præsentationen. Tjek netværket, og send den igen
+c3af0e	Please allow sharing the presentation screen and microphone	Tillad deling af præsentationsskærm og mikrofon
+f2bcde	Stop sending the presentation	Stop udsendelsen af præsentationen
+ab1a5c	Share the presentation and the host's voice	Del præsentationen og værtens stemme
+1c6d77	Say something and check that the volume bar moves.	Sig noget, og tjek, at lydbjælken bevæger sig.
+266ef2	Cannot access your devices. Check microphone and camera permissions.	Kan ikke få adgang til dine enheder. Tjek tilladelserne til mikrofon og kamera.
+452704	Test your devices before entering	Test dine enheder, før du går ind
+c90063	Test camera and microphone	Test kamera og mikrofon
+14c849	Test microphone only	Test kun mikrofon
+eef280	Camera preview	Forhåndsvisning fra kamera
+fd814e	Device test finished	Enhedstesten er slut
+f158c8	End device test	Afslut enhedstest
+fc3d40	Not tagged	Ikke mærket
+70e364	No idea yet · direction open	Ingen idé endnu · retning åben	暂无创意 · 方向待定
+7dd65f	Builder · product development	Bygger · produktudvikling	执行者 · 产品开发
+27aa1a	Seller · sales	Sælger · salg	销售者 · 销售
+df1c26	First choose a member with an idea to create a team.	Vælg først et medlem med en idé for at oprette et team.	请先选择有创意的成员创建团队。
+7731c3	Invalid origin	Ugyldig oprindelse
+1c3f08	Please sign in to an existing account	Log ind på en eksisterende konto
+5e2a5e	Only members registered for this session and the hosts	Kun medlemmer, der er tilmeldt forløbet, og værterne
+4f9300	Only the lead host can create a rehearsal from the live event	Kun hovedværten kan oprette en prøve ud fra det rigtige arrangement
+70d932	The schedule has been updated. Act on the latest state	Planen er opdateret. Følg den seneste status
+4d0a34	Group admin	Gruppeadministrator
+d028e5	{0} · lead host	{0} · hovedvært
+1cf6ca	· lead host	· hovedvært
+dd1cb6	Please confirm your registered name	Bekræft dit tilmeldte navn
+48b456	Please check in again on this device	Tjek ind igen på denne enhed
+8e8f9b	Only the sprint's lead host can publish team groups	Kun sprintets hovedvært kan offentliggøre teamopdelingen
+c30b9d	The groups have been updated. Preview again	Grupperne er opdateret. Se forhåndsvisningen igen
+cb38fa	Select members and assign each person only once	Vælg medlemmer, og fordel hver person én gang
+4f2497	The list has changed. Preview again	Listen er ændret. Se forhåndsvisningen igen
+2262c3	First move that group's members into a valid team, and keep each group's founder	Flyt først gruppens medlemmer til et gyldigt team, og behold hver gruppes stifter
+d9c404	Each idea team can have only one idea owner	Hvert idéteam kan kun have én idéejer	每个创意团队只能有一位创意发起人
+38a95e	Please check in	Tjek ind
+ffe558	Finish the previous session first	Afslut det forrige møde først
+ef1d67	Ask for help	Bed om hjælp
+08a15a	Check-in status has changed	Status for indtjekning er ændret
+950045	Follow the latest agenda	Følg den seneste dagsorden
+37cfb2	Choose the other person	Vælg den anden person
+3c1bed	Choose what happens next	Vælg, hvad der skal ske bagefter
+5e7962	You cannot request an after-session talk right now	Du kan ikke bede om en samtale efter forløbet lige nu
+7d0fa6	A request is already waiting	Der venter allerede en anmodning
+6fe211	No invitations waiting	Ingen ventende invitationer
+4230b3	The plan has been updated. Please try again	Planen er opdateret. Prøv igen
+c45046	Group not found	Gruppen blev ikke fundet
+c5b9d1	You cannot ask to visit groups right now	Du kan ikke bede om at besøge grupper lige nu
+2305ed	Only this group can receive the request	Kun denne gruppe kan modtage anmodningen
+e32233	Group rights needed	Kræver rettigheder til gruppen
+edabb3	Free slot requested · {0}	Ledig plads ønsket · {0}
+84e28a	Free slot requested ·	Ledig plads ønsket ·
+0b1e96	Admin rights needed	Kræver administratorrettigheder
+3aebdd	Not in this group	Ikke i denne gruppe
+fd1830	Scheduling rights for this session needed	Kræver ret til at planlægge i dette forløb
+ae831f	What is affected has changed. Please confirm again	Det, der påvirkes, er ændret. Bekræft igen
+d8383e	Choose a member of this session	Vælg et medlem af forløbet
+639d1f	Choose a member who has checked in	Vælg et medlem, der har tjekket ind
+18c61c	Not checked in yet	Ikke tjekket ind endnu
+a154e2	The member has left the stage	Medlemmet har forladt scenen
+e04570	The stage is not ready yet	Scenen er ikke klar endnu
+ee0dbe	Only meetings that have not started can be changed	Kun møder, der ikke er startet, kan ændres
+689dee	The change clashes with other meetings	Ændringen støder sammen med andre møder
+44ce0b	Choose a mentor and the person booking	Vælg en mentor og den, der booker
+d4a278	This round already has a booking	Runden har allerede en aftale
+5cd9c4	This slot has already started	Pladsen er allerede startet
+20c62f	Choose a registered participant	Vælg en tilmeldt deltager
+ed22b2	Already waiting or on stage	Venter allerede eller er på scenen
+2af3fd	It is the next person's turn, or the stage is full	Det er den næstes tur, eller scenen er fuld
+80330b	This meeting cannot be extended	Mødet kan ikke forlænges
+a7ea08	Extending would use up later bookings. Arrange a follow-up first	En forlængelse vil optage senere aftaler. Aftal først en opfølgning
+23b441	Another scheduler has updated the plan	En anden planlægger har opdateret planen
+8b1da3	This can only be set up before rotation starts	Det kan kun indstilles, før rotationen starter
+167757	Choose a valid group	Vælg en gyldig gruppe
+f63a77	The main room is reserved for the lead host. Choose a discussion group	Hovedrummet er forbeholdt hovedværten. Vælg en diskussionsgruppe
+341036	The successor is offline. Choose a stand-in or someone to take over first	Efterfølgeren er offline. Vælg først en stedfortræder eller en, der kan overtage
+c849f4	No meeting in progress	Intet møde i gang
+e9c403	Both sides need to agree first	Begge parter skal sige ja først
+a31f6f	After-session talks are not available	Samtaler efter forløbet er ikke tilgængelige
+41a21f	Both people need to leave their other meetings first	Begge skal først forlade deres andre møder
+ec35e7	This round cannot be joined	Runden kan ikke tilgås
+2d6608	The other person is not ready to join yet	Den anden person er ikke klar endnu
+63ff64	Waiting for the lead host to hand over	Venter på, at hovedværten overdrager
+e60b74	This round has closed	Runden er lukket
+99e513	Starting early needs both sides to agree separately	Tidlig start kræver, at begge parter siger ja hver for sig
+02a22b	A meeting is still in progress	Et møde er stadig i gang
+a861f6	Media for private conversations is not set up	Medier til private samtaler er ikke opsat
+e2b1ca	This meeting has ended	Mødet er slut
+44b378	The previous session is wrapping up. Try again shortly	Det forrige møde er ved at slutte. Prøv igen om lidt
+6eb561	The schedule just changed. Please confirm again	Planen er lige ændret. Bekræft igen
+4c7072	This group has already handed over	Gruppen har allerede overdraget
+ac0e6a	Waiting for the event schedule	Venter på arrangementets plan
+bf577b	Join approved meetings from your personal agenda	Gå til godkendte møder fra din personlige dagsorden
+51d3ed	Your team has changed. Please join again	Dit team er ændret. Gå ind igen
+754bc4	Left	Har forladt
+b1f845	Status not confirmed	Status ikke bekræftet
+ff7fb6	Still in the previous session	Stadig i det forrige møde
+97fd07	Both connected	Begge er forbundet
+f2e7f3	Pitch stage	Pitchscene
+3734a9	Groups	Grupper
+3b5201	Waiting for the presentation	Venter på præsentationen
+7a3795	Team	Team
+d255e1	The venue was just updated. Please try again	Mødestedet er lige opdateret. Prøv igen
+4e6ece	Invalid action details	Ugyldige oplysninger til handlingen
+1d8007	The venue service is not available right now	Mødestedets tjeneste er ikke tilgængelig lige nu
+e7c6f0	{0} · rehearsal	{0} · prøve
+727dde	· rehearsal	· prøve
+ad781b	Publish this session's schedule first	Offentliggør først forløbets plan
+003c3e	Event not found	Arrangementet blev ikke fundet
+6f593b	The media service is not set up. You can still use the agenda, check-in and ask for help.	Medietjenesten er ikke opsat. Du kan stadig bruge dagsordenen, tjekke ind og bede om hjælp.
+01f62e	Media for this meeting is closed. End the round or request a follow-up	Mødets medier er lukket. Afslut runden, eller bed om en opfølgning
+24ebc6	The scheduling service is offline. Please join later	Planlægningstjenesten er offline. Gå ind senere
+dd14f1	The presentation's audio and video are connected	Præsentationens lyd og billede er forbundet
+7d4d5d	A founder allowance and project development funds. Check the education requirements, time commitment and when the company must be founded.	Iværksætterløn og midler til projektudvikling. Tjek kravene til uddannelse, tidsforbrug og tidspunktet for stiftelse af virksomheden.
+60d949	Amount	Beløb
+d26d63	DKK 27,500/month × 12 + DKK 100,000	27.500 kr./md. × 12 + 100.000 kr.
+4d773e	Project funding for DTU's startup community. Check your link to the university and the current call's conditions.	Projektmidler til DTU's iværksættermiljø. Tjek din tilknytning til universitetet og betingelserne i det aktuelle opslag.
+2c896a	DKK 15,000 to 150,000 (application: 120,000)	15.000 til 150.000 kr. (ansøgt: 120.000)
+e20ae6	Assessment criteria (official wording)	Bedømmelseskriterier (officiel ordlyd)
+1b0e7f	Four criteria: novelty (whether the idea clearly differs from what exists, through new technology or a new use of existing technology), impact (whether the startup's benefit to society is clear, for example the UN Sustainable Development Goals or universal design), feasibility (whether the idea is realistic, can be built and can be sold) and diversity (whether the team mixes genders and skills). The page does not say how a one-person team is judged on diversity	Fire kriterier: nyhedsværdi (om idéen klart adskiller sig fra det eksisterende gennem ny teknologi eller en ny brug af eksisterende teknologi), effekt (om virksomhedens gavn for samfundet er klar, for eksempel FN's verdensmål eller universelt design), gennemførlighed (om idéen er realistisk, kan bygges og kan sælges) og mangfoldighed (om teamet blander køn og kompetencer). Siden oplyser ikke, hvordan et team på én person bedømmes på mangfoldighed
+68d1c6	What the money can be used for (official wording)	Hvad pengene kan bruges til (officiel ordlyd)
+1e44dc	Can be used for: prototype materials; developing and testing prototypes; relevant conferences and travel; external expertise (consultants, developers, manufacturers); equipment rental; specialised software or hardware. Cannot be used for: salaries; day-to-day operations; ordinary office supplies; everyday office IT hardware, phones and similar; food and drink. You must submit: a two-page description of the startup, a budget (on the official template), a team photo and contact details for all members. Applications go only through the online form; emailed or late applications may not be reviewed. Applications missing required documents such as the budget count as incomplete and may not be reviewed, and documents usually cannot be added after the deadline	Kan bruges til: materialer til prototyper; udvikling og test af prototyper; relevante konferencer og rejser; ekstern ekspertise (konsulenter, udviklere, producenter); leje af udstyr; specialiseret software eller hardware. Kan ikke bruges til: løn; daglig drift; almindelige kontorartikler; almindeligt kontor-it-udstyr, telefoner og lignende; mad og drikke. Du skal indsende: en beskrivelse af virksomheden på to sider, et budget (på den officielle skabelon), et teambillede og kontaktoplysninger på alle medlemmer. Ansøgninger sendes kun via onlineformularen, og ansøgninger sendt pr. e-mail eller for sent bliver måske ikke behandlet. Ansøgninger uden obligatoriske dokumenter som budgettet regnes som ufuldstændige og bliver måske ikke behandlet, og dokumenter kan normalt ikke eftersendes efter fristen
+0656ce	Micro-grants for student founders. Check eligibility through your school and which route applies with or without a company.	Mikrolegater til studerende iværksættere. Tjek betingelserne via dit studiested, og hvilken ansøgningsvej der gælder med eller uden virksomhed.
+c7385e	Up to DKK 60,000 (application: 60,000 + 15,000 own funding)	Op til 60.000 kr. (ansøgt: 60.000 + 15.000 i egenfinansiering)
+65fa73	Guide to co-founder and project eligibility	Guide til betingelser for medstiftere og projekter
+8d2ddc	To be confirmed	Skal bekræftes
+274caf	Compares team size, academic affiliation and joint application rules. Key programmes include BII Venture Lab, SOSV, Hello Tomorrow, Nucleate and EIT Jumpstarter.	Sammenligner teamstørrelse, akademisk tilknytning og regler for fælles ansøgning. Vigtige programmer er blandt andet BII Venture Lab, SOSV, Hello Tomorrow, Nucleate og EIT Jumpstarter.
+0d387a	Compiled from this calendar's cards and official pages	Samlet fra kalenderens kort og officielle sider
+b4b3da	How to register a Danish ApS	Sådan registrerer du et dansk ApS
+09ff46	Before founding a company, check capital, registration, eligibility and official procedures.	Tjek kapital, registrering, betingelser og officielle procedurer, før du stifter en virksomhed.
+44b663	How startup grants count staff costs	Sådan opgør iværksætterstøtte lønudgifter
+fbb60c	Check staff allowances, eligible staff costs, co-financing rates and when the money actually arrives.	Tjek godtgørelser, støtteberettigede lønomkostninger, medfinansieringsandele, og hvornår pengene faktisk udbetales.
+f6ee07	Compiled from this calendar's cards and the official guidelines	Samlet fra kalenderens kort og de officielle retningslinjer	整理自本日历各卡片和官方指南
+4dffdd	Individuals can ask	Enkeltpersoner kan henvende sig
+26592a	Foundation programme. Check the rounds and this round's deadline.	Fondsprogram. Tjek runderne og fristen for denne runde.
+66f0c0	This round's deadline (before 1 Nov)	Frist for denne runde (før 1. nov.)
+d412e2	Next round (yearly cycle)	Næste runde (årlig rytme)
+564762	Usually DKK 20,000 to 50,000	Typisk 20.000 til 50.000 kr.
+c9645b	Registered entity required	Kræver registreret virksomhed
+8e53ee	A specific research challenge on healthy ageing. Read the call topic and guide.	En specifik forskningsudfordring om sund aldring. Læs opslagets emne og vejledning.
+3f198a	Proposal deadline (17:00 Copenhagen time)	Frist for forslag (kl. 17.00 dansk tid)
+fb01dd	Up to €4M per project (more if justified)	Op til 4 mio. € per projekt (mere, hvis det begrundes)
+fd219e	Small top-up also available	Mulighed for et mindre supplement
+082c59	Booster grant of up to €50,000, only for testing the commercial potential of research results (a top-up option after receiving Pathfinder funding, not part of the main application)	Booster grant på op til 50.000 €, kun til afprøvning af forskningsresultaters kommercielle potentiale (en supplerende mulighed efter at have fået Pathfinder-støtte, ikke en del af hovedansøgningen)
+f33756	EUIPO SME Fund 2026: Voucher 3 (patents)	EUIPO SME Fund 2026: Voucher 3 (patenter)
+eaa040	Rolling until 2026-12-04 or until funds run out	Løbende indtil 2026-12-04, eller til midlerne er brugt
+36900d	Voucher 3 deadline (or when funds run out)	Frist for Voucher 3 (eller når midlerne er brugt)
+79275d	Coverage	Dækning
+8761aa	The official site says IP application fees are refunded up to 75% (IP Scan up to 90%), varying by country or region. It does not state the exact rate or cap for patents (read 16 Oct 2026)	Den officielle side oplyser, at ansøgningsgebyrer for IP-rettigheder refunderes med op til 75 % (IP Scan op til 90 %), afhængigt af land eller region. Den angiver ikke den præcise sats eller det præcise loft for patenter (læst 16. okt. 2026)
+23fd43	Other vouchers	Andre vouchers
+8da076	Voucher 1 (IP Scan) and Voucher 2 (trademarks and designs) have used their 2026 budget and will reopen in 2027	Voucher 1 (IP Scan) og Voucher 2 (varemærker og design) har brugt budgettet for 2026 og åbner igen i 2027
+6c8df3	United States	USA
+a205a2	Winter 2027 regular deadline (20:00 Copenhagen time)	Almindelig frist for Winter 2027 (kl. 20.00 dansk tid)
+381caa	Eligibility	Betingelser
+9c5cc0	A long-standing public policy: founders of any nationality, no need to register the company in the US first, and teams from any country have been accepted for years. You do not need a company before applying, and solo founders can apply (the FAQ says YC often accepts solo founders, while recommending a co-founder)	En fast og offentlig politik: stiftere af enhver nationalitet, intet krav om først at registrere virksomheden i USA, og teams fra alle lande er blevet optaget i mange år. Du behøver ikke en virksomhed, før du søger, og stiftere alene kan søge (FAQ'en skriver, at YC ofte optager stiftere alene, men anbefaler en medstifter)
+1e2e79	Winter 2027 batch: regular deadline 2 November at 8 pm (Pacific time), with decisions by 11 December for applications on time. Late applications are still considered, with no promised reply time. The batch itself runs January to March 2027 in San Francisco	Winter 2027-holdet: almindelig frist 2. november kl. 20 (stillehavstid), og ansøgninger, der kommer til tiden, får svar inden 11. december. Sene ansøgninger behandles stadig, men uden løfte om svartid. Selve forløbet finder sted januar til marts 2027 i San Francisco
+37e239	Interviews and decisions	Interviews og afgørelser
+2cb1fa	The page says interviews are mostly by video in November and December, usually with a decision and detailed feedback the same day. Accepted companies get the investment straight away, without waiting for the batch to start. You can also apply now for a later batch (spring, summer or autumn); see Early Decision on the official site. The batch runs in person in San Francisco from January to March, starting with a three-day in-person kickoff	Siden skriver, at interviews mest foregår over video i november og december, som regel med afgørelse og detaljeret feedback samme dag. Optagne virksomheder får investeringen med det samme uden at vente på, at forløbet starter. Du kan også søge nu til et senere hold (forår, sommer eller efterår), se Early Decision på den officielle side. Forløbet foregår fysisk i San Francisco fra januar til marts og starter med en tredages fysisk opstart
+be5ba3	Investment terms	Investeringsvilkår
+34c0eb	Standard deal of $500,000 in two parts: $125,000 for a fixed 7% stake, plus $375,000 on an uncapped MFN SAFE that converts in a later round, so total dilution is higher than "about 7%". Companies registered outside the US must set up a parent company in the US, Canada, the Cayman Islands or Singapore after acceptance (the official site does not name Delaware)	Standardaftale på 500.000 $ i to dele: 125.000 $ for en fast ejerandel på 7 % plus 375.000 $ på en MFN SAFE uden loft, der konverteres i en senere runde, så den samlede udvanding er højere end "cirka 7 %". Virksomheder registreret uden for USA skal oprette et moderselskab i USA, Canada, Caymanøerne eller Singapore efter optagelse (den officielle side nævner ikke Delaware)
+4acbc2	Location	Sted
+cbbdc5	You need to move to San Francisco for about three months during the batch: a three-day in-person kickoff plus weekly meetups	Du skal flytte til San Francisco i cirka tre måneder under forløbet: tre dages fysisk opstart plus ugentlige møder
+2869d9	Extra benefits	Ekstra fordele
+faef03	The official site now lists more than $12M in free credits and discounts per YC company (including OpenAI, Anthropic, AWS, Google Cloud, Azure and Stripe), which directly lowers compute and tool costs for AI startups	Den officielle side angiver nu mere end 12 mio. $ i gratis kreditter og rabatter per YC-virksomhed (blandt andet OpenAI, Anthropic, AWS, Google Cloud, Azure og Stripe), hvilket direkte sænker udgifterne til beregningskraft og værktøjer for AI-virksomheder
+0d7440	⭐ Deadline 20 Nov · confirm individual eligibility by email first	⭐ Frist 20. nov. · bekræft først personlige betingelser via e-mail
+185dd4	Deadline for this round	Frist for denne runde
+b1c5a7	What it offers	Hvad den giver
+e4abf5	Low-interest loans for physical product and technology development projects that benefit Danish industry, or capital in exchange for an ownership stake (the fund's site: loans or capital injections in exchange for ownership). Amounts are not published	Lån på gode vilkår til udvikling af fysiske produkter og teknologi, der gavner dansk industri, eller kapital mod en ejerandel (fondens side: lån eller kapitalindskud mod ejerandele). Beløbene er ikke offentliggjort
+2d6509	Deadlines	Frister
+7d4c3a	Four deadlines in 2026: 27 Mar, 22 May, 21 Aug and 20 Nov (official application page), the next being Friday 20 Nov 2026 (no time given). The site also says the board meets four times a year, usually in April, May, August and November. The May, August and November meetings would have to fall in the 9 to 10 days left in the month after each deadline, while the page also says the secretary screens first, board members review individually and the next board meeting decides. Taken together this does not add up, so the page does not make clear which meeting handles the 20 Nov round or when you get an answer. Reply times also differ: the FAQ says a decision 4 to 6 weeks after the deadline, the main text says 1 to 2 weeks after the board meeting, so allow 4 to 6 weeks. The site says deadlines change every year, and 2027 dates are not published	Fire frister i 2026: 27. marts, 22. maj, 21. august og 20. november (den officielle ansøgningsside), hvor den næste er fredag den 20. november 2026 (uden klokkeslæt). Siden skriver også, at bestyrelsen mødes fire gange om året, typisk i april, maj, august og november. Møderne i maj, august og november skulle så ligge i de 9 til 10 dage, der er tilbage af måneden efter hver frist, mens siden også skriver, at sekretæren sorterer først, at bestyrelsesmedlemmerne vurderer hver for sig, og at det næste bestyrelsesmøde beslutter. Samlet hænger det ikke sammen, så siden gør det ikke klart, hvilket møde der behandler runden 20. november, eller hvornår du får svar. Svartiderne varierer også: FAQ'en skriver en afgørelse 4 til 6 uger efter fristen, brødteksten 1 til 2 uger efter bestyrelsesmødet, så regn med 4 til 6 uger. Siden skriver, at fristerne ændres hvert år, og datoerne for 2027 er ikke offentliggjort
+ff792e	Review process	Behandlingsproces
+7d8d74	The fund's secretary first checks whether the application falls within the fund's statutes and rejects it at once if not. Applications that pass are reviewed by each board member and decided at the next board meeting. Results are sent directly 1 to 2 weeks after the board meeting (page wording)	Fondens sekretær tjekker først, om ansøgningen ligger inden for fondens vedtægter, og afviser den med det samme, hvis ikke. Ansøgninger, der går videre, vurderes af hvert bestyrelsesmedlem og afgøres på det næste bestyrelsesmøde. Resultatet sendes direkte 1 til 2 uger efter bestyrelsesmødet (sidens ordlyd)
+5d29c2	The fund's site does not limit who can apply. The application page only says "you can apply for a loan or capital injection" and asks you to first confirm the project fits the fund's statutes and scope. The third-party site Legatbogen says "individuals, companies being set up and established businesses can all apply" (not verified). Nationality is not mentioned. The application FAQ has the questions "can I apply again after receiving funding" and "can I apply again after a rejection", but the answers were not read this time	Fondens side begrænser ikke, hvem der kan søge. Ansøgningssiden skriver kun, at "man kan søge om lån eller kapitalindskud", og beder dig først bekræfte, at projektet passer til fondens vedtægter og område. Tredjepartssiden Legatbogen skriver, at "privatpersoner, virksomheder under etablering og etablerede virksomheder kan søge" (ikke kontrolleret). Nationalitet nævnes ikke. Ansøgningens FAQ har spørgsmålene "kan jeg søge igen efter at have fået støtte" og "kan jeg søge igen efter et afslag", men svarene blev ikke læst denne gang
+7a947a	Documents	Materiale
+75051b	An online application form with "a complete description of the project or product" (official wording). A motivation letter and CV are mentioned only by the third-party site Legatbogen, not on this official page	En onlineansøgningsformular med "en fyldestgørende beskrivelse af projektet eller produktet" (officiel ordlyd). Motiveret ansøgning og CV nævnes kun af tredjepartssiden Legatbogen, ikke på denne officielle side
+529594	Event participation	Deltagelse i arrangement
+218205	⭐ Thu 8 Oct · free · no CVR number needed	⭐ Tors. 8. okt. · gratis · intet CVR-nummer krævet
+c58b8c	Date and place	Dato og sted
+e76fde	Thursday 8 Oct 2026, 09:00 to 12:00 · Kongens Lyngby, Microsoft building (Kanalvej 7), hosted by DTU Science Park	Torsdag 8. okt. 2026, kl. 9.00 til 12.00 · Kongens Lyngby, Microsofts bygning (Kanalvej 7), arrangeret af DTU Science Park
+b70b14	A reverse pitch: investors, funds and advisers pitch to startups. First round 09:40 to 10:10, second round 10:40 to 11:00, then open networking and one-to-one meetings from 11:00 to 12:00	En omvendt pitch: investorer, fonde og rådgivere pitcher for virksomhederne. Første runde kl. 9.40 til 10.10, anden runde kl. 10.40 til 11.00 og derefter fri netværking og enkeltmøder kl. 11.00 til 12.00
+131127	Participants listed on the official site	Deltagere nævnt på den officielle side
+144b30	ANTLER, BII, byFounders, Chr. Nielsen Fonden, DanBAN, EIFO, Hands on mikrofonden, Innovationsfonden, Inno Vayt, Kapital & Connect, Keystones, Kompas Ventures, Kring Ventures, Node VC, Noon Ventures, Nordic Alpha Partners, North Pine Advisory, PSV Hafnium, PSV Tech, Republic, The Footprint Firm, 1st Mile	ANTLER, BII, byFounders, Chr. Nielsen Fonden, DanBAN, EIFO, Hands on mikrofonden, Innovationsfonden, Inno Vayt, Kapital & Connect, Keystones, Kompas Ventures, Kring Ventures, Node VC, Noon Ventures, Nordic Alpha Partners, North Pine Advisory, PSV Hafnium, PSV Tech, Republic, The Footprint Firm, 1st Mile
+21cacd	Cost and eligibility	Pris og betingelser

@@ -1,0 +1,261 @@
+# batch 6: factory.tsx (part 2), flow.tsx, tools.tsx, API messages
+a7cfc4	Not written	Ikke skrevet
+8e5bab	Open email	Åbn e-mail
+1874e9	Write email	Skriv e-mail
+872d52	Email draft to "	E-mailkladde til "
+168b98	"	"
+81fea7	Email language	E-mailens sprog
+913fe5	Recipient	Modtager
+e77748	The source page has no public email address. Open the source to look for one	Kildesiden har ingen offentlig e-mailadresse. Åbn kilden, og led efter en
+ad7c3d	Message, you can edit it directly	Tekst, du kan redigere den direkte
+a4160c	Email draft saved.	E-mailkladden er gemt.
+81c245	Copy email	Kopiér e-mail
+c99734	Open in email app	Åbn i mailprogram
+f882ed	Rewrite in Chinese	Omskriv på kinesisk
+441a29	Rewrite in English	Omskriv på engelsk
+83e703	This replaces the current draft.	Dette erstatter den nuværende kladde.
+2d27b2	Confirm rewrite	Bekræft omskrivning
+6bef16	Next: competitor analysis	Næste: konkurrentanalyse
+ae20a1	Next: suppliers and partners	Næste: leverandører og partnere
+2fd90c	Next: 4 Marketing	Næste: 4 Markedsføring
+08e966	Product category. It decides which kind of product the advice is based on. Generate again after changing it	Produktkategori. Den afgør, hvilken type produkter rådene bygger på. Lav indholdet igen, når du ændrer den
+3be0e7	Let the system decide	Lad systemet vælge
+8ad821	Generating the marketing plan, about 40 seconds	Laver markedsføringsplanen, cirka 40 sekunder
+50eb65	Generate marketing plan	Lav markedsføringsplan
+931805	Generate the marketing plan again	Lav markedsføringsplanen igen
+e2f54b	This replaces the current marketing plan and video scripts.	Dette erstatter den nuværende markedsføringsplan og videomanuskripterne.
+ba31c8	products: common tactics (summarised by the model, not checked online)	produkter: almindelige tilgange (opsummeret af modellen, ikke tjekket online)
+579650	Why it works	Hvorfor det virker
+8f30c5	Tactics per platform	Taktik for hver platform
+718f30	Platform	Platform
+1e9487	Content format	Indholdsformat
+d9b9ad	Frequency	Hyppighed
+e328bb	Opening line	Første linje
+ab15b2	Label it "AI-generated" when you post. Do not show features the product cannot do yet.	Mærk opslaget "AI-genereret", når du offentliggør det. Vis ikke funktioner, som produktet endnu ikke kan.
+9d7cf2	Click "Copy visual prompt" for a shot.	Klik på "Kopiér billedinstruktion" ved et klip.
+beada7	(video generation in the browser), paste and generate.	(videogenerering i browseren), indsæt, og generér.
+0b0bce	Put the shots together in order and add captions.	Sæt klippene sammen i rækkefølge, og tilføj tekster.
+b60bec	Time	Tid
+b1e8ae	Visual prompt	Billedinstruktion
+97d01c	Caption	Tekst
+df4af0	Copy visual prompt	Kopiér billedinstruktion
+315978	Copy the whole script	Kopiér hele manuskriptet
+bfdf43	Save results	Gem resultater
+7fce2c	/ 4 steps. This saves a text file you can open in Notepad or Word, with everything generated for this project so far.	/ 4 trin. Der gemmes en tekstfil, som kan åbnes i Notesblok eller Word, med alt, hvad der er lavet til projektet indtil nu.
+8da9db	Save all results to my computer	Gem alle resultater på min computer
+c24392	Back to the project	Tilbage til projektet
+427d85	No account needed	Ingen konto nødvendig
+c8149b	{0} seconds ago	for {0} sekunder siden
+6934bb	{0} minutes ago	for {0} minutter siden
+58cee8	{0} hours ago	for {0} timer siden
+a213f1	{0} days ago	for {0} dage siden
+cc775e	Use Founder2K to continue the project "{0}" with the step "{1}".	Brug Founder2K til at fortsætte projektet "{0}" med trinet "{1}".
+3f849b	Create a new project with the Founder2K template "{0}".	Opret et nyt projekt med Founder2K-skabelonen "{0}".
+5b82f4	Do this step now	Gør dette trin nu
+2efc57	Not done yet	Ikke gjort endnu
+9f61f8	Which project's progress to show	Hvilket projekts fremskridt der vises
+5d364b	No project, show the template only	Intet projekt, vis kun skabelonen
+b137ad	In sync with your AI tool. {0} of {1} steps done, last saved {2}.	Synkroniseret med dit AI-værktøj. {0} af {1} trin færdige, senest gemt {2}.
+c651e8	Cannot connect right now. Trying again.	Kan ikke oprette forbindelse lige nu. Prøver igen.
+d46e1c	How you know it is done	Sådan ved du, at det er færdigt
+e91d3e	Tools used	Værktøjer
+b63e80	Alternative: {0}	Alternativ: {0}
+e3db18	No external tools needed	Ingen eksterne værktøjer nødvendige
+5d9b97	You must do this yourself	Det skal du selv gøre
+730fd9	Where people get stuck	Hvor man typisk går i stå
+f9e473	Tested	Afprøvet
+504331	Run end to end on a real project on {0}	Gennemført på et rigtigt projekt den {0}
+4364de	Not yet run on a real project	Endnu ikke afprøvet på et rigtigt projekt
+7ba56b	Background knowledge	Baggrundsviden
+af48e9	items	punkter
+3b6a9e	Output of this step	Resultatet af dette trin
+cdc73e	Say this in Claude	Skriv dette i Claude
+ca4fb1	Copy this sentence	Kopiér sætningen
+cc78f1	Create a project on the website	Opret et projekt på hjemmesiden
+4d0055	Key	Nøgle
+8b1686	Username and password	Brugernavn og adgangskode
+98d3f9	{0} {1}	{0} {1}
+fb906f	The master password needs at least 10 characters.	Hovedadgangskoden skal have mindst 10 tegn.
+4d1072	The two master passwords do not match.	De to hovedadgangskoder er ikke ens.
+ccee67	Wrong master password.	Forkert hovedadgangskode.
+69a636	The vault holds at most 60 items.	Boksen kan højst indeholde 60 elementer.
+630996	Could not copy. Click "Show" and copy it yourself.	Kunne ikke kopiere. Klik på "Vis", og kopiér selv.
+f77b5f	My tools: platforms the templates use	Mine værktøjer: platforme, som skabelonerne bruger
+5d8e5f	This is a checklist. Tools marked "Direct authorisation" are connected in your own AI tool (in Claude, under Connectors in Settings). For tools marked "Key" or "Username and password", sign up and store the key or password in the vault below. Tick each one off when done.	Dette er en tjekliste. Værktøjer markeret "Direkte godkendelse" forbindes i dit eget AI-værktøj (i Claude under Connectors i Indstillinger). For værktøjer markeret "Nøgle" eller "Brugernavn og adgangskode" opretter du en konto og gemmer nøglen eller adgangskoden i boksen nedenfor. Afkryds hvert værktøj, når det er klar.
+59b091	Tool	Værktøj
+2f2524	How it connects	Forbindelse
+d959f0	Used in step	Bruges i trin
+a56734	Status	Status
+73824c	, alternative: {0}	, alternativ: {0}
+206774	Nothing to prepare	Intet at forberede
+b390fa	Ready	Klar
+2ebf6e	Not ready	Ikke klar
+12fa62	Mark as not ready	Markér som ikke klar
+9aadbb	Mark as ready	Markér som klar
+6ba20a	Vault	Boks
+8ea712	Keep keys, usernames and passwords for each platform in one place. They are encrypted on your device with your master password before upload, so Founder2K cannot see them. Item names and variable names are not encrypted.	Opbevar nøgler, brugernavne og adgangskoder til hver platform ét sted. De krypteres på din enhed med din hovedadgangskode, før de uploades, så Founder2K ikke kan se dem. Navne og variabelnavne krypteres ikke.
+49cba7	The master password is never uploaded and cannot be recovered. If you forget it, the only option is to empty the vault and start again.	Hovedadgangskoden uploades aldrig og kan ikke gendannes. Glemmer du den, er eneste mulighed at tømme boksen og starte forfra.
+494e13	Choose a master password, at least 10 characters	Vælg en hovedadgangskode på mindst 10 tegn
+f9aba8	Enter the master password again	Skriv hovedadgangskoden igen
+09d72a	Create vault	Opret boks
+c5d46a	The vault is locked. It holds	Boksen er låst. Den indeholder
+662bcb	items.	elementer.
+cba2d1	Master password	Hovedadgangskode
+5a3c8e	Unlock	Lås op
+b847cd	Emptying it deletes all	Tømning sletter alle
+c338d7	items, and this cannot be undone.	elementer, og det kan ikke fortrydes.
+bc07e4	Confirm empty	Bekræft tømning
+39a780	Forgot the master password? Empty the vault	Glemt hovedadgangskoden? Tøm boksen
+c64c25	Add an item	Tilføj et element
+2c0708	Download .env file	Download .env-fil
+d70801	Lock	Lås
+fe6f5b	For example: Stripe test key	For eksempel: Stripe-testnøgle
+75d4ab	Variable name (the name development tools use to read the key, optional)	Variabelnavn (navnet, udviklingsværktøjer bruger til at læse nøglen, valgfrit)
+ff9b27	For example: STRIPE_SECRET_KEY	For eksempel: STRIPE_SECRET_KEY
+777799	Username	Brugernavn
+c2d723	Variable names start with a capital letter and contain only capital letters, digits and underscores.	Variabelnavne starter med et stort bogstav og indeholder kun store bogstaver, tal og understregning.
+aa3cbd	Save this item	Gem elementet
+7541f0	The downloaded .env file is unencrypted plain text for development tools on this computer. Do not send it to anyone or commit it to a code repository. The vault locks itself after ten minutes without activity.	Den downloadede .env-fil er ukrypteret klartekst til udviklingsværktøjer på denne computer. Send den ikke til nogen, og læg den ikke i et kodelager. Boksen låser sig selv efter ti minutter uden aktivitet.
+479b6a	The vault is empty.	Boksen er tom.
+1df951	Variable name	Variabelnavn
+f19abe	Encrypted	Krypteret
+83a97d	Deleting "	Sletning af "
+275222	" cannot be undone.	" kan ikke fortrydes.
+d363a1	Copy key	Kopiér nøgle
+4042ca	Copy password	Kopiér adgangskode
+20ad98	Show	Vis
+5779de	This site does not use this sign-in method	Siden bruger ikke denne loginmetode
+3d63dd	The database is not available right now	Databasen er ikke tilgængelig lige nu
+05e006	Request origin does not match	Anmodningens oprindelse passer ikke
+5afcdb	Check the email address. The password needs at least 10 characters.	Tjek e-mailadressen. Adgangskoden skal have mindst 10 tegn.
+233338	Too many attempts. Try again in 15 minutes.	For mange forsøg. Prøv igen om 15 minutter.
+000bce	Wrong invitation code.	Forkert invitationskode.
+fa566e	This email is already registered. Please sign in.	Denne e-mail er allerede registreret. Log ind.
+602f07	Wrong email or password.	Forkert e-mail eller adgangskode.
+f4b0b6	Please sign in first	Log ind først
+9c544f	Content too long	Indholdet er for langt
+df30f9	Invalid format	Ugyldigt format
+f1e87b	Records cannot be loaded right now. Please try again later	Registreringerne kan ikke hentes lige nu. Prøv igen senere
+48876f	Invalid record type	Ugyldig registreringstype
+3545c2	Invalid ID	Ugyldigt id
+bde376	Enter your name and email, and accept the data notice	Skriv dit navn og din e-mail, og acceptér beskrivelsen af databrug
+ab04f9	The project name must not be empty or longer than 200 characters	Projektnavnet må ikke være tomt eller længere end 200 tegn
+d5d399	You do not have permission to change this	Du har ikke tilladelse til at ændre dette
+6937cf	Could not save. Your text is still on this page, so please try again	Kunne ikke gemme. Din tekst er stadig på siden, så prøv igen
+fe40dc	ID missing	Id mangler
+d9fb11	Links must use HTTPS	Links skal bruge HTTPS
+0ecb25	Enter a valid date	Indtast en gyldig dato
+20b919	Please sign in to continue	Log ind for at fortsætte
+fe7a3f	This action needs organiser access	Handlingen kræver adgang som arrangør
+3d4d9c	Check what you entered and the field lengths	Tjek det, du har indtastet, og feltlængderne
+2db7e0	This cannot be done right now. Please try again later	Det kan ikke lade sig gøre lige nu. Prøv igen senere
+3fa160	Record not found	Registreringen blev ikke fundet
+834d75	The status has changed. Refresh and try again	Status er ændret. Opdater siden, og prøv igen
+8de833	The end date cannot be before the start date	Slutdatoen kan ikke ligge før startdatoen
+e0152a	This sprint is not taking applications right now	Forløbet modtager ikke ansøgninger lige nu
+3bc6a3	Taking part in an AI sprint requires confirming a paid AI subscription	Deltagelse i et AI-sprint kræver, at du bekræfter et betalt AI-abonnement
+8037fb	You have already applied or applications are closed. Check the status in your workspace	Du har allerede søgt, eller tilmeldingen er lukket. Se status i dit arbejdsrum
+7063d7	Applications have closed	Tilmeldingen er lukket
+93791c	Places are full or the record has been updated	Pladserne er fyldt op, eller registreringen er opdateret
+c93a15	This person is not accepting contact requests at the moment	Personen tager ikke imod kontaktanmodninger i øjeblikket
+c7e532	Only the person contacted can reply	Kun den kontaktede person kan svare
+e91688	The contact request has already been handled	Kontaktanmodningen er allerede behandlet
+e67227	=	=
+554278	You first need to be accepted as a participant in this sprint	Du skal først være optaget som deltager i forløbet
+c572fd	This invitation cannot be sent right now	Invitationen kan ikke sendes lige nu
+94d6e4	Only the person invited can do this	Kun den inviterede kan gøre dette
+469505	The invitation has already been handled	Invitationen er allerede behandlet
+afcfbc	The project is being voted on. Accept the invitation after the vote is counted	Der stemmes om projektet. Acceptér invitationen, når afstemningen er talt op
+bcf12d	Only team members can submit results	Kun teammedlemmer kan indsende resultater
+3dec63	Only the project lead can apply to the gallery	Kun projektets ansvarlige kan søge om plads i galleriet
+bf4ebe	Only the project lead can apply	Kun projektets ansvarlige kan søge
+75af6d	Submit a Callback from an accepted event project	Send en Genstart-ansøgning fra et optaget projekt fra et arrangement	请从已录取的活动项目提交再出发申请
+94dd5f	This application has already been handled	Ansøgningen er allerede behandlet
+215588	=	=
+a73ddb	There are no eligible voters without a conflict of interest for this sprint yet	Der er endnu ingen stemmeberettigede uden interessekonflikt i dette forløb
+353d2c	Voting has closed, or you are not on the eligible list for this proposal	Afstemningen er lukket, eller du er ikke på listen over stemmeberettigede til dette forslag
+6b2a94	Voting has not opened or has already been counted	Afstemningen er ikke åbnet eller er allerede talt op
+35a5bc	Wait until voting closes before counting	Vent, til afstemningen lukker, før der tælles op
+8ee79c	This post cannot be replied to right now	Der kan ikke svares på opslaget lige nu
+36eff2	Enter a title and choose a discussion category	Skriv en titel, og vælg en diskussionskategori
+e2b1f8	Incubator	Inkubator
+3b36b9	Competition	Konkurrence
+55c941	Enter the reason for the gallery decision	Skriv begrundelsen for afgørelsen om galleriet
+b88b20	Invalid gallery decision	Ugyldig afgørelse om galleriet
+c162ab	Enter the outcome	Skriv resultatet
+ed67b6	This content can only be shown or hidden	Indholdet kan kun vises eller skjules
+c3ceea	Request origin does not match	Anmodningens oprindelse passer ikke
+3032be	This course is not available right now	Kurset er ikke tilgængeligt lige nu
+ddacc4	This resource is not available right now	Ressourcen er ikke tilgængelig lige nu
+5c57b1	Unknown action	Ukendt handling
+f71a4a	Check required fields, text length and HTTPS links.	Tjek obligatoriske felter, tekstlængde og HTTPS-links.
+9fb2f8	Cannot save or load right now. Please try again.	Kan ikke gemme eller hente lige nu. Prøv igen.
+bf5b29	This content is not available	Indholdet er ikke tilgængeligt
+d54564	You do not have access to this conversation	Du har ikke adgang til denne samtale
+0f01aa	Invalid request origin	Ugyldig oprindelse for anmodningen
+0d3d62	Organiser access needed	Kræver adgang som arrangør
+04b0e4	Content not available	Indholdet er ikke tilgængeligt
+5ea61d	Choose a course	Vælg et kursus
+b5107b	The conversation has not opened yet or has already closed	Samtalen er ikke åbnet endnu eller er allerede lukket
+1ab40d	The recipient accepts the request	Modtageren accepterer anmodningen
+0f0ae3	The status has changed	Status er ændret
+cabfd1	This profile cannot be contacted	Denne profil kan ikke kontaktes
+d01f3e	This person is not accepting contact right now	Personen tager ikke imod henvendelser lige nu
+7b75d2	Only the lead can change this	Kun den ansvarlige kan ændre dette
+d776e3	Action not recognised	Handlingen blev ikke genkendt
+4ae7ae	Check the required information and lengths.	Tjek de obligatoriske oplysninger og længder.
+a1674b	This event cannot be loaded or saved right now.	Arrangementet kan ikke hentes eller gemmes lige nu.
+38986f	Sign in to take part in this sprint's activities.	Log ind for at deltage i forløbets aktiviteter.
+539ef5	Event not found.	Arrangementet blev ikke fundet.
+a329bb	Invalid origin.	Ugyldig oprindelse.
+c333bd	Organiser access needed.	Kræver adgang som arrangør.
+132db5	Choose a session in the future.	Vælg et forløb i fremtiden.
+f3eae4	Choose an event.	Vælg et arrangement.
+c6abee	The session has been updated. Refresh and try again.	Forløbet er opdateret. Opdater siden, og prøv igen.
+e9363c	New sign-ups are not possible right now.	Nye tilmeldinger er ikke mulige lige nu.
+a5c15e	The places for this role are full. Choose another session or contact the organisers.	Pladserne til denne rolle er fyldt op. Vælg et andet forløb, eller kontakt arrangørerne.
+e71c2b	Confirmed teams should contact the organisers to leave.	Bekræftede teams skal kontakte arrangørerne for at træde ud.
+a6df6d	Wishes are locked, or you have not signed up yet.	Ønskerne er låst, eller du er ikke tilmeldt endnu.
+d80972	The list contains invalid or duplicate wishes.	Listen indeholder ugyldige eller dobbelte ønsker.
+9b0c3c	The schedule cannot be made right now.	Planen kan ikke laves lige nu.
+194487	There are no meetings that both sides have agreed to yet.	Der er endnu ingen møder, som begge parter har sagt ja til.
+7c24d3	The schedule for this session has not been published yet.	Planen for forløbet er ikke offentliggjort endnu.
+6991a0	Only project founders whose list has not been sent for review can invite.	Kun projektstiftere, hvis liste ikke er sendt til vurdering, kan invitere.
+a272f5	This person already has a team, or the invitation has been handled.	Personen har allerede et team, eller invitationen er behandlet.
+c8e768	The invitation has already been handled.	Invitationen er allerede behandlet.
+a62723	The team size limit has been reached.	Grænsen for teamets størrelse er nået.
+6f524f	Only you can withdraw this confirmation, and only before the team is created on the main site.	Kun du kan trække bekræftelsen tilbage, og kun før teamet er oprettet på hovedsiden.
+fd687a	At least one collaborator must confirm first.	Mindst én samarbejdspartner skal bekræfte først.
+ad814f	This list has not been sent for review or has already been handled.	Listen er ikke sendt til vurdering eller er allerede behandlet.
+c397ea	Unknown action.	Ukendt handling.
+d8ab5c	The session was just updated. Refresh and try again.	Forløbet er lige blevet opdateret. Opdater siden, og prøv igen.
+313c3f	You have used today's {0} generations. Try again tomorrow	Du har brugt dagens {0} genereringer. Prøv igen i morgen
+080929	Too many attempts today. Try again tomorrow	For mange forsøg i dag. Prøv igen i morgen
+dddf09	The text is too long or in the wrong format. Shorten it and try again	Teksten er for lang eller har forkert format. Forkort den, og prøv igen
+db3dc6	No such setting	Indstillingen findes ikke
+9a7f35	The vault was just changed somewhere else. Refresh the page and try again	Boksen er lige blevet ændret et andet sted. Opdater siden, og prøv igen
+083749	The vault already exists. Refresh the page and unlock it	Boksen findes allerede. Opdater siden, og lås den op
+c1f10b	Someone else was editing at the same time. Please try again	En anden redigerede samtidig. Prøv igen
+c7e99d	This step has no generated output to rate yet	Trinet har endnu ikke noget genereret resultat at vurdere
+a54387	The model is not connected. Ask the site administrator to set up a model key	Modellen er ikke forbundet. Bed sidens administrator om at indstille en modelnøgle
+2b8e91	=	=
+6cef83	First choose a concept in "1 Idea"	Vælg først et koncept under "1 Idé"
+e199d9	Web search is not connected, so this step is not available right now	Websøgning er ikke forbundet, så trinet er ikke tilgængeligt lige nu
+421b48	Contact not found	Kontakten blev ikke fundet
+cc00fe	Invalid request format	Ugyldigt format for anmodningen
+562813	Generation failed. Please try again	Genereringen mislykkedes. Prøv igen
+6a74d5	The model key is invalid or lacks permission. Contact the site administrator	Modelnøglen er ugyldig eller mangler tilladelse. Kontakt sidens administrator
+77c000	The model is busy. Try again in a minute	Modellen er optaget. Prøv igen om et minut
+50fed8	The web search call failed. Ask the site administrator to check that search is enabled for the account	Kaldet til websøgning mislykkedes. Bed sidens administrator om at tjekke, at søgning er slået til for kontoen
+ad3c70	The model is not available right now. Please try again later	Modellen er ikke tilgængelig lige nu. Prøv igen senere
+5b4590	The text was too long and the model did not finish. Please try again	Teksten var for lang, og modellen blev ikke færdig. Prøv igen
+b4ee1f	Project not found	Projektet blev ikke fundet
+f1adb7	You have reached the limit of {0} projects. Delete one you no longer need first	Du har nået grænsen på {0} projekter. Slet først et, du ikke bruger
+f3cb69	This project was just changed somewhere else. Please try again	Projektet er lige blevet ændret et andet sted. Prøv igen
+1629c1	=	=
+855fe6	Checklist	Tjekliste
+43d1f2	Method	Metode
+fb3b80	Threshold	Tærskel
+568c19	Reminder	Påmindelse
+6c3b74	Distilled from practical talks in startup communities. Figures are the speakers' own and have not been checked	Uddrag fra praktiske oplæg i iværksættermiljøer. Tallene er oplægsholdernes egne og er ikke kontrolleret
+3184f0	Distilled from startup handbooks	Uddrag fra håndbøger for iværksættere

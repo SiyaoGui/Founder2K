@@ -1,0 +1,241 @@
+# batch 3: platform.tsx, platform-content.ts
+717a72	The question you want to test	Det spørgsmål, du vil afprøve
+3b69d9	Portfolio or LinkedIn link (optional)	Link til portefølje eller LinkedIn (valgfrit)
+a381a6	I agree that my application goes to the organisers of this sprint for review, and I know I can ask for a re-review through Support.	Jeg accepterer, at min ansøgning sendes til forløbets arrangører til vurdering, og jeg ved, at jeg kan bede om genvurdering via Hjælp.
+b844e9	See the data notice	Se om dine data
+369e72	My application	Min ansøgning
+584147	Browse the skills, locations and collaboration interests that members chose to share. Members write their own roles.	Se de kompetencer, steder og samarbejdsønsker, medlemmerne selv har valgt at dele. Medlemmerne skriver selv deres rolle.
+c0366d	Name, skill or time zone	Navn, kompetence eller tidszone
+6265af	Member role	Medlemsrolle
+e70735	See what they chose to share	Se, hvad personen har valgt at dele
+14858c	Get in touch about something specific	Kontakt om noget konkret
+ae9fdf	Contact request sent. You can see the outcome in your workspace.	Kontaktanmodningen er sendt. Du kan se svaret i dit arbejdsrum.
+60a792	Subject	Emne
+005f95	Say what you would like to discuss and how far you have got	Skriv, hvad du gerne vil drøfte, og hvor langt du er nået
+381f9a	Send contact request	Send kontaktanmodning
+660644	Invitation saved. They can respond in their workspace.	Invitationen er gemt. Personen kan svare i sit arbejdsrum.
+c0d30b	Invite to join	Inviter til at deltage
+1e4856	Send invitation	Send invitation
+c17d9e	No members match. Try other filters, or fill in your own profile first.	Ingen medlemmer passer. Prøv andre filtre, eller udfyld først din egen profil.
+ae88c1	Learning split into project tasks you can submit. Open a lesson, do the exercise and record the result in your workspace.	Læring delt op i projektopgaver, du kan aflevere. Åbn en lektion, løs øvelsen, og notér resultatet i dit arbejdsrum.
+400904	See the exercise	Se øvelsen
+0452c2	Record the result	Notér resultatet
+6dff68	Mark course as completed	Markér kurset som gennemført
+aefdb7	Practical task	Praktisk opgave
+52fa3d	Choose a discussion related to your question. Shared profiles are visible only to members with access to the site.	Vælg en diskussion, der hænger sammen med dit spørgsmål. Delte profiler kan kun ses af medlemmer med adgang til siden.
+6fac73	Discussion category	Diskussionskategori
+4753a0	Replies (	Svar (
+8a6459	Reply posted.	Svaret er offentliggjort.
+063203	Your reply	Dit svar
+d206ef	Post reply	Send svar
+71d842	No discussions yet. You can start one with a specific question about working together.	Ingen diskussioner endnu. Du kan starte en med et konkret spørgsmål om samarbejde.
+bb0b1e	Discussion posted.	Diskussionen er offentliggjort.
+abe2d2	Describe the problem, what you have tried and the help you would like	Beskriv problemet, hvad du har prøvet, og hvilken hjælp du ønsker
+c36246	Post discussion	Offentliggør diskussion
+4d8bd1	Read the community rules	Læs fællesskabets regler
+b94dbb	Create shared projects, answer invitations, record results at each stage and apply to be shown in the gallery.	Opret fælles projekter, svar på invitationer, notér resultater i hver fase, og søg om at blive vist i galleriet.
+19d4da	Find resources for the next step	Find ressourcer til næste skridt
+e97d0f	Sales log	Salgslog
+e67d09	Development log	Udviklingslog
+7db68e	My applications	Mine ansøgninger
+1983ad	Contact requests I sent	Kontaktanmodninger, jeg har sendt
+a79e0d	Contact requests I received	Kontaktanmodninger, jeg har modtaget
+8525f3	:	:
+c38d69	Reply saved.	Svaret er gemt.
+52518c	How to respond	Svarform
+8ee302	Happy to talk	Gerne en samtale
+5ce35c	Not now	Ikke lige nu
+0f891b	Reply or agree on a next step (optional)	Svar, eller aftal et næste skridt (valgfrit)
+c2cbdb	Save reply	Gem svar
+a93d52	Invitations received	Modtagne invitationer
+8b0eb4	Accept	Acceptér
+5236d6	Decline	Afslå
+df0cfb	My shared projects	Mine fælles projekter
+099600	Lead	Ansvarlig
+f3d67e	Collaborators	Samarbejdspartnere
+af1c97	Team results	Teamets resultater
+1b77a4	Opening questions and result prompts	Startspørgsmål og hjælp til resultater
+725695	Describe the last time a user actually ran into the problem.	Fortæl om sidste gang, en bruger faktisk stødte på problemet.
+7b0fd6	Say what you can contribute this week and which tasks still have no owner.	Sig, hvad du kan bidrage med i denne uge, og hvilke opgaver der stadig ikke har en ansvarlig.
+6a942d	Write one test that could prove your current view wrong.	Skriv én test, der kan vise, at jeres nuværende antagelse er forkert.
+5fc0b1	Confirm credit for results, what can be made public and use across projects.	Bekræft kreditering af resultater, hvad der må offentliggøres, og brug på tværs af projekter.
+fe6eb6	Open result	Åbn resultat
+7a4174	Result saved for the project members.	Resultatet er gemt for projektets medlemmer.
+7f5f1c	Log progress	Notér fremskridt
+1123a2	Stage	Fase
+1f7598	Result title	Resultatets titel
+a4560f	Market test log	Log over markedstest
+8f15bb	Channel and how it is credited\nNumber of leads, orders and currency received\nRefunds, costs and split agreement\nObservations and next step	Kanal og kreditering\nAntal interesserede, ordrer og valuta for modtagne beløb\nRefusioner, omkostninger og aftale om fordeling\nObservationer og næste skridt
+597f3f	Prototype test log	Log over prototypetest
+6c0e06	Version and environment\nSteps to reproduce and expected result\nWhat actually happened and failure conditions\nHandover person and next step	Version og miljø\nTrin til at genskabe og forventet resultat\nFaktisk observation og fejlbetingelser\nOverdrages til og næste skridt
+98b1e9	Evidence, results and next step	Evidens, resultater og næste skridt
+ffb677	Link to result (optional)	Link til resultat (valgfrit)
+958bc5	Submit team result	Indsend teamets resultat
+4522d7	Apply to the project gallery	Søg om plads i projektgalleriet
+d9dbaa	Gallery application sent for review.	Ansøgningen til galleriet er sendt til vurdering.
+037828	Gallery title	Titel i galleriet
+c1f744	Public project description, results and needs	Offentlig beskrivelse af projektet, resultater og behov
+0ec01c	What has been validated (public, optional)	Hvad er valideret (offentligt, valgfrit)
+ebf4a2	What you would like help with from mentors or investors (public, optional)	Hvad I gerne vil have hjælp til fra mentorer eller investorer (offentligt, valgfrit)
+3e9d89	The team has agreed, and I authorise showing what I entered here on the site	Teamet har givet samtykke, og jeg giver tilladelse til, at det, jeg har skrevet her, vises på siden
+e6badf	Submit gallery application	Send ansøgning til galleriet
+70991f	No shared projects yet. Create a project, then invite members.	Ingen fælles projekter endnu. Opret et projekt, og inviter derefter medlemmer.
+e7f13a	Project created.	Projektet er oprettet.
+953de6	Create a shared project	Opret et fælles projekt
+87396e	Project focus	Projektets fokus
+551a2d	Linked session	Tilknyttet forløb
+93dda6	Independent project	Selvstændigt projekt
+d453a5	The user problem you want to solve	Det brugerproblem, I vil løse
+562df1	Create project	Opret projekt
+e14262	My gallery applications	Mine ansøgninger til galleriet
+0fce22	Completed courses	Gennemførte kurser
+cbf50d	My saved resources	Mine gemte ressourcer
+70acf6	See projects, prototypes, validation and partnership needs that teams have approved and the organisers have reviewed.	Se projekter, prototyper, validering og behov for samarbejde, som teams har godkendt, og arrangørerne har gennemgået.
+c0bb58	Browse by field	Se efter fagområde
+2082a1	Validation evidence	Valideringsevidens
+53ba0f	Looking for	Søger
+55c79a	Open project demo	Åbn projektets præsentation
+52984b	Project page	Projektside
+4bc8f7	No approved work matches right now.	Intet godkendt arbejde passer lige nu.
+45dd63	Back to all projects	Tilbage til alle projekter
+6eee01	Open project workspace	Åbn projektets arbejdsrum
+2c84aa	Projects from an event can come back with new validation evidence. A vote decides which support slot the platform gives.	Projekter fra et arrangement kan komme tilbage med ny valideringsevidens. En afstemning afgør, hvilken støtteplads platformen giver.
+73d0cc	A regular slot needs at least half of the eligible list to take part, with yes votes above half of valid yes and no votes. A scarce slot needs at least two thirds to take part, with yes votes at least two thirds of valid yes and no votes. Abstentions count towards turnout, not towards yes or no.	En almindelig plads kræver, at mindst halvdelen af de stemmeberettigede deltager, og at ja-stemmerne udgør mere end halvdelen af de gyldige ja- og nej-stemmer. En knap plads kræver mindst to tredjedeles deltagelse, og at ja-stemmerne udgør mindst to tredjedele af de gyldige ja- og nej-stemmer. Blanke stemmer tæller med i deltagelsen, men ikke som ja eller nej.
+8878f1	(Copenhagen time) ·	(dansk tid) ·
+f958a8	eligible members	stemmeberettigede
+48bae0	Yes	Ja
+9df60f	· No	· Nej
+6155d1	· Abstain	· Blank
+1eaa83	· Minimum turnout	· Mindste deltagelse
+5b941b	Vote	Stem
+6081d9	No	Nej
+4e8777	Abstain	Blank
+aff3d3	Vote recorded. You can change it until the deadline.	Stemmen er registreret. Du kan ændre den indtil fristen.
+23aa56	My Callback	Min Genstart	我的再出发
+e27370	Callback application submitted.	Ansøgningen om Genstart er sendt.	再出发申请已提交。
+29b92d	Apply to continue	Søg om at fortsætte
+c127f0	Event project	Arrangementets projekt
+1db804	Proposal title	Forslagets titel
+2c41c5	Results so far and new validation evidence	Resultater indtil nu og ny valideringsevidens
+842dea	Submit Callback	Send Genstart-ansøgning	提交再出发申请
+194a73	Eligibility	Betingelser
+37d96f	First join an accepted event project. The lead then submits the follow-up application.	Bliv først medlem af et optaget projekt fra et arrangement. Den ansvarlige sender derefter ansøgningen om at fortsætte.
+04bfbf	See current sessions	Se aktuelle forløb
+5de78f	Added to your saved resources.	Tilføjet til dine gemte ressourcer.
+f5d2d9	Application prep · {0}	Forberedelse af ansøgning · {0}
+b4bc43	Application prep ·	Forberedelse af ansøgning ·
+0b7e9d	{0}\n{1}\nOn Founder2K: https://founder2k.com/#opportunities?id={2}	{0}\n{1}\nPå Founder2K: https://founder2k.com/#opportunities?id={2}
+1ee794	On Founder2K: https://founder2k.com/#opportunities?id=	På Founder2K: https://founder2k.com/#opportunities?id=
+2ae0f8	The opportunity and the missing documents are logged in the team workspace.	Muligheden og de manglende dokumenter er noteret i teamets arbejdsrum.
+ec165b	Submitted issues can be followed by the organisers. Please do not paste other people's private chats, health data or ID documents.	Arrangørerne kan følge indsendte sager. Indsæt ikke andres private samtaler, helbredsdata eller id-dokumenter.
+fbc7c2	My requests	Mine henvendelser
+cd9b1f	Sent to the site organisers.	Sendt til sidens arrangører.
+49c540	Describe the rule involved, the dates, the facts and the outcome you would like	Beskriv den regel, det drejer sig om, tidspunkter, fakta og det resultat, du ønsker
+a3b2b8	Send to organisers	Send til arrangørerne
+d9da7c	Manage sessions, review reasons, gallery entries, resources and Callback reviews.	Administrér forløb, begrundelser, galleriet, ressourcer og vurdering af Genstart.	管理场次、审核理由、展示、资源与再出发评审。
+808d0b	This account does not have organiser access.	Denne konto har ikke adgang som arrangør.
+3ab439	Gallery	Galleri
+d4da5f	Support	Hjælp
+d56cf6	No sessions yet. Draft one first, then open applications once the plan is confirmed.	Ingen forløb endnu. Lav først en kladde, og åbn tilmeldingen, når planen er bekræftet.
+89736b	· per week:	· om ugen:
+a17cfd	hours ·	timer ·
+d2d4e0	Decision recorded.	Afgørelsen er registreret.
+2177c1	Decision	Afgørelse
+b3f91e	More information needed	Mangler oplysninger
+5ad420	Accept	Optag
+13b78c	The actual reason and the rule it relates to	Den faktiske begrundelse og den regel, den hører til
+7386de	Save decision	Gem afgørelse
+509fd3	No applications yet.	Ingen ansøgninger endnu.
+28392a	Gallery review saved.	Vurderingen til galleriet er gemt.
+837338	Gallery review	Vurdering til galleriet
+ed68f9	Approve for the gallery	Godkend til galleriet
+6b6530	Remove from the gallery	Fjern fra galleriet
+6291ab	Review notes and suggestions	Bemærkninger og forslag
+bad113	Optional: final review scores	Valgfrit: endelig bedømmelse
+baf937	Evidence of the problem / 30	Evidens for problemet / 30
+d5f851	Prototype and testing / 25	Prototype og test / 25
+d9fcdb	Learning and iteration / 25	Læring og iteration / 25
+70e731	Contribution and teamwork / 20	Bidrag og samarbejde / 20
+cc3dd1	Save review	Gem vurdering
+8ed915	No gallery applications yet.	Ingen ansøgninger til galleriet endnu.
+fdc4cb	The voter list and slot rules are locked.	Listen over stemmeberettigede og reglerne for pladsen er låst.
+f8204d	Slot threshold	Tærskel for pladsen
+d0187c	Regular	Almindelig
+ea3c02	Scarce	Knap
+cd2e18	Voting days	Dage til afstemning
+135d34	Lock the rules and open voting	Lås reglerne, og åbn afstemningen
+de8cb9	Results published.	Resultatet er offentliggjort.
+013f7f	Voting closed for the count	Afstemningen er lukket til optælling
+8486b9	No Callback applications yet.	Ingen ansøgninger om Genstart endnu.	暂无再出发申请。
+7c48fb	Resource published.	Ressourcen er offentliggjort.
+ff67d3	Publish resource	Offentliggør ressource
+c2341d	Region	Region
+343bea	Stage it fits	Passer til fasen
+5587cf	Official source	Officiel kilde
+6fda78	Date checked	Kontrolleret den
+1d0b05	Deadline (optional)	Frist (valgfrit)
+6c3d6a	Eligibility and use	Betingelser og anvendelse
+d8b207	This resource is aimed at or supports women founders, and is also shown under Women founders	Ressourcen er målrettet eller støtter kvindelige iværksættere og vises også under Kvindelige iværksættere
+37e303	Course published.	Kurset er offentliggjort.
+4e283c	Lesson text or steps	Lektionstekst eller trin
+e2b5e5	Exercise and how it is checked	Øvelse, og hvordan den bedømmes
+205d09	Video or material link (optional)	Link til video eller materiale (valgfrit)
+1b3a1b	Restore	Gendan
+a4974c	Outcome saved.	Resultatet er gemt.
+2e1957	Outcome and reason	Resultat og begrundelse
+d57439	Save outcome	Gem resultat
+8449d6	No support requests yet.	Ingen henvendelser endnu.
+ef8fcb	Fund	Fond
+7d1788	Accelerator	Accelerator
+45ecc8	Tools and guides	Værktøjer og vejledninger
+ada1ac	Denmark	Danmark
+1153f7	Europe	Europa
+3c35c0	Copenhagen	København
+b75339	Idea and early stage	Idé og tidlig fase
+f7d914	The City of Copenhagen's starting point for business support, with guidance for new businesses and local referrals. Check who it is for and how to book on the municipality's page.	Københavns Kommunes indgang til erhvervsstøtte med vejledning til nye virksomheder og henvisning lokalt. Tjek på kommunens side, hvem den er for, og hvordan du booker.
+d9811c	Registering a business	Registrering af virksomhed
+67b405	The official way to register a business in Denmark. First check the rules for the type of business you will actually run.	Den officielle indgang til registrering af virksomheder i Danmark. Tjek først reglerne for den virksomhedsform, du reelt vil drive.
+5ae81c	Early innovation projects	Tidlige innovationsprojekter
+d84c06	Innovation Fund Denmark's support for startups. Eligibility, project length and dates follow the current call.	Innovationsfondens støtte til iværksættere. Betingelser, projektlængde og datoer følger det aktuelle opslag.	丹麦创新基金的创业支持项目。具体资格、项目周期和日期以当期征集为准。
+f14bd3	Mature innovation and scaling	Moden innovation og skalering
+fa81d7	The European Innovation Council's official programme page. First check company location, technology readiness, market and funding conditions.	Det Europæiske Innovationsråds officielle programside. Tjek først virksomhedens placering, teknologisk modenhed, marked og vilkår for finansiering.
+57d065	International partnerships and expansion	Internationale partnerskaber og ekspansion
+bee113	The official introduction to the Enterprise Europe Network, useful for finding international partners and local advice.	Den officielle introduktion til Enterprise Europe Network, som kan hjælpe med at finde internationale partnere og lokal rådgivning.	欧洲企业网络的官方介绍，适合寻找国际合作和本地咨询入口。
+533a08	Turn the idea into a question you can test	Gør idéen til et spørgsmål, der kan afprøves
+aa2b9b	Day 1 · Defining the problem	Dag 1 · Definér problemet
+6a6889	Choose a user group that already has the behaviour. Note what they did the last time they hit the problem, and how much time and money it cost them.	Vælg en brugergruppe, der allerede har adfærden. Notér, hvad de gjorde sidste gang, de stødte på problemet, og hvor meget tid og hvor mange penge det kostede dem.
+1c972c	Complete one sentence: when [group] does [task] in [situation], they pay [cost] because of [obstacle]. Then list one observation that would disprove it.	Fuldfør én sætning: Når [gruppe] udfører [opgave] i [situation], betaler de [pris] på grund af [forhindring]. Skriv derefter én observation, der ville modbevise sætningen.
+7b2420	Run one round of interviews without leading questions	Gennemfør én runde interviews uden ledende spørgsmål
+7f6bd8	Day 2 · Interviews	Dag 2 · Interviews
+86a623	Ask about their most recent real experience, the alternatives they use now and how they choose. Write down what they did before asking why.	Spørg til den seneste virkelige oplevelse, de alternativer, de bruger nu, og hvordan de vælger. Skriv ned, hvad de gjorde, før du spørger hvorfor.
+1d34c8	Write three open questions, and record one direct quote, one counterexample and how it changes your plan.	Skriv tre åbne spørgsmål, og notér ét direkte citat, ét modeksempel, og hvordan det ændrer jeres plan.
+966ab6	Build the smallest prototype someone can try	Byg den mindste prototype, som nogen kan prøve
+851d2f	Day 4 · Prototype	Dag 4 · Prototype
+69e4a5	Let a user complete one specific task. The prototype can be a one-page service description, a manual process, an interface or a demo model.	Lad en bruger løse én konkret opgave. Prototypen kan være en servicebeskrivelse på én side, en manuel proces, en brugerflade eller en demomodel.
+047157	Each test looks at one behaviour only. Record the starting point, the task, whether it was completed and what got in the way.	Hver test ser kun på én adfærd. Notér udgangspunkt, opgave, om den blev løst, og hvad der stod i vejen.
+8c0bed	Test one channel and one message	Test én kanal og ét budskab
+1cc64b	Day 6 · Market	Dag 6 · Marked
+7c9690	Choose a channel that reaches real users, and explain whose problem you solve. Define an action closer to real use than page views.	Vælg en kanal, der når rigtige brugere, og forklar, hvis problem I løser. Definér en handling, der ligger tættere på reel brug end sidevisninger.
+93f39c	Write down the one step users are willing to take, and record how many times you sent it, the useful responses and the next change.	Skriv det ene skridt ned, brugerne er villige til at tage, og notér, hvor mange gange I sendte det, de brugbare svar og den næste ændring.
+540829	Wrap-up and record of each person's contribution	Afslutning og registrering af hvert medlems bidrag
+305a5d	Day 7 · Demo	Dag 7 · Præsentation
+0788ff	Structure the demo around the problem, what you tried, the evidence and the next step. Each member checks their own role and actual contribution.	Byg præsentationen op om problemet, hvad I prøvede, evidensen og næste skridt. Hvert medlem kontrollerer sin egen rolle og sit faktiske bidrag.
+b762eb	Write a wrap-up page with what can be made public, links to view the work, contributions and the support you need.	Skriv en afslutningsside med, hvad der må offentliggøres, links til arbejdet, bidrag og den støtte, I har brug for.
+0fada3	Hardware	Hardware
+50e2c8	Beginner	Begynder
+580dfa	Practice	Praksis
+189b19	Advanced	Øvet
+077746	Project progress	Projektets fremskridt
+3fb5ed	Back to Founder2K	Tilbage til Founder2K
+dcfd69	Filter	Filtrér
+6bfab8	Stage	Fase
+67e0df	Pre-incubation programme	Præinkubationsforløb
+89fa8e	Cross-industry	På tværs af brancher
+a14ad0	Sustainable consumption	Bæredygtigt forbrug
+b0ddaa	Culture and creative industries	Kultur og kreative erhverv
+2bbc1d	Platform economy	Platformsøkonomi
+13d13e	Not decided yet	Ikke besluttet endnu
+43b20a	Angel round	Business angel-runde
+af97de	Seed round	Seedrunde
+b18e34	Series A	Serie A
+f62fe4	Series B and later	Serie B og senere
