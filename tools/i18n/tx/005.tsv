@@ -2,10 +2,8 @@
 d867fb	Organiser deadline ·	Arrangørens frist ·
 c4ee11	Source check record {0}	Kildekontrol {0}
 7fd67f	Source check record	Kildekontrol
-22b7a0	Details come from the original calendar. Current eligibility, amounts and windows still need checking.	Oplysningerne stammer fra den oprindelige kalender. Aktuelle betingelser, beløb og perioder skal stadig tjekkes.
 663af4	See conditions and dates	Se betingelser og datoer
 d800ab	See the source page	Se kildesiden
-8fa931	The original card has no usable source link	Det oprindelige kort har intet brugbart kildelink
 1477c9	Saved	Gemt
 8d5e45	Use this opportunity for a project	Brug muligheden til et projekt
 1a4686	Log in the team workspace	Notér i teamets arbejdsrum
@@ -32,7 +30,6 @@ fcbf4a	Programme, organiser or keyword	Program, arrangør eller nøgleord
 9705e4	Opportunity type	Type af mulighed
 1eadd5	Region	Region
 d43718	Eligibility or stage	Betingelser eller fase
-72c8a2	Dates are as recorded in the original calendar. Estimated windows are marked separately, and past events stay listed. Open the source to confirm before you apply.	Datoerne er gengivet fra den oprindelige kalender. Anslåede perioder er markeret særskilt, og tidligere arrangementer står stadig på listen. Åbn kilden for at bekræfte, før du søger.
 f4d5cd	Month	Måned
 f2ae76	Time range	Tidsrum
 040e7c	items	poster
@@ -143,7 +140,6 @@ c93778	(	(
 c71593	You have unsaved changes. Sign out anyway?	Du har ændringer, der ikke er gemt. Vil du logge ud alligevel?
 6f963e	Sign out	Log ud
 060c35	Steps	Trin
-9607b6	Please sign in first.	Log ind først.
 f54add	The model is not connected, so nothing new can be generated right now. You can still view and edit what you have saved.	Modellen er ikke forbundet, så der kan ikke laves noget nyt lige nu. Du kan stadig se og redigere det, du har gemt.
 413f50	You are editing the table. Click "Save table" or "Discard changes" before going to another page.	Du er ved at redigere tabellen. Klik på "Gem tabel" eller "Fortryd ændringer", før du går til en anden side.
 eec5ef	You have unsaved changes.	Du har ændringer, der ikke er gemt.
