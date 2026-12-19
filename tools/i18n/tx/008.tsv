@@ -1,0 +1,232 @@
+# batch 8: templates.ts (hardware), venue (meeting system)
+d6a746	The plan has three parts (case, parts list, wiring and program) and 3 acceptance criteria	Planen har tre dele (kabinet, komponentliste, forbindelser og program) og 3 acceptkriterier
+c6a4c2	Check that the size and the use case match what you have in mind	Tjek, at størrelse og anvendelse passer til det, du har i tankerne
+82fb71	The first version does one core function. Battery power, waterproofing and wireless each make it clearly harder.	Den første version har én kernefunktion. Batteri, vandtæthed og trådløs forbindelse gør det hver især markant sværere.
+39f74d	Make the case	Lav kabinettet
+e69b86	The case is printed, the parts fit inside and it closes	Kabinettet er printet, komponenterne kan være der, og det kan lukkes
+3f7c5d	Bambu Studio	Bambu Studio
+4c6f8f	Online 3D printing services	3D-printservices på nettet
+502fec	Run the printer, or send the file to a printing service and pay	Betjen printeren, eller send filen til en printservice, og betal
+4526b7	The first print often doesn't fit. Leave 0.2 to 0.4 mm of clearance for holes and clips, and print a small test piece first.	Det første print passer ofte ikke. Giv huller og clips 0,2 til 0,4 mm luft, og print et lille prøvestykke først.
+1de791	Buy all the parts	Køb alle komponenterne
+89d8c8	Every part on the list is ordered and has a delivery date	Alle komponenter på listen er bestilt og har en leveringsdato
+82d321	LCSC	LCSC
+5bd9a2	Taobao or DigiKey	Taobao eller DigiKey
+df3dd0	You place and pay for the orders yourself	Du bestiller og betaler selv
+564243	One model often comes in several packages and voltages, so check the full part number before ordering. Buy a spare of fragile parts.	Samme model findes ofte i flere udgaver og spændinger, så tjek det fulde varenummer, før du bestiller. Køb en ekstra af skrøbelige komponenter.
+c9c4a5	Wire it up and load the program	Forbind det, og overfør programmet
+af1f98	The core function can be demonstrated once powered	Kernefunktionen kan vises, når der er strøm på
+63115d	You do the wiring, powering and program loading yourself	Du laver selv forbindelserne, tænder for strømmen og overfører programmet
+3255af	Switch off the power before wiring. Reversing the power supply burns out parts. If loading fails, send the exact error message to the AI.	Sluk for strømmen, før du forbinder. Vendes strømforsyningen forkert, brænder komponenter af. Mislykkes overførslen, så send den præcise fejlmeddelelse til AI'en.
+0ee8df	Assemble and test the prototype	Saml og test prototypen
+2068fd	The prototype in its case can be demonstrated against the acceptance criteria	Prototypen i kabinettet kan vises mod acceptkriterierne
+6eb01f	You assemble and test it yourself and film the demonstration	Du samler og tester selv og filmer demonstrationen
+beff01	Testing on a desk is not enough. Use it for a full day where it will really be used.	Det er ikke nok at teste på et bord. Brug den en hel dag der, hvor den rent faktisk skal bruges.
+fbc8f9	List the certifications needed before going to market	Skriv de certificeringer ned, der kræves før markedsføring
+9d2b31	A list of the certifications needed, who issues them, and roughly what they cost and how long they take	En liste over de nødvendige certificeringer, hvem der udsteder dem, og omtrent hvad de koster, og hvor lang tid de tager
+b8821b	Only accredited bodies can issue certifications. Have the list confirmed by a certification body or a lawyer	Kun akkrediterede organer kan udstede certificeringer. Få listen bekræftet af et certificeringsorgan eller en advokat
+dacd30	Products with batteries, wireless, for children, or touching food or skin have more requirements. Without certification they cannot be sold in the EU.	Produkter med batteri eller trådløs forbindelse, til børn eller med kontakt til fødevarer eller hud har flere krav. Uden certificering må de ikke sælges i EU.
+48ffb2	Film the real product, and plan each platform's approach and scripts	Film det fysiske produkt, og planlæg tilgang og manuskripter til hver platform
+e36f1d	Footage of the real product, an approach for each of four platforms, and one script each in Chinese and English	Optagelser af det fysiske produkt, en tilgang til hver af fire platforme og et manuskript på henholdsvis kinesisk og engelsk
+f3501e	CapCut	CapCut
+0e03cd	You film the real product yourself, and you publish yourself	Du filmer selv det fysiske produkt, og du offentliggør selv
+ce1d5e	Hardware videos rely mostly on real footage. Do not demonstrate functions the prototype cannot do yet. Label any AI-generated footage.	Hardwarevideoer bygger mest på rigtige optagelser. Vis ikke funktioner, som prototypen endnu ikke kan. Mærk AI-genererede optagelser.
+cff4dd	Launch a pre-order page and take deposits	Lancer en forudbestillingsside, og modtag depositum
+17f355	The pre-order page opens, and a deposit paid with a test card goes through	Forudbestillingssiden kan åbnes, og et depositum betalt med testkort går igennem
+66a249	Opening Stripe needs your own ID and bank details. You decide the refund policy	Oprettelse af Stripe kræver dit eget id og dine bankoplysninger. Du bestemmer refusionspolitikken
+69812e	The page must state clearly that it is a prototype, the expected shipping date and whether deposits are refundable. If you take deposits and cannot deliver, you must be able to refund in full.	Siden skal tydeligt oplyse, at der er tale om en prototype, den forventede leveringsdato, og om depositum kan refunderes. Modtager du depositum og ikke kan levere, skal du kunne refundere fuldt ud.
+ea5ff7	Get quotes for a small production run	Indhent tilbud på en lille produktion
+80c8ad	Quotes from at least two suppliers: quantity, unit price, lead time	Tilbud fra mindst to leverandører: antal, stykpris, leveringstid
+846049	JLCPCB	JLCPCB
+937071	Other prototyping and small-batch factories	Andre fabrikker til prototyper og små serier
+86f174	You request quotes, talk to suppliers and place orders yourself	Du indhenter selv tilbud, taler med leverandører og afgiver ordrer
+7e0c18	Don't place a production order until pre-orders pass the stop line.	Afgiv ikke en produktionsordre, før forudbestillingerne er over stoplinjen.
+7c839b	Approach: {0}	Tilgang: {0}
+6f4990	Script: {0} ({1})	Manuskript: {0} ({1})
+ef69e9	The venue is not available right now	Mødestedet er ikke tilgængeligt lige nu
+d3cb99	Audience	Publikum
+144cb4	Follow-up talk	Opfølgende samtale
+952717	Trial collaboration	Prøvesamarbejde
+d47f59	Agree	Accepter
+b33c7b	Marked as ready	Markeret som klar
+44cb8a	Checked in	Tjekket ind
+74d80a	Lead host	Hovedvært
+b67e54	Demo signal not confirmed	Præsentationssignal ikke bekræftet
+322d9f	Connection failed	Forbindelsen mislykkedes
+762e3f	{0} min {1} s	{0} min. {1} sek.
+cf382c	min	min.
+7358ac	s	sek.
+a25aaf	‹ Back to the event	‹ Tilbage til arrangementet
+c81fa4	Event venue	Arrangementets mødested
+a2b25c	Create a separate rehearsal session	Opret et separat prøveforløb
+9e43c6	Go to the latest rehearsal for this session	Gå til den seneste prøve for forløbet
+8fb603	Rehearsal session · share this venue's address with members registered for the event. Check-ins, meetings and host actions are saved only in this rehearsal.	Prøveforløb · del mødestedets adresse med medlemmer, der er tilmeldt arrangementet. Indtjekning, møder og værtshandlinger gemmes kun i denne prøve.
+f91181	Check in to enter the venue	Tjek ind for at komme ind på mødestedet
+7b1f50	· Registered name	· Tilmeldt navn
+ca8c5b	· Self-declared	· Egen erklæring
+2ac9c0	Confirm registered name	Bekræft tilmeldt navn
+14f30d	Move automatically when the round changes	Skift automatisk, når runden skifter
+4ea6ba	Team role in this session	Rolle i teamet i dette forløb
+234b13	Check in	Tjek ind
+4a46ce	Verified	Bekræftet
+a276b0	Self-declared	Egen erklæring
+cd7c2e	Leave the venue	Forlad mødestedet
+cdf59a	Announcement ·	Meddelelse til alle ·
+98640b	Current host ·	Nuværende vært ·
+c7a256	Opening presentation	Åbningspræsentation
+c6ae37	Meeting with {0}	Møde med {0}
+0471a1	with	med
+f34b3d	Meeting	Møde
+675505	partner	partner
+27a434	Personal waiting area	Personligt venteområde
+b85502	Team activity	Teamaktivitet
+19be6b	Handover countdown ·	Nedtælling til overdragelse ·
+2c4621	Cleared to speak on stage	Godkendt til at tale
+f6bd44	Waiting · {0} ahead of you	Venter · {0} før dig
+0c5f08	Waiting · people ahead of you:	Venter · personer før dig:
+be1684	∅	∅
+5e6267	Current assignment ·	Nuværende fordeling ·
+d4c049	The media service is not connected yet. You can still see the agenda or ask for help privately.	Medietjenesten er ikke forbundet endnu. Du kan stadig se dagsordenen eller bede om hjælp privat.
+976386	Discussion	Diskussion
+a1666e	{0} until the planned start	{0} til planlagt start
+c609ce	Until the planned start:	Til planlagt start:
+961e6f	{0} until the planned end	{0} til planlagt slut
+cd26f0	Until the planned end:	Til planlagt slut:
+6181cb	Their status updated	Den andens status opdateret
+527c9b	End this meeting	Afslut mødet
+afaf4b	Join this meeting	Gå ind i mødet
+882663	You can start early	I kan starte tidligt
+6f1d81	Skip this round	Spring runden over
+9accaa	Last ten seconds	Sidste ti sekunder
+eeaeaa	Less than a minute left in this round	Mindre end et minut tilbage af runden
+20e65e	Waited	Har ventet
+346c86	· keep waiting or book a follow-up	· vent videre, eller book en opfølgning
+9ef4f5	Host help needed	Brug for hjælp fra værten
+75cab0	Ask for help privately	Bed om hjælp privat
+5c2365	Request a follow-up	Bed om en opfølgning
+9d5f71	Book a follow-up	Book en opfølgning
+4acd35	Collapse	Skjul
+785627	Expand	Vis
+424b40	Personal agenda	Personlig dagsorden
+108173	Now ·	Nu ·
+1e4a34	Watch the presentation	Se præsentationen
+1c2810	See this session's plan	Se forløbets plan
+2d48af	Next ·	Næste ·
+bf43d5	No more bookings	Ingen flere aftaler
+f71584	·	·
+bbf012	Free slot	Ledig plads
+ba4b05	Original plan	Oprindelig plan
+4d272e	· moved to {0}	· flyttet til {0}
+a852ab	· moved to	· flyttet til
+919cbc	· until	· indtil
+da6d90	Invite to a follow-up	Inviter til opfølgning
+18ed13	Skipped	Sprunget over
+7364a2	Status update	Statusopdatering
+ffbfb8	Actually connected	Faktisk forbundet
+009259	Ask a mentor to visit the group	Bed en mentor om at besøge gruppen
+9078dd	Ask to join	Bed om at deltage
+6aaec9	Invite	Inviter
+ae08cd	After-session talk	Samtale efter forløbet
+06cc5f	Both agreed	Begge har sagt ja
+3a4562	They invited you	Du er inviteret
+76b3b7	Waiting for their reply	Venter på svar
+6c3a6c	Private conversation	Privat samtale
+a14583	End private conversation	Afslut privat samtale
+c8fa9c	Cleared to visit groups	Godkendt til at besøge grupper
+1da010	Ask to visit groups	Bed om at besøge grupper
+a49e1f	Let them join	Lad personen deltage
+a18ce7	Lead host's control desk	Hovedværtens kontrolpanel
+cfeb63	Group admin panel	Panel for gruppeadministrator
+19ef5d	group waiting too long ·	gruppe venter for længe ·
+23cafa	group asks for help ·	gruppe beder om hjælp ·
+0f795e	group: demo signal not confirmed ·	gruppe: præsentationssignal ikke bekræftet ·
+7a7082	group presenting	gruppe præsenterer
+50604a	Presenting · lead host	Præsenterer · hovedvært
+8cd659	Handed over · {0}	Overdraget · {0}
+4d491c	Handed over ·	Overdraget ·
+50b420	· successor offline	· efterfølger offline
+e851f2	| now	| nu
+09ae8d	Waiting	Venter
+d7f730	| next	| næste
+5e3862	None yet	Ingen endnu
+b9f914	· waiting {0}	· venter {0}
+dddb99	· waiting	· venter
+47a8ce	This extends {0}'s meeting by one minute. It is cancelled if it clashes with what comes next.	Dette forlænger {0}s møde med ét minut. Det annulleres, hvis det støder sammen med det næste.
+6e4dd9	This extends 	Dette forlænger
+b2eeb1	's meeting by one minute. It is cancelled if it clashes with what comes next.	s møde med ét minut. Det annulleres, hvis det støder sammen med det næste.
+92192d	Extend by one minute	Forlæng med ét minut
+46de4c	Not scheduled	Ikke planlagt
+7ea947	Request a free slot	Bed om en ledig plads
+64c9d8	Delay the meeting between {0} and {1} by one minute?	Udskyd mødet mellem {0} og {1} med ét minut?
+c72dd4	Delay	Udskyd
+513c38	's meeting by one minute?	s møde med ét minut?
+63d3ee	Adjust the next session	Justér det næste forløb
+f1d9d7	Group host or mentor booking	Gruppevært eller mentoraftale
+cf7a30	Lead host standing in	Hovedvært træder til
+047782	Have you verified this member's identity?	Har du bekræftet medlemmets identitet?
+903278	Mark name as verified	Markér navnet som bekræftet
+e7c7ee	Let this member see the room schedule for this session and adjust bookings?	Må medlemmet se rumplanen for forløbet og justere aftaler?
+a1d759	Remove scheduling rights for this session?	Fjern retten til at planlægge i dette forløb?
+6d4122	Remove scheduling rights for this session	Fjern retten til at planlægge i dette forløb
+88b993	Make scheduler for this session	Gør til planlægger for forløbet
+b4e57f	Book a mentor	Book en mentor
+35f793	Visitor	Besøgende
+056c18	Please choose	Vælg
+0b3642	Slot number	Pladsnummer
+249859	Book the selected mentor	Book den valgte mentor
+354cb7	End the selected member's presentation	Afslut det valgte medlems præsentation
+e9aa40	Join the waiting queue	Stil dig i køen
+7c5b5a	Invite the next person on stage	Inviter den næste op
+36cf26	Start all idea groups' discussions	Start diskussionerne i alle idégrupper
+3c3071	Hand over now	Overdrag nu
+10024b	Hand over in 30 seconds	Overdrag om 30 sekunder
+2dd867	Choose a stand-in	Vælg en stedfortræder
+1d54ce	Resume sending the presentation to the chosen group	Genoptag udsendelsen af præsentationen til den valgte gruppe
+a670e0	End groups and call everyone back	Afslut grupperne, og kald alle tilbage
+6d9652	Affects ·	Påvirker ·
+ee77e7	({0})	({0})
+783f27	Confirm	Bekræft
+38669d	Rotation and time-out settings	Indstillinger for rotation og tidsgrænser
+05569e	Minutes per round	Minutter per runde
+efb262	Minutes between rounds	Minutter mellem runder
+74f4c4	Seconds before a waiting alert	Sekunder før varsel om ventetid
+ccf0b4	Save	Gem
+17d1a4	Text announcement to everyone	Tekstmeddelelse til alle
+5f30ea	Send an announcement to everyone	Send en meddelelse til alle
+fcb905	Back to the main event venue	Tilbage til arrangementets mødested
+f8bb39	After-session invitations and team workspace	Invitationer efter forløbet og teamets arbejdsrum
+dcb385	Main room	Hovedrum
+b790cd	{0}'s team	{0}s team
+14359f	's team	s team
+34106f	Idea owner	Idéejer	有创意
+734390	To dissolve an idea group, first change the founder's tag.	For at opløse en idégruppe skal du først ændre stifterens mærke.
+1c9f60	Each member with an idea should lead their own team.	Hvert medlem med en idé bør lede sit eget team.	每位有创意的成员应主持自己的团队。
+fe7037	Sprint team setup	Teamopdeling i sprintet
+d0ddb1	First create a group for each member with an idea, then assign partners by role. Once published, members go from their own venue into their team.	Opret først en gruppe til hvert medlem med en idé, og fordel derefter partnere efter rolle. Når opdelingen er offentliggjort, går medlemmerne fra deres eget mødested ind i deres team.	先给每位有创意的成员建组，再按角色分配伙伴。确认发布后，成员从自己的会场进入对应团队。
+fdfc7a	All members	Alle medlemmer
+ec004a	No idea yet	Ingen idé endnu	暂无创意
+607b05	Select all members	Vælg alle medlemmer
+4e2489	Select all {0}	Vælg alle {0}
+009293	Select all	Vælg alle
+af4dfd	Clear selection	Ryd valg
+2e3aa8	Tag in bulk	Mærk flere på én gang
+811b08	Apply tag	Anvend mærke
+dc2cc0	How to assign	Fordelingsmåde
+8f1266	Balance roles	Balancér roller
+d6dc2f	Random	Tilfældig
+afe254	Name A to Z (Chinese by pinyin)	Navn A til Å (kinesisk efter pinyin)
+3a74a6	Assign selected	Fordel valgte
+a0a28b	Move in by hand	Flyt manuelt
+eab143	Move selected members	Flyt valgte medlemmer
+efc063	people · Builders	personer · Byggere	人 · 执行者
+81ff0c	Not yet published ·	Ikke offentliggjort ·
+fefbbd	members changed	medlemmer er ændret
+e6ee6f	{0} → {1} ({2})	{0} → {1} ({2})
+8162b4	When a member already in a discussion is moved, their old group reconnects briefly. Other groups carry on.	Når et medlem, der allerede er i en diskussion, flyttes, genopretter den gamle gruppe kort forbindelsen. De andre grupper fortsætter.
+6cafc1	The live setup has changed. Reload before assigning groups.	Opsætningen er ændret. Genindlæs, før du fordeler grupperne.
+9df30d	Confirm and publish groups	Bekræft, og offentliggør grupperne
+e55b3b	Discard the draft and load the live setup	Kassér kladden, og hent den aktuelle opsætning
+1a061d	Connecting	Opretter forbindelse
+90a94d	Participant	Deltager
+a342f2	Reconnecting	Genopretter forbindelse
+=Builder	Builder	Bygger	执行者

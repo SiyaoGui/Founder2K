@@ -1,0 +1,261 @@
+# batch 5: resource-library.tsx, signin, factory.tsx (part 1)
+d867fb	Organiser deadline ·	Arrangørens frist ·
+c4ee11	Source check record {0}	Kildekontrol {0}
+7fd67f	Source check record	Kildekontrol
+22b7a0	Details come from the original calendar. Current eligibility, amounts and windows still need checking.	Oplysningerne stammer fra den oprindelige kalender. Aktuelle betingelser, beløb og perioder skal stadig tjekkes.
+663af4	See conditions and dates	Se betingelser og datoer
+d800ab	See the source page	Se kildesiden
+8fa931	The original card has no usable source link	Det oprindelige kort har intet brugbart kildelink
+1477c9	Saved	Gemt
+8d5e45	Use this opportunity for a project	Brug muligheden til et projekt
+1a4686	Log in the team workspace	Notér i teamets arbejdsrum
+a75b4d	Go to the workspace and create a project	Gå til arbejdsrummet, og opret et projekt
+fec46a	Which evidence or application document is this team still missing?	Hvilken evidens eller hvilket ansøgningsmateriale mangler teamet stadig?
+48dbed	Save for project members	Gem til projektets medlemmer
+568140	Find someone to check the application	Find nogen, der kan gennemgå ansøgningen
+297362	Contents	Indhold
+a1fc0a	Still open	Stadig åben
+ab478f	Organiser registration	Arrangørens tilmelding
+0c890b	Back to resources	Tilbage til ressourcerne
+8a09f9	Opportunity details	Detaljer om muligheden
+52501a	Resource not found.	Ressourcen blev ikke fundet.
+a45462	Startup resource library	Ressourcebibliotek for iværksættere
+00a460	Start from how a programme supports women founders, then check region, company stage and how to apply.	Start med, hvordan et program støtter kvindelige iværksættere, og tjek derefter region, virksomhedens fase og ansøgningsbetingelser.
+c9ad11	Find opportunities by type of support, location and conditions, and log the next document to prepare in your team project.	Find muligheder efter type af støtte, sted og betingelser, og notér det næste dokument, der skal forberedes, i teamets projekt.
+30b6a6	Browse all Founder2K resources	Se alle ressourcer på Founder2K
+6d8c24	Go to startup sprints	Gå til iværksættersprint
+51708f	See projects and saved items	Se projekter og gemte emner
+a5c1b0	The library includes past events and estimated windows. Prices, terms and eligibility are as recorded when added. Check the current source before you apply.	Biblioteket omfatter tidligere arrangementer og anslåede perioder. Priser, vilkår og betingelser er gengivet, som de var, da de blev tilføjet. Tjek den aktuelle kilde, før du søger.
+df1897	Funding calendar	Finansieringskalender
+945e00	Search opportunities	Søg i muligheder
+fcbf4a	Programme, organiser or keyword	Program, arrangør eller nøgleord
+9705e4	Opportunity type	Type af mulighed
+1eadd5	Region	Region
+d43718	Eligibility or stage	Betingelser eller fase
+72c8a2	Dates are as recorded in the original calendar. Estimated windows are marked separately, and past events stay listed. Open the source to confirm before you apply.	Datoerne er gengivet fra den oprindelige kalender. Anslåede perioder er markeret særskilt, og tidligere arrangementer står stadig på listen. Åbn kilden for at bekræfte, før du søger.
+f4d5cd	Month	Måned
+f2ae76	Time range	Tidsrum
+040e7c	items	poster
+d88582	calendar dates	datoer i kalenderen
+94be52	· page	· side
+745d15	∅	∅
+315478	No resources match. Try other filters.	Ingen ressourcer passer. Prøv andre filtre.
+1d3765	Previous	Forrige
+96a558	Next	Næste
+86738d	Sign in	Log ind
+7416b7	Password	Adgangskode
+322dc0	That didn't work. Please try again.	Det lykkedes ikke. Prøv igen.
+c4e774	No connection. Please try again.	Ingen forbindelse. Prøv igen.
+d951e1	Create account	Opret konto
+ae5280	What should we call you?	Hvad skal vi kalde dig?
+c52e08	(at least 10 characters)	(mindst 10 tegn)
+fe0de4	Invitation code	Invitationskode
+093964	Please wait	Vent venligst
+82f3f3	Create account and sign in	Opret konto, og log ind
+48006a	I have an invitation code	Jeg har en invitationskode
+890c4e	I already have an account	Jeg har allerede en konto
+3501e2	Sign in | Founder2K	Log ind | Founder2K
+542aa0	Startup pipeline: from one idea to build instructions and a marketing plan | Founder2K	Idéfabrik: fra én idé til udviklingsinstruktioner og en markedsføringsplan | Founder2K
+2138de	Write one idea and get six software or hardware concepts. Pick one, then generate build instructions, a business plan, competitors, suppliers and partners, platform tactics and video scripts.	Skriv én idé, og få seks koncepter til software eller hardware. Vælg ét, og lav derefter udviklingsinstruktioner, forretningsplan, konkurrenter, leverandører og partnere, taktik til platforme og videomanuskripter.
+2f2b72	Software	Software
+0755ab	Chinese	Kinesisk
+9bb6d4	Usable	Kan bruges
+9dc10b	Not usable	Kan ikke bruges
+1916be	Consumer goods	Dagligvarer
+ae7e5e	Fashion and lifestyle	Mode og livsstil
+e4a426	Technology and R&D	Teknologi og forskning
+cf7f7c	Drones and low-altitude aviation	Droner og luftfart i lav højde
+7d8721	Home	Bolig
+66dca9	Education	Uddannelse
+56b6c0	Health	Sundhed
+3f71c0	Business services	Erhvervsservice
+9669f0	{0}: {1}	{0}: {1}
+ad5ce7	1 Idea	1 Idé
+d2a97f	2 Build	2 Udvikling
+5ba4ae	3 Business	3 Forretning
+ad35fd	4 Marketing	4 Markedsføring
+0bfd40	Approach	Tilgang
+90130e	Price	Pris
+8f4675	Weakness	Svaghed
+97e561	How we differ	Vores forskel
+919255	Source	Kilde
+cc9247	Organisation	Organisation
+9cc4ca	Supplier or channel	Leverandør eller kanal
+6a12a1	Contact	Kontakt
+60d4cf	Public contact details	Offentlige kontaktoplysninger
+d46570	{0} ({1})	{0} ({1})
+fa20ae	Shot {0}, {1}\nVisual: {2}\nCaption: {3}	Klip {0}, {1}\nBillede: {2}\nTekst: {3}
+e6a58f	[{0}]\n{1}	[{0}]\n{1}
+ebefed	{0}\nSaved on {1}	{0}\nGemt {1}
+8e3195	Untitled project	Projekt uden navn
+0af3d1	Idea	Idé
+794a03	Concept	Koncept
+eaf356	{0} ({1})\n{2}\nFor whom: {3}\nWhy now: {4}	{0} ({1})\n{2}\nTil hvem: {3}\nHvorfor nu: {4}
+9233f0	Hardware instructions	Hardwareinstruktioner
+c9277b	Build instructions	Udviklingsinstruktioner
+e2f07f	Prototype notes	Noter om prototypen
+f7afac	Business plan	Forretningsplan
+213251	Competitor analysis	Konkurrentanalyse
+b65409	Suppliers and partners	Leverandører og partnere
+c7ae8e	Email drafts	E-mailkladder
+b23090	To {0}\nRecipient: {1}\nSubject: {2}\n\n{3}	Til {0}\nModtager: {1}\nEmne: {2}\n\n{3}
+6b83f3	Marketing: what similar products do	Markedsføring: hvad lignende produkter gør
+c72d0a	Marketing: tactics per platform	Markedsføring: taktik for hver platform
+2844c4	{0} | {1} | {2} | {3}	{0} | {1} | {2} | {3}
+c12b5b	Video scripts	Videomanuskripter
+3f096f	Notes from other steps	Noter fra andre trin
+81a4e0	Copied	Kopieret
+d329e0	Could not copy. Please select the text and copy it yourself	Kunne ikke kopiere. Markér teksten, og kopiér den selv
+91e9fd	Cancel	Annuller
+3ceff0	Open source	Åbn kilde
+02e8ca	Added by hand	Tilføjet manuelt
+37cbd8	Save table	Gem tabel
+04902d	Add a row	Tilføj en række
+5a5902	Discard changes	Fortryd ændringer
+f2b933	Web address, leave empty if none	Webadresse, lad stå tom, hvis der ikke er nogen
+4880b3	Delete this row	Slet denne række
+4dc95d	Saving your rating	Gemmer din vurdering
+8476c1	Noted:	Noteret:
+5f82b5	.	.
+4df8f7	Is the output of this step usable?	Kan resultatet af dette trin bruges?
+9add28	Output of this step:	Resultatet af dette trin:
+17e56b	What is not usable (optional)	Hvad der ikke kan bruges (valgfrit)
+708607	What is not usable (optional, up to 200 characters)	Hvad der ikke kan bruges (valgfrit, højst 200 tegn)
+9afebe	Submit	Send
+6003a2	Saving	Gemmer
+8bd267	The service is not responding. Please try again later	Tjenesten svarer ikke. Prøv igen senere
+53c5ab	Stopped after waiting more than two and a half minutes. Please try again	Stoppet efter mere end to et halvt minuts ventetid. Prøv igen
+bcf752	Something went wrong. Please try again	Noget gik galt. Prøv igen
+87ece0	Loading	Henter
+43e380	Generating concepts, about 20 seconds	Laver koncepter, cirka 20 sekunder
+17f94d	Writing the email, about 15 seconds	Skriver e-mailen, cirka 15 sekunder
+887025	Recording started.	Registreringen er startet.
+20e5f0	Recording stopped. Existing records stay until you delete them.	Registreringen er stoppet. Eksisterende registreringer bevares, indtil du sletter dem.
+8a2148	Exporting	Eksporterer
+f1302d	Export failed. Please try again later	Eksporten mislykkedes. Prøv igen senere
+eb68c8	founder2k-流水线记录.jsonl	founder2k-流水线记录.jsonl
+dcd612	Export failed	Eksporten mislykkedes
+1e4867	Deleting	Sletter
+c870b6	Deleted {0} records.	{0} registreringer er slettet.
+c93778	(	(
+5a48eb	Founder2K pipeline	Founder2K Idéfabrik
+06be1a	Current project:	Aktuelt projekt:
+c71593	You have unsaved changes. Sign out anyway?	Du har ændringer, der ikke er gemt. Vil du logge ud alligevel?
+6f963e	Sign out	Log ud
+060c35	Steps	Trin
+9607b6	Please sign in first.	Log ind først.
+f54add	The model is not connected, so nothing new can be generated right now. You can still view and edit what you have saved.	Modellen er ikke forbundet, så der kan ikke laves noget nyt lige nu. Du kan stadig se og redigere det, du har gemt.
+413f50	You are editing the table. Click "Save table" or "Discard changes" before going to another page.	Du er ved at redigere tabellen. Klik på "Gem tabel" eller "Fortryd ændringer", før du går til en anden side.
+eec5ef	You have unsaved changes.	Du har ændringer, der ikke er gemt.
+3059aa	Discard changes and leave	Fortryd ændringer, og forlad siden
+9db01c	Stay on this page	Bliv på siden
+ff1d8c	New project	Nyt projekt
+ff0b68	No projects yet.	Ingen projekter endnu.
+dea9c0	One-line pitch	Kort beskrivelse
+be9538	Progress	Fremskridt
+ba5819	Updated	Opdateret
+18a216	Actions	Handlinger
+be2f33	No concept chosen	Intet koncept valgt
+36c66a	4 of 4 done	4 af 4 færdige
+ce8b92	{0} of 4 done, next: {1}	{0} af 4 færdige, næste: {1}
+39198d	View	Vis
+61478c	Continue: {0}	Fortsæt: {0}
+c57c50	Deleting "{0}" cannot be undone.	Sletning af "{0}" kan ikke fortrydes.
+a0af1e	this project	dette projekt
+c7f467	Confirm delete	Bekræft sletning
+dc5906	Use it in your own AI tool	Brug den i dit eget AI-værktøj
+ec20c7	Connect Founder2K to Claude and run the workflow step by step in a chat. The content is generated by your own Claude account.	Forbind Founder2K med Claude, og kør arbejdsgangen trin for trin i en samtale. Indholdet laves af din egen Claude-konto.
+d650e9	You have already created a connection address.	Du har allerede oprettet en forbindelsesadresse.
+ccac3f	Create a new connection address	Opret en ny forbindelsesadresse
+a54495	A new address makes the old one stop working at once. Any AI tool already connected must be added again with the new address.	En ny adresse får den gamle til at holde op med at virke med det samme. AI-værktøjer, der allerede er forbundet, skal tilføjes igen med den nye adresse.
+d92372	Confirm new address	Bekræft ny adresse
+c692c7	Create connection address	Opret forbindelsesadresse
+5ad562	Workflow map	Oversigt over arbejdsgangen
+a0f0b7	My tools	Mine værktøjer
+7c8542	This address works like your password, so do not share it. It is shown only this once.	Adressen virker som din adgangskode, så del den ikke. Den vises kun denne ene gang.
+0c2895	Copy connection address	Kopiér forbindelsesadresse
+373366	In Claude, open Settings, go to Connectors and click "Add custom connector".	Åbn Indstillinger i Claude, gå til Connectors, og klik på "Add custom connector".
+d230f9	Enter Founder2K as the name, paste the address above and save.	Skriv Founder2K som navn, indsæt adressen ovenfor, og gem.
+bdaa61	Start a new chat and say "Create a new project with Founder2K".	Start en ny samtale, og skriv "Opret et nyt projekt med Founder2K".
+77f037	Improve Founder2K's instructions	Forbedr Founder2K's instruktioner
+eb3fc2	Draft · awaiting Siyao's approval	Kladde · afventer Siyaos godkendelse
+66921f	Record my generations and edits in the pipeline to improve the instructions Founder2K gives	Registrér mine genereringer og ændringer i Idéfabrikken for at forbedre de instruktioner, Founder2K giver
+9ae5b1	When this is on, we store the instructions sent to the model each time you generate something, the model's raw reply, the edits you save and the "Usable / Not usable" ratings you give. Only you can see these records; the organisers cannot read them. You can export or delete them at any time, and deleting a project deletes its records. Nothing is recorded by default, and recording stops as soon as you switch it off.	Når dette er slået til, gemmer vi de instruktioner, der sendes til modellen, hver gang du laver noget, modellens rå svar, de ændringer, du gemmer, og dine vurderinger "Kan bruges / Kan ikke bruges". Kun du kan se registreringerne, og arrangørerne kan ikke læse dem. Du kan eksportere eller slette dem når som helst, og sletter du et projekt, slettes dets registreringer også. Som standard registreres intet, og registreringen stopper, så snart du slår den fra.
+90f2f4	Export my records	Eksportér mine registreringer
+e6eac5	Delete all my records	Slet alle mine registreringer
+2d0080	This cannot be undone.	Det kan ikke fortrydes.
+8058bb	Confirm deleting records	Bekræft sletning af registreringer
+60bdbd	Write down your idea. One sentence is enough	Skriv din idé ned. Én sætning er nok
+76936c	For example: AI will change how people buy clothes	For eksempel: AI vil ændre, hvordan folk køber tøj
+82afec	Generate concepts	Lav koncepter
+8fcfad	Generate new concepts	Lav nye koncepter
+78fb8e	This replaces the concepts below.	Dette erstatter koncepterne nedenfor.
+3716f9	concepts. Pick one to continue	koncepter. Vælg ét for at fortsætte
+79a820	Hardware, needs 3D printing and hands-on assembly	Hardware, kræver 3D-print og samling i hånden
+956350	Chosen	Valgt
+2877ce	For whom	Til hvem
+ebb504	Why it can be done now	Hvorfor det kan lade sig gøre nu
+f327f7	Switch to "{0}"	Skift til "{0}"
+935535	Switching clears what was generated in the next three steps of this project.	Et skift sletter det, der er lavet i projektets næste tre trin.
+5926ea	Confirm switch	Bekræft skift
+ef655f	Use "	Brug "
+2b54c4	"	"
+58dfe5	I already know what to build	Jeg ved allerede, hvad jeg vil bygge
+66a33c	Write my own concept	Skriv mit eget koncept
+b68290	Product name	Produktnavn
+1af897	One sentence on what it does	Én sætning om, hvad det gør
+e5a011	Use this concept	Brug dette koncept
+41b8dc	Next: 2 Build	Næste: 2 Udvikling
+ce94ac	Generating, about 30 seconds	Laver indhold, cirka 30 sekunder
+af7cd1	Generate hardware instructions	Lav hardwareinstruktioner
+31ebeb	Generate build instructions	Lav udviklingsinstruktioner
+19f84f	Click "Copy hardware instructions".	Klik på "Kopiér hardwareinstruktioner".
+22b971	Open your usual AI assistant, for example	Åbn din sædvanlige AI-assistent, for eksempel
+3b2905	, paste it and send. You will get three parts: the case model, the parts list and the program.	, indsæt teksten, og send den. Du får tre dele: model til kabinettet, komponentliste og program.
+19d148	Case: export the printable file as the reply explains and print it on a 3D printer. No printer? Search online for a 3D printing service and send them the file.	Kabinet: eksportér den printbare fil som beskrevet i svaret, og print den på en 3D-printer. Har du ingen printer, så søg efter en 3D-printservice, og send dem filen.
+3ad498	Parts: order them using the search terms in the list.	Komponenter: bestil dem med søgeordene på listen.
+7860ae	Assembly: wire it up following the wiring table, then load the program onto the board following the steps in the reply. If you get stuck, paste the error message back to the AI exactly as it is.	Samling: forbind det efter forbindelsestabellen, og overfør derefter programmet til printkortet efter trinene i svaret. Sidder du fast, så indsæt fejlmeddelelsen præcis som den er, og send den tilbage til AI'en.
+1a9ea6	Click "Copy build instructions".	Klik på "Kopiér udviklingsinstruktioner".
+f6219c	Open	Åbn
+f7f841	or	eller
+0d3674	(coding AI in the browser, nothing to install), sign up, then paste and send.	(kodnings-AI i browseren, intet at installere), opret en konto, og indsæt og send derefter.
+6d1ded	When the prototype is ready, click publish on that site to get a web address, and paste it below.	Når prototypen er klar, klikker du på udgiv på siden for at få en webadresse, som du indsætter nedenfor.
+2f82a5	Copy hardware instructions	Kopiér hardwareinstruktioner
+005f1d	Copy build instructions	Kopiér udviklingsinstruktioner
+cb1144	Generate again	Lav igen
+1f0a01	This replaces the current instructions.	Dette erstatter de nuværende instruktioner.
+a56c09	When it is done, describe the result in one sentence	Når det er færdigt, så beskriv resultatet i én sætning
+5d535f	When the prototype is ready, paste its address here	Når prototypen er klar, så indsæt dens adresse her
+3aa95a	For example: case printed, the clip is too tight	For eksempel: kabinettet er printet, clipsen sidder for stramt
+1beb5c	Prototype notes saved.	Noterne om prototypen er gemt.
+8ab77e	Save prototype notes	Gem noter om prototypen
+1f74ff	Open prototype	Åbn prototypen
+e53274	Next: 3 Business	Næste: 3 Forretning
+0e014a	Skip the prototype for now. Next: 3 Business	Spring prototypen over indtil videre. Næste: 3 Forretning
+3bc454	Generate business plan	Lav forretningsplan
+a2ad1c	Business plan, you can edit it directly	Forretningsplan, du kan redigere den direkte
+279fd9	Business plan saved.	Forretningsplanen er gemt.
+d5e3c8	Save business plan	Gem forretningsplan
+9cd008	Copy business plan	Kopiér forretningsplan
+872af5	This replaces the current business plan, including your edits.	Dette erstatter den nuværende forretningsplan, også dine ændringer.
+3bd93f	Competitor analysis saved.	Konkurrentanalysen er gemt.
+85a9d1	Web search is not connected, so competitors cannot be searched right now. Click "Edit table" to fill it in yourself.	Websøgning er ikke forbundet, så der kan ikke søges efter konkurrenter lige nu. Klik på "Redigér tabel" for at udfylde den selv.
+5abcbb	Searching the web for competitors, about 60 seconds	Søger efter konkurrenter på nettet, cirka 60 sekunder
+34ed92	Search competitors	Søg efter konkurrenter
+596a1b	Copy competitor analysis	Kopiér konkurrentanalyse
+cced24	Search again	Søg igen
+cdbf5d	Searching again replaces the current table, including your edits.	En ny søgning erstatter den nuværende tabel, også dine ændringer.
+3eb4be	Confirm new search	Bekræft ny søgning
+240275	Edit table	Redigér tabel
+7ce220	No competitors with sources were found. Search again, or click "Edit table" to add them yourself.	Der blev ikke fundet konkurrenter med kilder. Søg igen, eller klik på "Redigér tabel" for at tilføje dem selv.
+09b1e5	Contacts saved.	Kontakterne er gemt.
+308e46	Check each contact detail before sending. Some countries restrict promotional email sent without consent. This page only writes drafts, and you send them yourself.	Tjek hver kontaktoplysning, før du sender. Nogle lande begrænser markedsføringsmails sendt uden samtykke. Siden skriver kun kladder, og du sender dem selv.
+9ef750	Web search is not connected, so contacts cannot be searched right now. Click "Edit table" to fill it in yourself.	Websøgning er ikke forbundet, så der kan ikke søges efter kontakter lige nu. Klik på "Redigér tabel" for at udfylde den selv.
+75aaba	Searching the web for contacts, about 60 seconds	Søger efter kontakter på nettet, cirka 60 sekunder
+0ebaf8	Search suppliers and partners	Søg efter leverandører og partnere
+d592a0	Copy contacts	Kopiér kontakter
+df6dec	Searching again replaces the current table, including your edits{0}.	En ny søgning erstatter den nuværende tabel, også dine ændringer{0}.
+76150b	, and deletes the {0} saved email drafts	, og sletter de {0} gemte e-mailkladder
+208f5d	No contacts with sources were found. Search again, or click "Edit table" to add them yourself.	Der blev ikke fundet kontakter med kilder. Søg igen, eller klik på "Redigér tabel" for at tilføje dem selv.
+7be024	Email	E-mail
+a81d42	Draft saved	Kladde gemt
