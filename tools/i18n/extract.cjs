@@ -29,7 +29,7 @@ function flattenPlus(node, sf, parts) {
   if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) parts.push({ t: node.text });
   else parts.push({ e: true });
 }
-const SKIP_FILES = /(api\/factory\/steps\.ts|api\/mcp\/route\.ts)$/;
+const SKIP_FILES = /(api\/factory\/steps\.ts|api\/mcp\/route\.ts|app\/mail-text\.ts)$/;
 const insideProp = (node, names) => { for (let p = node.parent; p; p = p.parent) { if (ts.isPropertyAssignment(p) && ts.isIdentifier(p.name) && names.includes(p.name.text)) return true; } return false; };
 function walkFile(file) {
   if (SKIP_FILES.test(file)) return;

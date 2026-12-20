@@ -1,0 +1,29 @@
+# batch 22: open sign-up with email confirmation, pipeline limits
+9d40e1	Please confirm you are human first.	Bekræft først, at du er et menneske.
+133532	Check your email	Tjek din e-mail
+bdfb8b	We sent a confirmation email to	Vi har sendt en bekræftelsesmail til
+3ca9cd	Open the link in the email and choose a name and password to finish creating your account. The link works for 24 hours.	Åbn linket i e-mailen, og vælg et navn og en adgangskode for at gøre din konto færdig. Linket virker i 24 timer.
+659693	If it has not arrived, check your spam folder.	Hvis den ikke er kommet, så tjek din spammappe.
+532c29	Send again	Send igen
+fc582a	Sign in	Log ind
+5717c8	We will send you a confirmation email. Open the link in it and choose a name and password to finish creating your account.	Vi sender dig en bekræftelsesmail. Åbn linket i den, og vælg et navn og en adgangskode for at gøre din konto færdig.
+0b035e	Send confirmation email	Send bekræftelsesmail
+99053f	I do not have an account	Jeg har ikke en konto
+7fc2bd	New accounts are paused for now. If you already have one, you can sign in.	Det er ikke muligt at oprette konti lige nu. Har du allerede en konto, kan du logge ind.
+b71125	Generations left today: {0}.	Genereringer tilbage i dag: {0}.
+f6e8b8	You have used today's {0} generations. Come back tomorrow. You can still view and edit what you have saved.	Du har brugt dagens {0} genereringer. Kom igen i morgen. Du kan stadig se og redigere det, du har gemt.
+fb0ea4	New accounts are paused for now.	Det er ikke muligt at oprette konti lige nu.
+8783fd	Please enter a name. The password needs at least 10 characters.	Skriv et navn. Adgangskoden skal have mindst 10 tegn.
+7e16c4	The human check did not pass. Please try again.	Kontrollen af, at du er et menneske, gik ikke igennem. Prøv igen.
+60380f	Too many emails sent. Please try again in 15 minutes.	Der er sendt for mange e-mails. Prøv igen om 15 minutter.
+5d45fb	The confirmation email could not be sent. Please try again later.	Bekræftelsesmailen kunne ikke sendes. Prøv igen senere.
+74b561	This confirmation link has already been used. Please sign in.	Dette bekræftelseslink er allerede brugt. Log ind i stedet.
+425cf0	This confirmation link is invalid or has expired. Start over and enter your email again, and we will send a new one.	Bekræftelseslinket er ugyldigt eller udløbet. Start forfra, og skriv din e-mail igen, så sender vi et nyt.
+cf56ea	The site has used all of today's generations. Try again tomorrow	Sitet har brugt alle dagens genereringer. Prøv igen i morgen
+4f5ddf	Finish creating your account	Gør din konto færdig
+8d7e59	This confirmation link is incomplete. Start over and enter your email again.	Bekræftelseslinket er ufuldstændigt. Start forfra, og skriv din e-mail igen.
+3f80ac	Start over	Start forfra
+4d7e66	Email: 	E-mail: 
+cf1be8	Password (at least 10 characters)	Adgangskode (mindst 10 tegn)
+92883e	Create account and sign in	Opret konto, og log ind
+=Confirm your email | Founder2K	=	Bekræft din e-mail | Founder2K	确认邮箱 | Founder2K
