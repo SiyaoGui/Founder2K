@@ -14,7 +14,7 @@ let routes = [
     "hub", "cohorts", "people", "school", "community", "teamspace", "projects", "decisions", "opportunities", "helpdesk", "operations", "nosuchpage"].map(hash),
   ...["women", "women/program", "women/school", "women/mentors", "women/investors", "women/community", "women/resources", "women/contact", "women/login", "women/register",
     "women/complete", "women/account", "women/edit", "women/inbox", "women/members", "women/projects"].map(hash),
-  { path: "/factory", hash: "" }, { path: "/signin", hash: "" }, { path: "/venue", hash: "" }, { path: "/no-such-path", hash: "" },
+  { path: "/factory", hash: "" }, { path: "/signin", hash: "" }, { path: "/signin?join=1", hash: "" }, { path: "/signin/verify?e=someone%40example.com&t=" + "0".repeat(48), hash: "" }, { path: "/signin/verify", hash: "" }, { path: "/venue", hash: "" }, { path: "/no-such-path", hash: "" },
 ];
 if (routeFilter) routes = routes.filter((r) => routeFilter.test(r.path + "#" + r.hash));
 
@@ -51,7 +51,7 @@ function flag(lang, text) {
     const L = (report.langs[lang] = { routes: {}, missing: {}, errors });
     let i = 0;
     for (const r of routes) {
-      const url = `${base}${r.path}?v=${i++}${r.hash ? "#" + r.hash : ""}`;
+      const url = `${base}${r.path}${r.path.includes("?") ? "&" : "?"}v=${i++}${r.hash ? "#" + r.hash : ""}`;
       try {
         await page.goto(url, { waitUntil: "load", timeout: 30000 });
         await page.waitForFunction(() => !document.querySelector(".f2k-boot"), null, { timeout: 15000 });
