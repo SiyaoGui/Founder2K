@@ -47,4 +47,13 @@
 - 注册：改为邮箱确认加 Turnstile 防机器人验证，流程见 [网站架构与验收](architecture.md)。过渡期 `INVITE_CODE` 仍在，线上仍凭邀请码注册；Turnstile 私密密钥放进 Worker、并能给任意地址发信以后，去掉邀请码即开放注册。
 - 流水线：每个账号每天 20 次、全站每天 200 次，指定邮箱不受限；页面显示当天剩余次数。
 - 本机验收：`tests/factory/account.sh` 先后跑开放注册和邀请码注册两种模式，覆盖人机验证失败、未确认不能登录、新链接让旧链接作废、链接只能用一次、发信失败、发信频率、账号和全站限额、不受限账号；`run.sh`、`nomodel.sh`、`trace.sh` 全部通过；`tools/i18n/check.cjs` 48 个页面在三种语言下未登录和登录后各查一遍，没有漏翻。PR #7。
-- 未覆盖：线上完整注册要等 Workers Paid 和 Turnstile 私密密钥就绪后实测。
+- 未覆盖：线上完整注册要等 Workers Paid 和 Turnstile 私密密钥就绪后实测。（已过时：发信改用 Resend 免费版，不再需要 Workers Paid，见下一节。）
+
+## 2026-12-20：确认邮件改用 Resend
+
+- 原因：Cloudflare Email Service 的免费套餐只能发到验证过的收件地址，给任意新用户发确认邮件要开 Workers Paid（每月 5 美元起）。改用 Resend 免费版，每月 3000 封，每天 100 封。
+- 账号与域名：新开 Resend 账号（登录方式记在运营中枢）。founder2k.com 加到 Resend（区域爱尔兰），在 Cloudflare DNS 加了 `resend._domainkey`、`rsend`、`send` 三条记录，Resend 显示已验证。发信密钥只有发送权限，只能用 founder2k.com，由网站负责人自己粘进 Worker 的 Secret `MAIL_API_KEY`。
+- 代码：`app/mail.ts` 改为通过发信地址和密钥发信，两者都在才算能发信；部署配置写入 `MAIL_API_URL`，默认不再部署 `EMAIL` 绑定。PR #9。
+- 本机验收：`tests/factory/account.sh` 先后跑开放注册、邀请码注册、没有发信密钥三种模式，都通过；测试用的假发信接口会检查密钥和发件人。从源码包重新构建通过，部署配置里有 `MAIL_API_URL`，没有发信绑定。没有新增要翻译的文字。
+- 线上：PR #9 合并后构建发布成功，Worker 绑定只剩 D1，运行变量里有 `MAIL_API_URL`；`TURNSTILE_SECRET_KEY` 和 `MAIL_API_KEY` 加进 Worker 之前，注册仍凭邀请码。
+

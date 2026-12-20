@@ -33,14 +33,14 @@ records 按账号隔离。platform_items 以 kind、owner、parent、status、pa
 
 从本库 main 建功能分支。PR 指出服务哪一行角色、用户在哪一页完成什么动作、涉及哪些数据、如何兼容既有记录。涉及报名、投票、公开范围或分账时先修改说明，再改实现。将真实资料、凭据、会员邮箱、微信档案和付款资料留在获准使用的系统内。
 
-线上站点由 Cloudflare Workers Builds 从 `main` 构建（Worker `founder2k-app`，域名 founder2k.com、www.founder2k.com、app.founder2k.com）。构建目录是 `deploy`：解压 `founder2k-app-src.tgz`，`npm ci`、`npm run build`，再由 `scripts/cf-deploy-config.mjs` 写入部署配置（独立账号模式 `STANDALONE`、Turnstile 公开站点密钥 `TURNSTILE_SITE_KEY`、发信绑定 `EMAIL`、D1 绑定，构建变量里有 `INVITE_CODE` 时一并写入）；部署时先执行 D1 迁移，再发布。每次推送到 `main` 都会触发一次构建和发布。
+线上站点由 Cloudflare Workers Builds 从 `main` 构建（Worker `founder2k-app`，域名 founder2k.com、www.founder2k.com、app.founder2k.com）。构建目录是 `deploy`：解压 `founder2k-app-src.tgz`，`npm ci`、`npm run build`，再由 `scripts/cf-deploy-config.mjs` 写入部署配置（独立账号模式 `STANDALONE`、Turnstile 公开站点密钥 `TURNSTILE_SITE_KEY`、发信地址 `MAIL_API_URL`（默认 Resend 的 https://api.resend.com/emails）、D1 绑定，构建变量里有 `INVITE_CODE` 时一并写入；构建变量 `MAIL_BINDING=1` 时另加 Cloudflare 发信绑定 `EMAIL`，它只在没设发信地址时使用）；部署时先执行 D1 迁移，再发布。每次推送到 `main` 都会触发一次构建和发布。
 
-只在 Cloudflare 里、不进本库的设置：`TURNSTILE_SECRET_KEY`（Worker 的 Secret，Turnstile 的私密密钥）、`INVITE_CODE`（构建变量和运行变量，过渡期使用）、`FACTORY_API_KEY`（模型密钥）、流水线限额 `FACTORY_DAILY_LIMIT`（每账号每天，默认 20）、`FACTORY_SITE_DAILY_LIMIT`（全站每天，默认 200）、`FACTORY_UNLIMITED`（不受限的邮箱，逗号分隔）。发信用 Cloudflare Email Service，发件域名 founder2k.com 已开通；免费套餐只能发到验证过的收件地址，给任意新用户发确认邮件需要 Workers Paid。
+只在 Cloudflare 里、不进本库的设置：`TURNSTILE_SECRET_KEY`（Worker 的 Secret，Turnstile 的私密密钥）、`MAIL_API_KEY`（Worker 的 Secret，Resend 的发信密钥，只有发送权限，只能用 founder2k.com 发信）、`INVITE_CODE`（构建变量和运行变量，过渡期使用）、`FACTORY_API_KEY`（模型密钥）、流水线限额 `FACTORY_DAILY_LIMIT`（每账号每天，默认 20）、`FACTORY_SITE_DAILY_LIMIT`（全站每天，默认 200）、`FACTORY_UNLIMITED`（不受限的邮箱，逗号分隔）。发信用 Resend 免费版（每月 3000 封，每天 100 封），发件地址 noreply@founder2k.com。founder2k.com 已在 Resend 验证（区域爱尔兰），DNS 里对应三条记录：`resend._domainkey`（TXT）、`rsend` 和 `send`（CNAME，都不走 Cloudflare 代理）。Resend 账号的登录方式记在运营中枢，不写在这里。先前为 Cloudflare Email Service 加的 `cf-bounce` 记录和 `_dmarc` 记录还在，目前不用；Cloudflare 免费套餐只能发到验证过的收件地址，所以没有采用。
 
 改源码时在本机解包，改动后运行 TypeScript 检查、构建和 `tests/` 里的回归，界面文字有改动时按 [tools/i18n](../tools/i18n/README.md) 补齐丹麦语和英语并跑三种语言的检查，再重新打包，经 PR 合并。合并后在 Cloudflare 的部署记录里确认构建成功，并打开线上页面核对。遇到失败先确认当前线上版本，不写入真实会员数据作测试。
 
 站内账号：`STANDALONE=1` 时，`app/auth.ts` 只认站内签名的登录 cookie。不在独立模式时，只有本机开发或设置了 `TEST_IDENTITY_HEADERS=1` 的测试环境才接受测试身份请求头，其余情况一律当作未登录。
 
-注册方式由 `app/account.ts` 的 `signupMode` 决定：设了 `INVITE_CODE` 时凭邀请码注册；没设时，Turnstile 私密密钥和发信都就绪就开放注册，否则注册关闭，已有账号照常登录。开放注册只收邮箱并做 Turnstile 校验，系统发一封 24 小时有效的确认邮件（`app/mail-text.ts` 写好了三种语言）；打开链接的页面 `/signin/verify` 上填称呼和密码，提交后账号才建成。库里只存链接口令的哈希；同一邮箱重新注册会换一条新链接，旧链接作废；每个邮箱每 15 分钟最多 5 封，每个网络地址最多 30 封。流水线每次生成前检查当天的账号用量和全站用量，计数记录归 system 所有，用户不能通过记录接口删掉。
+注册方式由 `app/account.ts` 的 `signupMode` 决定：设了 `INVITE_CODE` 时凭邀请码注册；没设时，Turnstile 私密密钥和发信都就绪就开放注册，否则注册关闭，已有账号照常登录。发信就绪指 `MAIL_API_URL` 和 `MAIL_API_KEY` 都已设好（`app/mail.ts`），所以只放地址、不放密钥时注册保持关闭。发信失败时，服务商返回的错误写进 Worker 日志，不含密钥。开放注册只收邮箱并做 Turnstile 校验，系统发一封 24 小时有效的确认邮件（`app/mail-text.ts` 写好了三种语言）；打开链接的页面 `/signin/verify` 上填称呼和密码，提交后账号才建成。库里只存链接口令的哈希；同一邮箱重新注册会换一条新链接，旧链接作废；每个邮箱每 15 分钟最多 5 封，每个网络地址最多 30 封。流水线每次生成前检查当天的账号用量和全站用量，计数记录归 system 所有，用户不能通过记录接口删掉。
 
 验收覆盖桌面和 390 像素手机、键盘焦点、无场次、无搜索结果、重复申请、会员自报缺失、旧场次、旁听容量、团队内外可见性、审核拒绝和投票回避。已发布、已验证、计划三种状态分开记录。
