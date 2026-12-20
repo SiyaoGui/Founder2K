@@ -1,6 +1,6 @@
 # 经验资产化，阶段 0：流水线埋点
 
-状态：已在分支 `claude/vigilant-brown-1ss3cf` 实现，14 条验收全部通过，未合并、未发布。2026-12-13 起草，2026-12-19 实现。验收结果见本页末尾。
+状态：已合并（PR #2），2026-12-19 随 Cloudflare 上的版本上线，迁移 `drizzle/0004_factory_traces.sql` 已在部署时执行。`FACTORY_TRACE_OWNERS` 为空，所以记录开关对所有账号关闭。2026-12-13 起草，2026-12-19 实现。验收结果见本页末尾。
 
 本说明按 2026-12-09 提交的 `deploy/founder2k-app-src.tgz` 写成。本机源码比它新时以本机为准，函数名对不上就按意图实现，并在验收记录里写明差别。
 
@@ -205,6 +205,6 @@ D1 上限核对（Cloudflare 文档，2026-12-19）：单行、字符串或 BLOB
 ### 合并前需要本人做的
 
 - 确认开关旁的说明文字，确认后去掉页面上的「草稿 · 待思瑶确认」（`app/factory/factory.tsx`）。
-- 上线前在 Sites 环境变量里填 `FACTORY_TRACE_OWNERS`（运营自己的账号编号）。留空等于关闭这个功能。
-- 发布时会执行迁移 `drizzle/0004_factory_traces.sql`。
+- 打开前在 Cloudflare Worker 的变量里填 `FACTORY_TRACE_OWNERS`（运营自己的账号编号）。留空等于关闭这个功能。
+- 迁移 `drizzle/0004_factory_traces.sql` 已在 2026-12-19 部署时执行。
 - 如果思瑶电脑上的源码比 12-09 包新，先把 `deploy/founder2k-app-src.stage0.diff` 合进那份源码。

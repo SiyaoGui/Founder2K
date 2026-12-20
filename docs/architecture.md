@@ -33,6 +33,10 @@ records 按账号隔离。platform_items 以 kind、owner、parent、status、pa
 
 从本库 main 建功能分支。PR 指出服务哪一行角色、用户在哪一页完成什么动作、涉及哪些数据、如何兼容既有记录。涉及报名、投票、公开范围或分账时先修改说明，再改实现。将真实资料、凭据、会员邮箱、微信档案和付款资料留在获准使用的系统内。
 
-本库与线上发布有各自的版本记录。将审查通过的实现应用到对应 Sites 源码，运行 TypeScript 检查、构建、实机浏览器流程，随后发布到已有私密站点，并记录两处提交和验证范围。遇到失败先确认当前线上版本，不写入真实会员数据作测试。
+线上站点由 Cloudflare Workers Builds 从 `main` 构建（Worker `founder2k-app`，域名 app.founder2k.com）。构建目录是 `deploy`：解压 `founder2k-app-src.tgz`，`npm ci`、`npm run build`，再由 `scripts/cf-deploy-config.mjs` 写入部署配置（独立账号模式 `STANDALONE`、注册邀请码 `INVITE_CODE`、D1 绑定）；部署时先执行 D1 迁移，再发布。邀请码只放在 Cloudflare 的构建变量里，不进本库。每次推送到 `main` 都会触发一次构建和发布。
+
+改源码时在本机解包，改动后运行 TypeScript 检查、构建和 `tests/` 里的回归，界面文字有改动时按 [tools/i18n](../tools/i18n/README.md) 补齐丹麦语和英语并跑三种语言的检查，再重新打包，经 PR 合并。合并后在 Cloudflare 的部署记录里确认构建成功，并打开线上页面核对。遇到失败先确认当前线上版本，不写入真实会员数据作测试。
+
+站内账号：`STANDALONE=1` 时，`app/auth.ts` 只认站内签名的登录 cookie。不在独立模式时，只有本机开发或设置了 `TEST_IDENTITY_HEADERS=1` 的测试环境才接受测试身份请求头，其余情况一律当作未登录。
 
 验收覆盖桌面和 390 像素手机、键盘焦点、无场次、无搜索结果、重复申请、会员自报缺失、旧场次、旁听容量、团队内外可见性、审核拒绝和投票回避。已发布、已验证、计划三种状态分开记录。
